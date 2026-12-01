@@ -1,6 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap");
 
-/* Editorial "almanac" palette. Keep in sync with theme.py and theme.js. */
+/* Editorial "almanac" palette. Keep in sync with theme.py. */
 :root {
   --paper: #f3ede2;
   --surface: #fbf8f2;
@@ -15,6 +15,12 @@
   --serif: "Fraunces", Georgia, serif;
   --sans: "IBM Plex Sans", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Cards and masthead */
+  --card-radius: 14px;
+  --card-padding: 14px 18px;
+  --card-shadow: 0 1px 2px rgba(28, 25, 23, 0.04), 0 4px 16px rgba(28, 25, 23, 0.05);
+  --header-padding: 14px 24px 12px;
 
   /* Dash 4 core components */
   --Dash-Fill-Interactive-Strong: var(--accent);
@@ -35,33 +41,29 @@ html,
 body {
   height: 100%;
   overflow: hidden;
+  margin: 0;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* ---------- One-screen shell: masthead, then sidebar + dashboard ---------- */
 
-.app-shell,
-.app-shell > * {
-  padding: 0 !important;
-  margin: 0 !important;
-  max-width: none !important;
-}
-
 .app-shell {
   height: 100vh;
-  display: flex !important;
+  display: flex;
   flex-direction: column;
-  background: var(--paper) !important;
+  background: var(--paper);
 }
 
 .app-shell > * {
-  flex: 0 0 auto !important;
+  flex: 0 0 auto;
 }
 
 .app-shell > .workspace {
-  flex: 1 1 0 !important;
+  flex: 1 1 0;
 }
 
 .workspace {
@@ -79,7 +81,7 @@ body {
   display: grid;
   grid-template-rows: minmax(0, 60fr) minmax(0, 40fr);
   gap: 14px;
-  padding: 14px 18px 18px 14px !important;
+  padding: 14px 18px 18px 14px;
 }
 
 .lower-row {
@@ -91,35 +93,38 @@ body {
 
 /* ---------- Cards: rounded surfaces with a soft shadow ---------- */
 
+.card {
+  box-sizing: border-box;
+  padding: var(--card-padding);
+  border: 1px solid var(--rule-soft);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+}
+
 .fill-card {
-  display: flex !important;
+  display: flex;
   flex-direction: column;
   min-width: 0;
   min-height: 0;
   height: 100%;
-  box-sizing: border-box;
   overflow: hidden;
-  border: 1px solid var(--rule-soft) !important;
-  border-radius: 14px !important;
-  background: var(--surface) !important;
-  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04), 0 4px 16px rgba(28, 25, 23, 0.05) !important;
 }
 
-.fill-card > .card--content {
-  flex: 1 1 0;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
+.card-header {
+  flex: none;
+  margin: 0 0 8px;
+  padding: 0 0 6px;
 }
 
-.fill-card .card-header,
-.fill-card .card-header * {
-  font-family: var(--sans) !important;
-  font-size: 14px !important;
-  font-weight: 600 !important;
+.card-title {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
   letter-spacing: -0.005em;
-  color: var(--ink) !important;
-  border: none !important;
+  color: var(--ink);
 }
 
 .fill-graph,
@@ -179,12 +184,13 @@ body {
 /* ---------- Masthead ---------- */
 
 .app-header {
-  padding: 14px 24px 12px !important;
-  justify-content: flex-start !important;
-  align-items: flex-end !important;
-  background: var(--paper) !important;
-  border-bottom: 1px solid var(--rule) !important;
-  box-shadow: none !important;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 16px;
+  padding: var(--header-padding);
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
 }
 
 .brand {
@@ -245,13 +251,50 @@ body {
   font-family: var(--mono);
   font-size: 11px;
   color: var(--muted);
-  padding-bottom: 2px;
+  align-self: center;
 }
 
 .data-source-note span + span::before {
   content: "/";
   margin: 0 10px;
   color: var(--rule);
+}
+
+.header-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  align-self: center;
+  gap: 8px;
+}
+
+.header-btn {
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.header-btn:hover {
+  border-color: var(--muted);
+  color: var(--ink);
+}
+
+#wp-open.header-btn {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+#wp-open.header-btn:hover {
+  filter: brightness(1.12);
 }
 
 /* ---------- Sidebar controls ---------- */
@@ -261,7 +304,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 22px;
-  padding: 20px 18px 20px 24px !important;
+  padding: 20px 18px 20px 24px;
   border-right: 1px solid var(--rule-soft);
   background: rgba(251, 248, 242, 0.55);
   overflow-y: auto;
@@ -364,6 +407,11 @@ body {
     height: auto;
   }
 
+  /* Size the workspace to its content instead of sharing a fixed height */
+  .app-shell > .workspace {
+    flex: none;
+  }
+
   .workspace,
   .app-shell .workspace > .dashboard,
   .lower-row {
@@ -395,5 +443,13 @@ body {
 
   .brand-name {
     font-size: 22px;
+  }
+
+  .brand {
+    min-width: 0;
+  }
+
+  .header-actions {
+    align-self: center;
   }
 }

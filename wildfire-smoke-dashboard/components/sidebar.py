@@ -309,7 +309,7 @@ def sidebar(season: str, day: str) -> dmc.AppShellNavbar:
                 exposure_section(),
                 counties_section(season),
             ],
-            h=f"calc(100vh - {HEADER_HEIGHT}px)",
+            h=f"calc(100vh - var(--app-shell-header-height, {HEADER_HEIGHT}px))",
             type="scroll",
             scrollbarSize=6,
         ),

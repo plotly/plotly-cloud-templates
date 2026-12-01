@@ -5,17 +5,24 @@ import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 
-from data import production, wells
+from data import GAS_RANGE, YEAR_RANGE, production, wells
 from rock_types import ROCK_TYPES
 from theme import (
+    ACCENT,
     BASE_LAYOUT,
     FORMATION_GROUPS,
     GRID,
     MUTED,
+    OTHER_COLOR,
     ROCK_TYPE_FILLS,
+    SEQUENTIAL,
     SURFACE,
     formation_color,
 )
+from theme import TEXT as TEXT_COLOR
+
+COLOR_MODES = {"formation": "Formation", "gas": "Lifetime gas", "year": "Completion year"}
+GAS_TICKS = [1, 10, 100, 1000]
 
 MAP_CENTER = dict(lat=wells["lat"].mean(), lon=wells["lon"].mean())
 UNSELECTED = dict(marker=dict(opacity=0.15))
@@ -53,26 +60,110 @@ def _groups(dff):
             yield group, group_df
 
 
-def well_map(dff, selected):
+CUSTOMDATA = ["well_id", "formation", "operator", "lithofacies", "cum_mmcf", "completed"]
+HOVER = (
+    "<b>Well %{customdata[0]}</b> · %{customdata[1]}<br>"
+    "%{customdata[3]}<br>"
+    "%{customdata[4]:,.1f} MMcf lifetime · completed %{customdata[5]}"
+)
+
+
+def _colorbar(color_by, **overrides):
+    bar = dict(
+        thickness=10,
+        outlinewidth=0,
+        len=0.6,
+        tickfont=dict(color=MUTED, size=10),
+        title=dict(
+            text="MMcf" if color_by == "gas" else "Year",
+            font=dict(color=MUTED, size=11),
+        ),
+    )
+    if color_by == "gas":
+        bar.update(tickvals=np.log10(GAS_TICKS), ticktext=[f"{t:,}" for t in GAS_TICKS])
+    return dict(bar, **overrides)
+
+
+def _well_marker_traces(dff, selected, trace_type, coords, marker, colorbar, **trace_kw):
+    """Well marker traces, either one per formation group (color_by="formation")
+    or one continuous-color trace. Wells with no value for the color fall back
+    to a neutral "Unknown" trace so they never disappear."""
+    color_by = trace_kw.pop("color_by")
+    if color_by == "formation":
+        parts = [
+            (group, g, dict(marker, color=formation_color(group)), True)
+            for group, g in _groups(dff)
+        ]
+    else:
+        values = (
+            np.log10(dff["cum_mmcf"].clip(lower=0.1))
+            if color_by == "gas"
+            else dff["completed"].astype(float)
+        )
+        cmin, cmax = GAS_RANGE if color_by == "gas" else YEAR_RANGE
+        known = values.notna()
+        parts = [
+            (
+                COLOR_MODES[color_by],
+                dff[known],
+                dict(
+                    marker,
+                    color=values[known],
+                    colorscale=SEQUENTIAL,
+                    cmin=cmin,
+                    cmax=cmax,
+                    colorbar=colorbar,
+                ),
+                False,
+            )
+        ]
+        if (~known).any():
+            parts.append(("Unknown", dff[~known], dict(marker, color=OTHER_COLOR), False))
+
+    traces = []
+    for name, g, mk, legend in parts:
+        if g.empty:
+            continue
+        if callable(mk.get("size")):
+            mk = dict(mk, size=mk["size"](g))
+        traces.append(
+            trace_type(
+                **coords(g),
+                mode="markers",
+                name=name,
+                marker=mk,
+                showlegend=legend,
+                customdata=g[CUSTOMDATA],
+                hovertemplate=HOVER + "<extra></extra>",
+                selectedpoints=_selected_points(g, selected),
+                unselected=UNSELECTED,
+                **trace_kw,
+            )
+        )
+    return traces
+
+
+def _gas_size(g):
+    """Marker area scales with lifetime gas, so big producers stand out."""
+    max_gas = wells["cum_mmcf"].max()
+    return 5 + 15 * np.sqrt(g["cum_mmcf"] / max_gas)
+
+
+def well_map(dff, selected, color_by="formation"):
     if dff.empty:
         return empty_figure()
 
-    fig = go.Figure()
-    for group, g in _groups(dff):
-        fig.add_trace(
-            go.Scattermap(
-                lat=g["lat"],
-                lon=g["lon"],
-                mode="markers",
-                name=group,
-                marker=dict(size=10, color=formation_color(group)),
-                customdata=g[["well_id", "operator", "formation"]],
-                hovertemplate="<b>Well %{customdata[0]}</b><br>"
-                "%{customdata[2]}<br>%{customdata[1]}<extra></extra>",
-                selectedpoints=_selected_points(g, selected),
-                unselected=UNSELECTED,
-            )
+    fig = go.Figure(
+        _well_marker_traces(
+            dff,
+            selected,
+            go.Scattermap,
+            lambda g: dict(lat=g["lat"], lon=g["lon"]),
+            dict(size=_gas_size, opacity=0.85),
+            _colorbar(color_by, x=0.99, xanchor="right", y=0.5, bgcolor="rgba(255,255,255,0.85)"),
+            color_by=color_by,
         )
+    )
     fig.update_layout(
         BASE_LAYOUT,
         map=dict(style="carto-positron", center=MAP_CENTER, zoom=7.5),
@@ -122,30 +213,26 @@ def _rock_type_traces(visible):
     return traces
 
 
-def ternary(dff, selected, show_wells=True, show_rock_types=True):
+def ternary(dff, selected, show_wells=True, show_rock_types=True, color_by="formation"):
     fig = go.Figure(_rock_type_traces(show_rock_types))
-    for group, g in _groups(dff):
-        fig.add_trace(
-            go.Scatterternary(
-                a=g["Quartz"],
-                b=g["Carbonate"],
-                c=g["Clay"],
-                mode="markers",
-                name=group,
-                marker=dict(
-                    size=9,
-                    color=formation_color(group),
-                    line=dict(color=SURFACE, width=1),
-                ),
-                customdata=g[["well_id", "formation"]],
-                hovertemplate="<b>Well %{customdata[0]}</b> · %{customdata[1]}<br>"
-                "Quartz %{a:.0f}% · Carbonate %{b:.0f}% · Clay %{c:.0f}%"
-                "<extra></extra>",
-                selectedpoints=_selected_points(g, selected),
-                unselected=UNSELECTED,
-                visible=show_wells,
-            )
+    fig.add_traces(
+        _well_marker_traces(
+            dff,
+            selected,
+            go.Scatterternary,
+            lambda g: dict(a=g["Quartz"], b=g["Carbonate"], c=g["Clay"]),
+            dict(size=9, line=dict(color=SURFACE, width=1)),
+            _colorbar(color_by, x=1.0, xanchor="left"),
+            color_by=color_by,
+            visible=show_wells,
         )
+    )
+    # Composition belongs in the ternary hover, not the map's
+    fig.update_traces(
+        selector=dict(mode="markers"),
+        hovertemplate=HOVER
+        + "<br>Quartz %{a:.0f}% · Carbonate %{b:.0f}% · Clay %{c:.0f}%<extra></extra>",
+    )
 
     axis = dict(
         min=0,
@@ -243,7 +330,172 @@ def formation_bar(dff, selected):
     return fig
 
 
-def production_lines(dff, selected):
+def lithofacies_gas(dff, selected):
+    """Lifetime gas of every well, one row per lithofacies, sorted by median.
+    Answers the question the ternary raises: does rock type predict output?
+
+    Each row: a light band for the middle 50% of wells, the wells as dots, and
+    one dark median tick. Median values sit in their own column on the right
+    so they never collide with the dots."""
+    if dff.empty:
+        return empty_figure()
+
+    gas = dff.assign(cum_mmcf=dff["cum_mmcf"].clip(lower=0.1))
+    stats = gas.groupby("lithofacies")["cum_mmcf"].agg(
+        median="median",
+        size="size",
+        q1=lambda v: v.quantile(0.25),
+        q3=lambda v: v.quantile(0.75),
+    )
+    stats = stats.sort_values("median")
+    overall = gas["cum_mmcf"].median()
+    MEDIAN_INK = "#0D366B"
+
+    fig = go.Figure()
+    # Interquartile bands, drawn first so they sit behind the dots
+    for name, row in stats.iterrows():
+        fig.add_trace(
+            go.Scatter(
+                x=[row["q1"], row["q3"]],
+                y=[name, name],
+                mode="lines",
+                line=dict(color="rgba(42,120,214,0.16)", width=14),
+                hovertemplate=f"<b>{name}</b><br>Middle 50%: "
+                f"{row['q1']:,.0f}–{row['q3']:,.0f} MMcf<extra></extra>",
+                showlegend=False,
+            )
+        )
+    # Wells as jittered dots (a Box trace with the box itself hidden)
+    for name in stats.index:
+        g = gas[gas["lithofacies"] == name]
+        fig.add_trace(
+            go.Box(
+                x=g["cum_mmcf"],
+                y=[name] * len(g),
+                orientation="h",
+                name=name,
+                boxpoints="all",
+                jitter=0.5,
+                pointpos=0,
+                line=dict(width=0),
+                fillcolor="rgba(0,0,0,0)",
+                marker=dict(color=ACCENT, size=5, opacity=0.5),
+                customdata=g[CUSTOMDATA],
+                hovertemplate=HOVER + "<extra></extra>",
+                hoveron="points",
+                selectedpoints=_selected_points(g, selected),
+                selected=dict(marker=dict(opacity=0.9)),
+                unselected=dict(marker=dict(opacity=0.08)),
+                showlegend=False,
+            )
+        )
+    fig.add_trace(
+        go.Scatter(
+            x=stats["median"],
+            y=stats.index,
+            mode="markers",
+            marker=dict(symbol="line-ns", size=18, line=dict(width=3, color=MEDIAN_INK)),
+            customdata=stats["size"],
+            hovertemplate="<b>%{y}</b><br>Median %{x:,.0f} MMcf · %{customdata} wells"
+            "<extra></extra>",
+            showlegend=False,
+        )
+    )
+    fig.add_vline(x=overall, line=dict(color=MUTED, width=1, dash="dot"))
+
+    # Right-hand column: header plus one median value per row.
+    # Annotations on a log axis are positioned in log10 units.
+    annotations = [
+        dict(
+            x=np.log10(overall), y=1, xref="x", yref="paper", yanchor="bottom",
+            text=f"All wells {overall:,.0f}", font=dict(size=10, color=MUTED),
+        ),
+        dict(
+            x=1.01, y=1, xref="paper", yref="paper", xanchor="left", yanchor="bottom",
+            text="Median", font=dict(size=10, color=MUTED),
+        ),
+    ] + [
+        dict(
+            x=1.01, y=name, xref="paper", yref="y", xanchor="left",
+            text=f"<b>{row['median']:,.0f}</b>",
+            font=dict(size=11, color=MEDIAN_INK if row["median"] >= overall else MUTED),
+        )
+        for name, row in stats.iterrows()
+    ]
+    fig.update_layout(
+        BASE_LAYOUT,
+        annotations=[dict(a, showarrow=False) for a in annotations],
+        margin=dict(l=8, r=56, t=24, b=32),
+        xaxis=dict(
+            title="Lifetime gas per well (MMcf, log scale)",
+            type="log",
+            range=[-1.15, np.log10(gas["cum_mmcf"].max()) + 0.15],
+            tickvals=[0.1, *GAS_TICKS],
+            ticktext=["0.1", *[f"{t:,}" for t in GAS_TICKS]],
+            gridcolor=GRID,
+            zeroline=False,
+        ),
+        yaxis=dict(
+            categoryorder="array",
+            categoryarray=list(stats.index),
+            tickvals=list(stats.index),
+            ticktext=[f"{n} ({c})" for n, c in zip(stats.index, stats["size"])],
+            ticks="",
+            ticksuffix="  ",
+            showgrid=False,
+            automargin=True,
+        ),
+        dragmode=False,
+        clickmode="event",
+        hovermode="closest",
+        uirevision="lithofacies",
+    )
+    return fig
+
+
+def well_sparkline(well_id):
+    """Annual production of one well, for the spotlight panel."""
+    prod = production[(production["well_id"] == well_id) & (production["mcf"] > 0)]
+    prod = prod.sort_values("Year")
+    if prod.empty:
+        return empty_figure("No production reported")
+    peak = prod.loc[prod["mcf"].idxmax()]
+    fig = go.Figure(
+        go.Scatter(
+            x=prod["Year"],
+            y=prod["mcf"],
+            mode="lines",
+            line=dict(color=ACCENT, width=2, shape="spline", smoothing=0.6),
+            fill="tozeroy",
+            fillcolor="rgba(42,120,214,0.12)",
+            hovertemplate="%{x}: %{y:,.0f} Mcf<extra></extra>",
+        )
+    )
+    fig.add_trace(
+        go.Scatter(
+            x=[peak["Year"]],
+            y=[peak["mcf"]],
+            mode="markers+text",
+            marker=dict(color=ACCENT, size=7, line=dict(color=SURFACE, width=2)),
+            text=[f"peak {peak['mcf'] / 1000:,.0f}k"],
+            textposition="top center",
+            textfont=dict(size=10, color=MUTED),
+            hoverinfo="skip",
+            cliponaxis=False,
+        )
+    )
+    fig.update_layout(
+        BASE_LAYOUT,
+        showlegend=False,
+        margin=dict(l=4, r=4, t=18, b=20),
+        xaxis=dict(showgrid=False, tickfont=dict(size=10), nticks=5),
+        yaxis=dict(visible=False, rangemode="tozero"),
+        hovermode="x",
+    )
+    return fig
+
+
+def production_lines(dff, selected, year=None):
     well_ids = dff["well_id"] if selected is None else dff["well_id"][dff["well_id"].isin(selected)]
     if well_ids.empty:
         return empty_figure()
@@ -313,4 +565,11 @@ def production_lines(dff, selected):
         hovermode="closest",
         uirevision="production",
     )
+    if year is not None:
+        # Timeline playhead
+        fig.add_vline(x=year, line=dict(color=TEXT_COLOR, width=1.5))
+        fig.add_annotation(
+            x=year, y=1, yref="paper", yanchor="bottom", text=f"<b>{year}</b>",
+            showarrow=False, font=dict(size=11, color=TEXT_COLOR),
+        )
     return fig

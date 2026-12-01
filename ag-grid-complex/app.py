@@ -18,7 +18,7 @@ from dash import Input, Output, Patch, State, clientside_callback, ctx, dcc, htm
 from dash._hooks import HooksManager
 
 import desk
-from why_plotly import add_why_plotly
+from why_plotly import add_why_plotly, header_buttons
 
 # Skip installed Dash plugins (such as the Plotly Studio Embedded chat) so the
 # desk renders on its own. Dash loads them once per process, on first app init
@@ -372,6 +372,7 @@ topbar = html.Header([
     html.Div([
         html.Span([html.I(className="live"), "Market open"], className="mkt"),
         html.Span(f"{desk.TODAY:%a %d %b %Y}", className="mono dim"),
+        html.Div(header_buttons("ag-grid-complex", className="top-btn"), className="top-actions"),
     ], className="top-right"),
 ], className="topbar")
 
@@ -477,7 +478,7 @@ app.layout = html.Div([
     html.Main([screen, propose, check, release], className="main"),
     footer,
 ], className="app")
-add_why_plotly(app, "ag-grid-complex")
+add_why_plotly(app, "ag-grid-complex", floating=False)
 
 
 # Navigation ------------------------------------------------------------------

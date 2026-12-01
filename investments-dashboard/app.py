@@ -9,6 +9,7 @@ from callbacks import performance as performance_callbacks
 from callbacks import portfolio as portfolio_callbacks
 from callbacks import fees as fees_callbacks
 from callbacks import export_all as export_all_callbacks
+from why_plotly import add_why_plotly
 
 app = dash.Dash(
     __name__,
@@ -196,6 +197,7 @@ app.layout = dmc.MantineProvider(
         ),
     ]
 )
+add_why_plotly(app, "investments-dashboard")
 
 @callback(
     Output("page-content", "children"),

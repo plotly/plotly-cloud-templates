@@ -4,16 +4,15 @@ from dataclasses import fields
 from urllib.parse import urlencode
 
 import dash_ag_grid as dag
-import dash_design_kit as ddk
 from dash import Dash, Input, Output, State, callback, dcc, html, no_update
 import flask
 from flask import Response, abort
 from flask_caching import Cache
 
 import engine
-from code_panel import code_panel
 from figures import convergence_chart, distribution_chart, empty_figure, fan_chart
 from report import build_report, report_title
+from why_plotly import add_why_plotly, header_buttons
 
 app = Dash(
     __name__,
@@ -253,11 +252,15 @@ comparison_grid = dag.AgGrid(
     defaultColDef={"filter": True, "sortable": True},
     dashGridOptions={
         "theme": {
-            "function": "themeBalham.withPart(colorSchemeDark).withParams({"
+            # Only the base themes are in scope here (no colorSchemeDark),
+            # so the dark palette is spelled out as params.
+            "function": "themeBalham.withParams({"
             "backgroundColor: '#132326', foregroundColor: '#E3ECEB', "
-            "headerBackgroundColor: '#0F1C1E', borderColor: '#24383B', "
-            "oddRowBackgroundColor: '#0F1C1E', accentColor: '#3DB8A8', "
-            "fontFamily: 'IBM Plex Sans'})"
+            "chromeBackgroundColor: '#0F1C1E', "
+            "headerBackgroundColor: '#0F1C1E', headerTextColor: '#7FC8BE', "
+            "borderColor: '#24383B', oddRowBackgroundColor: '#0F1C1E', "
+            "accentColor: '#3DB8A8', browserColorScheme: 'dark', "
+            "fontFamily: 'IBM Plex Sans', fontSize: 13})"
         },
         "animateRows": True,
         "pagination": True,
@@ -269,19 +272,23 @@ comparison_grid = dag.AgGrid(
 )
 
 
+def card_header(title: str):
+    return html.Div(html.H2(title, className="card-title"), className="card-header")
+
+
 def chart_card(title: str, graph_id: str, extra=None):
     children = [
-        ddk.CardHeader(title=title),
-        ddk.Graph(id=graph_id, config=GRAPH_CONFIG, className="fill-graph"),
+        card_header(title),
+        dcc.Graph(id=graph_id, config=GRAPH_CONFIG, className="fill-graph"),
     ]
     if extra is not None:
         children.append(extra)
-    return ddk.Card(className="fill-card", children=children)
+    return html.Div(className="card fill-card", children=children)
 
 
 def dashboard_layout():
     return [
-        ddk.Header(
+        html.Header(
             className="app-header",
             children=[
                 html.Div(
@@ -302,7 +309,7 @@ def dashboard_layout():
                             "closed-form validation",
                             className="data-source-note",
                         ),
-                        code_panel(engine.__file__),
+                        *header_buttons("monte_carlo", className="header-btn"),
                     ],
                     className="header-meta",
                 ),
@@ -334,11 +341,11 @@ def dashboard_layout():
                                     "Convergence · running estimate with 95% band",
                                     "convergence-chart",
                                 ),
-                                ddk.Card(
-                                    className="fill-card",
+                                html.Div(
+                                    className="card fill-card",
                                     children=[
-                                        ddk.CardHeader(
-                                            title="Variance reduction · same path count"
+                                        card_header(
+                                            "Variance reduction · same path count"
                                         ),
                                         comparison_grid,
                                         html.Div(
@@ -359,10 +366,11 @@ def dashboard_layout():
     ]
 
 
-app.layout = ddk.App(
+app.layout = html.Div(
     className="app-shell",
     children=[html.Div(dashboard_layout(), className="page-content")],
 )
+add_why_plotly(app, "monte_carlo", floating=False)
 
 
 # ---------------------------------------------------------------------------

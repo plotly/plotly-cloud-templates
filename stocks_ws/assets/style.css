@@ -1,50 +1,73 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap");
+
+/* Ashgrove Capital theme. Python-side colors live in theme.py. */
+:root {
+  --accent: #2f5f8a;
+  --accent-positive: #3a8a5c;
+  --accent-negative: #b85450;
+  --background-page: #eef2f5;
+  --background-content: #ffffff;
+  --text: #1f2933;
+  --text-muted: #7b8794;
+  --border: #e4e7eb;
+  --control-border: #d9dee3;
+  --control-radius: 4px;
+  --font-family: "Inter", sans-serif;
+  --font-family-headings: "Inter", sans-serif;
+  --font-size: 15px;
+  --header-background: #2b3e50;
+  --header-text: #ffffff;
+  --header-padding: 0 18px;
+  --header-height: 56px;
+  --header-shadow: none;
+  --card-background: #ffffff;
+  --card-padding: 12px 14px;
+  --card-border: 1px solid var(--border);
+  --card-radius: 6px;
+  --card-shadow: none;
+  --card-header-border: #e6ecf1;
+  --card-title-size: 14px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 /* One-screen shell: header on top, dashboard fills the rest, no page scroll */
 html,
 body {
   height: 100%;
   overflow: hidden;
-  background:
-    radial-gradient(1200px 600px at 0% 0%, rgba(124, 58, 237, 0.07), transparent 60%),
-    radial-gradient(900px 500px at 100% 100%, rgba(6, 182, 212, 0.07), transparent 60%),
-    #f6f7fb !important;
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size);
+  color: var(--text);
+  background: var(--background-page);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-family-headings);
+  color: var(--text);
 }
 
 .app-shell {
-  background: transparent !important;
-}
-
-.app-shell,
-.app-shell > * {
-  padding: 0 !important;
-  margin: 0 !important;
-  max-width: none !important;
-}
-
-/* The unlicensed-DDK banner is injected as a sibling above the shell, so the
-   shell's parent owns the viewport and the shell takes what's left */
-:has(> .app-shell) {
   height: 100vh;
+  min-height: 0;
   display: flex;
   flex-direction: column;
 }
 
-.app-shell {
-  flex: 1 1 0;
-  /* DDK gives .ddk-container min-height: 100vh, which ignores the banner */
-  min-height: 0 !important;
-  display: flex !important;
-  flex-direction: column;
-}
-
-/* Only the dashboard grows; DDK's header would otherwise stretch too */
+/* Only the dashboard grows */
 .app-shell > * {
-  flex: 0 0 auto !important;
+  flex: 0 0 auto;
 }
 
 .app-shell > .dashboard-loading {
-  flex: 1 1 0 !important;
+  flex: 1 1 0;
 }
 
 .dashboard-loading,
@@ -77,30 +100,42 @@ body {
   min-height: 0;
 }
 
+/* Cards */
+.card {
+  background: var(--card-background);
+  padding: var(--card-padding);
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+}
+
+.card-header {
+  margin: 0 0 8px;
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--card-header-border);
+}
+
+.card-title {
+  margin: 0;
+  font-family: var(--font-family-headings);
+  font-size: var(--card-title-size);
+  font-weight: 600;
+  line-height: 1.3;
+  color: #3e5468;
+}
+
 /* Cards stretch to their grid cell; their graph or grid takes the leftover */
 .fill-card {
-  display: flex !important;
+  display: flex;
   flex-direction: column;
   min-width: 0;
   min-height: 0;
   height: 100%;
-  box-sizing: border-box;
   overflow: hidden;
-  background: #ffffff !important;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.fill-card:hover {
-  border-color: rgba(29, 78, 216, 0.45) !important;
-  box-shadow: 0 12px 32px rgba(29, 78, 216, 0.16) !important;
-}
-
-/* DDK wraps card children in .card--content; make that the flex column */
-.fill-card > .card--content {
-  flex: 1 1 0;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
+.fill-card > .card-header {
+  flex: 0 0 auto;
 }
 
 .fill-graph,
@@ -120,20 +155,19 @@ body {
   height: 100% !important;
 }
 
-/* Header: deep blue gradient with a bright underline */
+/* Header: flat muted steel blue */
 .app-header {
-  background: linear-gradient(100deg, #0b2a6f 0%, #1d4ed8 50%, #3b82f6 100%) !important;
   position: relative;
-}
-
-.app-header::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #06b6d4, #3b82f6 55%, #93c5fd);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: var(--header-height);
+  padding: var(--header-padding);
+  color: var(--header-text);
+  background: var(--header-background);
+  box-shadow: var(--header-shadow);
 }
 
 /* Header wordmark */
@@ -154,39 +188,34 @@ body {
   display: block;
   width: 4px;
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.55);
 }
 
-/* Rising bars, the last one picked out in the accent */
+/* Rising bars, the last one slightly brighter */
 .brand-mark span:nth-child(1) { height: 30%; }
 .brand-mark span:nth-child(2) { height: 50%; }
 .brand-mark span:nth-child(3) { height: 40%; }
 .brand-mark span:nth-child(4) { height: 70%; }
-.brand-mark span:nth-child(5) { height: 100%; background: #fbbf24; box-shadow: 0 0 10px rgba(251, 191, 36, 0.8); }
+.brand-mark span:nth-child(5) { height: 100%; background: rgba(255, 255, 255, 0.9); }
 
 .brand-name {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  background: linear-gradient(90deg, #ffffff, #dbeafe);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #ffffff;
   line-height: 1.1;
 }
 
 .brand-divider {
   width: 1px;
   height: 24px;
-  background: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .brand-product {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 17px;
-  font-weight: 500;
-  color: #ffffff;
+  font-size: 15px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .header-meta {
@@ -197,7 +226,7 @@ body {
 
 .data-source-note {
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.55);
 }
 
 /* Connection status pill in the header */
@@ -207,10 +236,10 @@ body {
   gap: 8px;
   font-size: 13px;
   font-weight: 500;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.85);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
   padding: 4px 12px;
 }
 
@@ -219,9 +248,8 @@ body {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #4ade80;
-  box-shadow: 0 0 8px #4ade80;
-  animation: pulse 1.6s ease-in-out infinite;
+  background: #5fae7e;
+  animation: pulse 2.4s ease-in-out infinite;
 }
 
 @keyframes pulse {
@@ -230,147 +258,42 @@ body {
     opacity: 1;
   }
   50% {
-    opacity: 0.3;
+    opacity: 0.45;
   }
-}
-
-/* "How it works" code panel, opened by hovering the header icon */
-.code-peek {
-  position: relative;
-  outline: none;
-}
-
-.code-peek-trigger {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  cursor: help;
-  transition: background 0.15s ease;
-}
-
-.code-peek:hover .code-peek-trigger,
-.code-peek:focus-within .code-peek-trigger {
-  --icon-color: #1d4ed8;
-  background: #ffffff;
-  border-color: #ffffff;
-  box-shadow: 0 0 16px rgba(255, 255, 255, 0.5);
-}
-
-.code-peek-icon,
-.code-peek-icon * {
-  color: var(--icon-color, #ffffff) !important;
-  font-size: 14px;
-}
-
-.code-peek-panel {
-  display: none;
-  position: absolute;
-  top: 100%;
-  right: 0;
-  z-index: 2000;
-  /* Transparent gap so the pointer can move from icon to panel */
-  padding-top: 10px;
-  width: min(780px, calc(100vw - 32px));
-}
-
-.code-peek:hover .code-peek-panel,
-.code-peek:focus-within .code-peek-panel {
-  display: block;
-}
-
-.code-peek-body {
-  max-height: calc(100vh - 90px);
-  overflow-y: auto;
-  background: #ffffff;
-  color: #1e1b2e;
-  border: 1px solid #eceef5;
-  border-top: 4px solid #7c3aed;
-  border-radius: 14px;
-  box-shadow: 0 20px 48px rgba(76, 29, 149, 0.18);
-  padding: 16px 20px 8px;
-  text-align: left;
-}
-
-.code-peek-header {
-  border-bottom: 1px solid #eceef5;
-  padding-bottom: 10px;
-  margin-bottom: 4px;
-}
-
-.code-peek-title {
-  font-size: 16px;
-  font-family: "Space Grotesk", sans-serif;
-  font-weight: 700;
-  color: #1e1b2e;
-}
-
-.code-peek-subtitle {
-  font-size: 12px;
-  color: #94a3b8;
-}
-
-.code-peek-heading {
-  margin-top: 14px;
-  font-size: 14px;
-  font-weight: 700;
-  color: #6d28d9;
-}
-
-.code-peek-caption {
-  margin: 2px 0 6px;
-  font-size: 13px;
-  color: #64748b;
-}
-
-.code-peek-code pre code,
-.code-peek-code .hljs {
-  font-size: 12px !important;
-  line-height: 1.45;
-  background: transparent !important;
-  padding: 0 !important;
-}
-
-.code-peek-code pre {
-  margin: 0 0 8px;
-  padding: 10px 12px;
-  background: #f8f7ff;
-  border: 1px solid #eee9fe;
-  border-left: 3px solid #7c3aed;
-  border-radius: 8px;
-  font-size: 12px;
-  line-height: 1.45;
-  overflow-x: auto;
 }
 
 /* Watchlist cards */
 .ticker-card {
   position: relative;
-  border-top-width: 1px !important;
+  background: color-mix(in srgb, var(--slot-color) 5%, #ffffff);
+  border-color: color-mix(in srgb, var(--slot-color) 22%, #e4e7eb);
 }
 
-/* Per-slot neon bar along the top edge; color comes from --slot-color */
+/* Thin per-slot rule along the top edge; color comes from --slot-color */
 .ticker-card::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 14px;
-  right: 14px;
+  top: -1px;
+  left: -1px;
+  right: -1px;
   height: 3px;
-  border-radius: 0 0 3px 3px;
+  border-radius: 6px 6px 0 0;
   background: var(--slot-color);
-  box-shadow: 0 2px 10px var(--slot-color);
 }
 
-.ticker-select .Select-control,
-.ticker-select .Select-value-label {
-  font-family: "Space Grotesk", sans-serif;
-  font-weight: 700;
-  color: #1e1b2e !important;
+.ticker-select.dash-dropdown {
+  flex: 0 0 auto;
+  font-family: var(--font-family-headings);
+  font-weight: 600;
+  color: var(--text);
+  background: var(--background-content);
+  border: 1px solid var(--control-border);
+  border-radius: var(--control-radius);
+}
+
+.ticker-select.dash-dropdown:hover,
+.ticker-select.dash-dropdown[data-state="open"] {
+  border-color: var(--accent);
 }
 
 .ticker-quote {
@@ -383,10 +306,10 @@ body {
 
 .ticker-price {
   font-family: "JetBrains Mono", monospace;
-  font-size: 24px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: #1e1b2e;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -395,22 +318,23 @@ body {
   font-family: "JetBrains Mono", monospace;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  padding: 1px 8px;
-  border-radius: 999px;
+  font-weight: 500;
+  padding: 1px 7px;
+  border-radius: 4px;
 }
 
 .ticker-change.up {
-  color: #059669;
-  background: rgba(16, 185, 129, 0.12);
+  color: var(--accent-positive);
+  background: rgba(58, 138, 92, 0.1);
 }
 
 .ticker-change.down {
-  color: #e11d48;
-  background: rgba(244, 63, 94, 0.1);
+  color: var(--accent-negative);
+  background: rgba(184, 84, 80, 0.1);
 }
 
 .ticker-change.flat {
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 
 /* Small screens: fall back to a normal scrolling page */
@@ -421,13 +345,17 @@ body {
     overflow: auto;
   }
 
-  :has(> .app-shell),
   .app-shell {
     height: auto;
   }
 
-  .app-shell {
+  .app-shell > .dashboard-loading {
     flex: 0 0 auto;
+  }
+
+  .dashboard-loading,
+  .dashboard-loading > .dashboard-loading {
+    height: auto;
   }
 
   .dashboard {
@@ -460,12 +388,11 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  /* !important: .app-shell > * zeroes padding on shell children */
-  padding: 8px 18px !important;
+  padding: 8px 18px;
   font-size: 13px;
-  color: #92400e;
-  background: linear-gradient(90deg, #fef3c7, #fde68a 50%, #fef3c7);
-  border-bottom: 1px solid #fcd34d;
+  color: #7a5c2e;
+  background: #f5efe2;
+  border-bottom: 1px solid #e8dcc2;
 }
 
 .market-banner[hidden] {
@@ -477,6 +404,108 @@ body {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #f59e0b;
-  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+  background: #c4a065;
+}
+
+/* Header buttons: View source + Why Plotly (header_buttons in app.py),
+   32px tall to line up with the status pill */
+.app-header .brand {
+  flex: none;
+}
+
+.header-meta {
+  min-width: 0;
+  gap: 8px;
+}
+
+.header-meta .data-source-note {
+  min-width: 0;
+  margin-right: 8px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.header-meta .stream-status {
+  flex: none;
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+.wp-hbtn.header-btn {
+  flex: none;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.15s ease;
+}
+
+.wp-hbtn.header-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+#wp-open.header-btn {
+  border-color: #fff;
+  background: #fff;
+  color: var(--header-background);
+}
+
+#wp-open.header-btn:hover {
+  background: #e3eaf1;
+}
+
+@media (max-width: 1180px) {
+  .header-meta .data-source-note {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-header .brand {
+    gap: 10px;
+  }
+
+  .header-meta {
+    gap: 6px;
+  }
+
+  /* Phones: the status pill collapses to its live dot (the market banner
+     below the header still says when markets are closed) */
+  .header-meta .stream-status {
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    margin-right: 2px;
+    box-sizing: border-box;
+    font-size: 0;
+  }
+
+  .wp-hbtn.header-btn {
+    padding: 0 9px;
+  }
+}
+
+/* Dash 4 component theme: swap Dash's default purple for the app accent */
+:root {
+  --Dash-Fill-Interactive-Strong: var(--accent);
+  --Dash-Fill-Interactive-Weak: rgba(47, 95, 138, 0.06);
+  --Dash-Fill-Primary-Hover: rgba(47, 95, 138, 0.05);
+  --Dash-Fill-Primary-Active: rgba(47, 95, 138, 0.1);
+  --Dash-Stroke-Strong: #c3ccd5;
+  --Dash-Text-Strong: var(--text);
+}
+
+/* Dropdown search box: Dash makes it sticky 8px below the top with a
+   transparent margin, so options scroll visibly through that gap. Paint the
+   gap with the menu background so options disappear cleanly under it. */
+.dash-dropdown-search-container {
+  z-index: 1;
+  box-shadow: 0 0 0 calc(var(--Dash-Spacing) * 2) var(--Dash-Fill-Inverse-Strong);
 }

@@ -13,7 +13,6 @@ from functools import lru_cache
 from zoneinfo import ZoneInfo
 
 import dash_ag_grid as dag
-import dash_design_kit as ddk
 import plotly.graph_objects as go
 import yfinance as yf
 from dash import ALL, Dash, Input, Output, Patch, callback, ctx, dcc, html, set_props
@@ -22,7 +21,6 @@ from dash.mcp import configure_mcp_server, mcp_enabled
 from fastapi import Response
 from dash_devtools_plus import configure_devtools_plus
 
-from code_panel import code_panel
 from constants import (
     CALLBACK_THREADS,
     CHART_POINTS,
@@ -39,12 +37,21 @@ from constants import (
     SYMBOL_OPTIONS,
 )
 from feed import feed
-from theme import BRAND_VIOLET, GRID_LINE, NEGATIVE, NEUTRAL, POSITIVE, SLOT_COLORS
+from theme import (
+    ACCENT,
+    FIGURE_TEMPLATE,
+    GRID_LINE,
+    NEGATIVE,
+    NEUTRAL,
+    POSITIVE,
+    SLOT_COLORS,
+)
+from why_plotly import add_why_plotly, header_buttons
 
 # Debug-only drawer in Dash Dev Tools; inactive unless app.run(debug=True).
 # Must be configured before the Dash instance is created.
 configure_devtools_plus(
-    accent_color=BRAND_VIOLET,
+    accent_color=ACCENT,
     editor="vscode",
     project_root=Path(__file__).resolve().parent,
 )
@@ -99,7 +106,7 @@ def make_sparkline(
             x=times or [],
             y=prices or [],
             mode="lines",
-            line={"width": 2, "color": color},
+            line={"width": 1.5, "color": color},
             hovertemplate="%{x|%H:%M} ET<br>$%{y:,.2f}<extra></extra>",
         )
     )
@@ -109,6 +116,7 @@ def make_sparkline(
             line={"color": NEUTRAL, "width": 1, "dash": "dot"},
         )
     fig.update_layout(
+        template=FIGURE_TEMPLATE,
         autosize=True,
         margin=CHART_MARGIN,
         showlegend=False,
@@ -128,16 +136,16 @@ def make_performance_chart(slots: list[dict] | None = None) -> go.Figure:
                 y=percent_series(slot) if slot else [],
                 mode="lines",
                 name=slot["symbol"] if slot else "",
-                line={"width": 2, "color": color},
+                line={"width": 1.5, "color": color},
                 hovertemplate="%{fullData.name}: %{y:+.2%}<extra></extra>",
             )
         )
     fig.update_layout(
+        template=FIGURE_TEMPLATE,
         autosize=True,
         margin={"l": 10, "r": 10, "t": 30, "b": 30},
         hovermode="x unified",
-        # Explicit anchors: the DDK template defaults xanchor to "right",
-        # which hangs the legend off the left edge and shoves the plot over.
+        # Legend sits in a row above the plot, anchored to the left edge.
         legend={
             "orientation": "h",
             "x": 0,
@@ -162,10 +170,15 @@ def make_performance_chart(slots: list[dict] | None = None) -> go.Figure:
 # ---------------------------------------------------------------------------
 
 
-def ticker_card(index: int, symbol: str) -> ddk.Card:
+def card_header(title: str) -> html.Div:
+    """Title row along the top of a card."""
+    return html.Div(html.H2(title, className="card-title"), className="card-header")
+
+
+def ticker_card(index: int, symbol: str) -> html.Div:
     color = SLOT_COLORS[index]
-    return ddk.Card(
-        className="ticker-card fill-card",
+    return html.Div(
+        className="card ticker-card fill-card",
         # Per-slot accent color, so it is computed rather than in style.css
         style={"--slot-color": color},
         children=[
@@ -191,7 +204,7 @@ def ticker_card(index: int, symbol: str) -> ddk.Card:
                 ],
                 className="ticker-quote",
             ),
-            ddk.Graph(
+            dcc.Graph(
                 id={"type": "stock-chart", "index": index},
                 figure=make_sparkline(color),
                 config=GRAPH_CONFIG,
@@ -237,10 +250,10 @@ trades_grid = dag.AgGrid(
         "theme": {
             "function": (
                 "themeQuartz.withParams({"
-                "foregroundColor: '#1E1B2E', headerBackgroundColor: '#F5F3FF',"
-                "headerTextColor: '#5B21B6', accentColor: '#7C3AED',"
-                "borderColor: '#ECEEF5', rowHoverColor: 'rgba(124, 58, 237, 0.06)',"
-                "oddRowBackgroundColor: '#FAFAFE', wrapperBorderRadius: 10,"
+                "foregroundColor: '#1F2933', headerBackgroundColor: '#EDF2F7',"
+                "headerTextColor: '#3E5468', accentColor: '#2F5F8A',"
+                "borderColor: '#E4E7EB', rowHoverColor: 'rgba(47, 95, 138, 0.06)',"
+                "oddRowBackgroundColor: '#F8FAFC', wrapperBorderRadius: 4,"
                 "fontFamily: 'Inter', fontSize: 12, spacing: 4,"
                 "rowHeight: 26, headerHeight: 30, cellHorizontalPadding: 10})"
             )
@@ -256,11 +269,11 @@ trades_grid = dag.AgGrid(
 )
 
 
-app.layout = ddk.App(
+app.layout = html.Div(
     className="app-shell",
     children=[
         dcc.Store(id="watchlist-store"),
-        ddk.Header(
+        html.Header(
             className="app-header",
             children=[
                 html.Div(
@@ -283,7 +296,7 @@ app.layout = ddk.App(
                         html.Div(
                             "Connecting…", id="stream-status", className="stream-status"
                         ),
-                        code_panel(__file__),
+                        *header_buttons("stocks_ws", className="header-btn"),
                     ],
                     className="header-meta",
                 ),
@@ -308,7 +321,7 @@ app.layout = ddk.App(
         dcc.Loading(
             id="dashboard-loading",
             parent_className="dashboard-loading",
-            color=BRAND_VIOLET,
+            color=ACCENT,
             type="circle",
             display="auto",
             overlay_style={"visibility": "visible", "filter": "blur(2px)"},
@@ -323,13 +336,13 @@ app.layout = ddk.App(
                     ),
                     html.Div(
                         [
-                            ddk.Card(
-                                className="fill-card",
+                            html.Div(
+                                className="card fill-card",
                                 children=[
-                                    ddk.CardHeader(
-                                        title="Intraday performance · % vs previous close"
+                                    card_header(
+                                        "Intraday performance · % vs previous close"
                                     ),
-                                    ddk.Graph(
+                                    dcc.Graph(
                                         id="performance-chart",
                                         figure=make_performance_chart(),
                                         config=GRAPH_CONFIG,
@@ -337,10 +350,10 @@ app.layout = ddk.App(
                                     ),
                                 ],
                             ),
-                            ddk.Card(
-                                className="fill-card",
+                            html.Div(
+                                className="card fill-card",
                                 children=[
-                                    ddk.CardHeader(title="Recent trades"),
+                                    card_header("Recent trades"),
                                     trades_grid,
                                 ],
                             ),
@@ -353,6 +366,7 @@ app.layout = ddk.App(
         ),
     ],
 )
+add_why_plotly(app, "stocks_ws", floating=False)
 
 
 # ---------------------------------------------------------------------------

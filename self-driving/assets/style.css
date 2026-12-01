@@ -59,7 +59,11 @@ body {
 }
 
 .header-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: #fff;
+  text-decoration: none;
   font-size: 15px;
   font-weight: 600;
   padding: 6px 12px;
@@ -69,22 +73,10 @@ body {
 
 .header-link:hover {
   background: rgba(255, 255, 255, 0.12);
+  color: #fff;
   text-decoration: none;
 }
 
-.plotly-logo {
-  display: flex;
-  align-items: center;
-  height: 38px;
-  padding: 0 6px;
-  background: #fff;
-  border-radius: 8px;
-}
-
-.plotly-logo img {
-  height: 32px;
-  width: auto;
-}
 
 /* Page: both feeds and the console fit in one viewport on desktop */
 
@@ -313,6 +305,14 @@ body {
 }
 
 @media (max-width: 800px) {
+  .header-label {
+    display: none;
+  }
+
+  .header-link {
+    padding: 6px 9px;
+  }
+
   .page {
     height: auto;
     display: flex;
@@ -343,9 +343,6 @@ body {
     white-space: normal;
   }
 
-  .plotly-logo img {
-    height: 22px;
-  }
 
   .feed-head {
     flex-wrap: wrap;

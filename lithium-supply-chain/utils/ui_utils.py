@@ -2,109 +2,122 @@ import dash_mantine_components as dmc
 from dash import ALL, Input, Output, State, callback, ctx, html
 from dash_iconify import DashIconify
 
-from constants import DEFAULT_SANKEY_NODES, NAVY
+from constants import DEFAULT_SANKEY_NODES
 from utils import data_utils
 
 
-def panel_header(title):
-    return dmc.CardSection(
-        dmc.Text(title, c="white", fw=600, size="sm", ta="center"),
-        style={
-            "backgroundColor": NAVY,
-            "padding": "10px 14px",
-        },
+def section_label(text):
+    return html.Div(text, className="section-label")
+
+
+def panel_header(title, subtitle=None, icon=None):
+    return html.Div(
+        [
+            html.Div(
+                [
+                    DashIconify(icon=icon, width=18, className="panel-icon")
+                    if icon
+                    else None,
+                    html.Span(title, className="panel-title"),
+                ],
+                className="panel-title-row",
+            ),
+            html.Div(subtitle, className="panel-subtitle") if subtitle else None,
+        ],
+        className="panel-header",
+    )
+
+
+def kpi_card(id_, label, icon):
+    return html.Div(
+        [
+            html.Div(
+                [
+                    DashIconify(icon=icon, width=16),
+                    html.Span(label),
+                ],
+                className="kpi-label",
+            ),
+            html.Div("–", id=f"kpi-{id_}-value", className="kpi-value"),
+            html.Div("", id=f"kpi-{id_}-note", className="kpi-note"),
+        ],
+        className="kpi-card",
+    )
+
+
+def kpi_row():
+    return html.Div(
+        [
+            kpi_card("total", "Total supply", "tabler:bolt"),
+            kpi_card("cagr", "Growth outlook", "tabler:trending-up"),
+            kpi_card("country", "Top source country", "tabler:world"),
+            kpi_card("spot", "Spot-market reliance", "tabler:arrows-shuffle"),
+            kpi_card("network", "Active network", "tabler:building-factory-2"),
+        ],
+        className="kpi-row",
     )
 
 
 def sidebar_controls_supply_sankey(df, filter_values):
     years = data_utils.get_year_dropdown_vals(df)
-    return dmc.Card(
+    return html.Div(
         [
-            panel_header("Basic Controls & Filters"),
+            panel_header(
+                "Controls",
+                "Scope the network before you trace it",
+                icon="tabler:adjustments-horizontal",
+            ),
             html.Div(
                 [
-                    dmc.Space(h=10),
-                    html.Div(
-                        [
-                            dmc.Select(
-                                label="Year",
-                                value=years[0],
-                                data=[
-                                    {"value": year, "label": year}
-                                    for year in years
-                                ],
-                                radius="md",
-                                id="year-filter-selection",
-                            ),
-                            dmc.Space(h=10),
-                            dmc.Select(
-                                label="View Top",
-                                placeholder="Select...",
-                                value=data_utils.get_top_x_values()[0][
-                                    "value"
-                                ],
-                                data=data_utils.get_top_x_values(),
-                                radius="md",
-                                id="view-top-data",
-                            ),
-                        ],
-                        style={"padding": "0px 12px"},
+                    section_label("View"),
+                    dmc.Select(
+                        label="Forecast year",
+                        value=years[0],
+                        data=[{"value": year, "label": year} for year in years],
+                        leftSection=DashIconify(icon="tabler:calendar", width=16),
+                        id="year-filter-selection",
                     ),
-                    dmc.Space(h=10),
-                    dmc.Divider(variant="dashed", mx=12),
-                    dmc.Space(h=8),
-                    html.Div(
-                        generate_filter_controls(df, filter_values),
-                        style={"padding": "0px 12px"},
+                    dmc.Select(
+                        label="Nodes per stage",
+                        description="Smaller flows roll up into “Other”",
+                        placeholder="Select...",
+                        value=data_utils.get_top_x_values()[0]["value"],
+                        data=data_utils.get_top_x_values(),
+                        leftSection=DashIconify(icon="tabler:list-numbers", width=16),
+                        id="view-top-data",
                     ),
-                    dmc.Space(h=8),
-                    html.Div(
-                        dmc.Button(
-                            "Clear Filters",
-                            radius="md",
-                            variant="outline",
-                            id="clear-node-filters-btn",
-                        ),
-                        className="flex-row justify-center",
-                        style={"padding": "0px 12px 12px 12px"},
+                    section_label("Filters"),
+                    *generate_filter_controls(df, filter_values),
+                    dmc.Button(
+                        "Clear filters",
+                        variant="light",
+                        color="gray",
+                        fullWidth=True,
+                        leftSection=DashIconify(icon="tabler:filter-off", width=16),
+                        id="clear-node-filters-btn",
                     ),
                 ],
-                style={
-                    "flexGrow": "1",
-                    "overflowY": "auto",
-                    "minHeight": "0px",
-                },
+                className="sidebar-body",
             ),
         ],
-        shadow="sm",
-        radius="md",
-        withBorder=True,
-        style={
-            "width": "280px",
-            "height": "100%",
-            "display": "flex",
-            "flexDirection": "column",
-        },
+        className="sidebar panel",
     )
 
 
 def generate_filter_controls(df, filter_values):
-    controls = []
-    for label, column in filter_values.items():
-        controls.extend(
-            [
-                dmc.MultiSelect(
-                    label=label,
-                    placeholder="Select value(s)...",
-                    data=data_utils.get_filter_dropdown_vals(df, column),
-                    searchable=True,
-                    clearable=True,
-                    id={"type": "global-filters", "index": column},
-                ),
-                dmc.Space(h=8),
-            ]
+    return [
+        dmc.MultiSelect(
+            label=label,
+            placeholder="All",
+            data=data_utils.get_filter_dropdown_vals(df, column),
+            searchable=True,
+            clearable=True,
+            hidePickedOptions=True,
+            maxDropdownHeight=220,
+            id={"type": "global-filters", "index": column},
         )
-    return controls
+        for label, column in filter_values.items()
+    ]
 
 
 def get_node_card(node_nb, value):
@@ -114,9 +127,11 @@ def get_node_card(node_nb, value):
         if node_nb == 1 or node_nb == 2
         else [
             dmc.ActionIcon(
-                DashIconify(icon="humbleicons:times", width=16, color="white"),
-                variant="transparent",
+                DashIconify(icon="tabler:x", width=14),
+                variant="subtle",
+                color="gray",
                 size="sm",
+                **{"aria-label": "Remove this stage"},
                 id={
                     "type": "delete-single-node",
                     "index": f"{node_nb}",
@@ -125,47 +140,35 @@ def get_node_card(node_nb, value):
         ]
     )
     # Wrapped in a plain html.Div (rather than putting id/className directly
-    # on the dmc.Card) because Dash's Card wrapper doesn't accept a `key`
-    # prop, and html.Div does. Without a stable `key` here, React reconciles
-    # this list by position instead of identity: deleting a middle card then
-    # recycles a DOM node (and any stuck focus/CSS state) onto the wrong
-    # card instead of actually removing it.
+    # on a dmc component) because a stable `key` is needed here, and html.Div
+    # accepts one. Without it, React reconciles this list by position instead
+    # of identity: deleting a middle card then recycles a DOM node (and any
+    # stuck focus/CSS state) onto the wrong card instead of removing it.
     return html.Div(
-        dmc.Card(
-            [
-                dmc.CardSection(
-                    dmc.Group(
-                        [dmc.Text("Node", c="white", fw=600, size="sm")]
-                        + delete_icon,
-                        justify="space-between",
-                        style={"height": "100%"},
+        [
+            html.Div(
+                [
+                    html.Span(
+                        "Source" if node_nb == 1 else "Stage",
+                        className="node-step",
                     ),
-                    style={
-                        "backgroundColor": NAVY,
-                        "padding": "0px 14px",
-                        "height": "44px",
-                    },
-                ),
-                dmc.CardSection(
-                    dmc.Select(
-                        placeholder="Select Node...",
-                        data=data_utils.get_node_dropdown_vals(node_nb == 1),
-                        value=value,
-                        radius="md",
-                        comboboxProps={"position": "bottom", "zIndex": 1000},
-                        maxDropdownHeight=160,
-                        id={
-                            "type": "node-selector",
-                            "index": f"{node_nb}",
-                        },
-                    ),
-                    style={"padding": "12px"},
-                ),
-            ],
-            shadow="sm",
-            radius="md",
-            withBorder=True,
-        ),
+                    *delete_icon,
+                ],
+                className="node-card-head",
+            ),
+            dmc.Select(
+                placeholder="Select a dimension...",
+                data=data_utils.get_node_dropdown_vals(node_nb == 1),
+                value=value,
+                comboboxProps={"position": "bottom", "zIndex": 1000},
+                maxDropdownHeight=200,
+                size="sm",
+                id={
+                    "type": "node-selector",
+                    "index": f"{node_nb}",
+                },
+            ),
+        ],
         className="node-card",
         key=f"node-card-{node_nb}",
         id={

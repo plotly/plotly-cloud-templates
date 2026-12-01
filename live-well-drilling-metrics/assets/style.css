@@ -30,6 +30,53 @@ body {
 
 /* Header */
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+}
+
+.header-btn {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+/* beat .wp-hbtn's color: inherit, injected after this sheet */
+a.header-btn {
+  color: var(--ink-2);
+}
+
+.header-btn:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+  color: var(--ink);
+}
+
+#wp-open.header-btn {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+#wp-open.header-btn:hover {
+  filter: brightness(1.1);
+}
+
+/* Header is full of controls: drop to icon-only buttons before it overflows */
+@media (max-width: 1100px) {
+  .header-actions .wp-hbtn-label { display: none; }
+  .header-actions { padding-left: 12px; }
+}
+
 .brand-mark {
   display: grid;
   place-items: center;

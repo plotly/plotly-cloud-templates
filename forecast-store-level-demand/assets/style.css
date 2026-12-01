@@ -57,11 +57,52 @@ body {
   color: rgba(255, 255, 255, 0.72);
 }
 
-.header-badge {
-  background: rgba(255, 255, 255, 0.12) !important;
-  color: #fff !important;
-  text-transform: none !important;
-  font-weight: 500 !important;
+.timeframe-field {
+  margin-left: auto;
+}
+
+.timeframe {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-size: 13px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.timeframe-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.timeframe-item svg {
+  color: var(--muted);
+}
+
+.timeframe-item.forecast svg {
+  color: var(--forecast);
+}
+
+.timeframe-key {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.timeframe-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--line);
+}
+
+@media (max-width: 1100px) {
+  .timeframe-field {
+    margin-left: 0;
+  }
 }
 
 /* Page */
@@ -345,5 +386,50 @@ body {
 
   .filters .mantine-Select-root {
     width: 100% !important;
+  }
+}
+
+/* Header buttons: View source + Why Plotly (header_buttons in app.py) */
+.topbar > :first-child {
+  margin-right: auto;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.wp-hbtn.topbar-btn {
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.15s ease;
+}
+
+.wp-hbtn.topbar-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+#wp-open.topbar-btn {
+  border-color: #e9f3ee;
+  background: #e9f3ee;
+  color: var(--brand);
+}
+
+#wp-open.topbar-btn:hover {
+  background: #fff;
+}
+
+@media (max-width: 640px) {
+  .wp-hbtn.topbar-btn {
+    padding: 0 10px;
   }
 }

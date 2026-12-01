@@ -66,31 +66,26 @@ def highlight_active_study(active_id, ids):
     Input("invert-toggle",         "checked"),
     Input("reset-annotations-btn", "n_clicks"),
     Input("draw-mode-select",      "value"),
-    State("xray-annotations",      "data"),
     State("annotations-store",     "data"),
     State("finding-label-select",  "value"),
     State("severity-select",       "value"),
     State("annotation-note",       "value"),
-    prevent_initial_call=True,
 )
 def update_xray(relayout, study_id, window, level, invert,
                 reset_clicks, draw_mode,
-                stored, by_study, label, severity, note):
+                by_study, label, severity, note):
     triggered = ctx.triggered_id
-    stored    = stored or []
     by_study  = dict(by_study or {})
     study     = get_study(study_id) if study_id else {}
     key       = study_id or ""
+    # The app-level per-study store is the source of truth: it survives page
+    # switches, and loading from it also covers a study switch or page mount.
+    stored    = list(by_study.get(key, []))
 
     drawing_event = False
 
     if triggered == "reset-annotations-btn":
         stored = []
-
-    elif triggered == "current-study-id":
-        # Switched study — load this study's saved annotations (persisted),
-        # do NOT clear. New studies start empty.
-        stored = list(by_study.get(key, []))
 
     elif triggered == "xray-graph" and relayout:
         if "shapes" in relayout:

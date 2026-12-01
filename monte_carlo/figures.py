@@ -17,6 +17,22 @@ SAMPLE_PATH = DARK["SAMPLE_PATH"]
 SELECTED = DARK["SELECTED"]
 SURFACE = DARK["SURFACE"]
 
+FONT_FAMILY = "IBM Plex Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
+
+# Dark-mode chart template (fonts, text color, palette, backgrounds) from the
+# same theme values as assets/style.css. Traces still set their own colors.
+TEMPLATE = go.layout.Template(
+    layout={
+        "font": {"family": FONT_FAMILY, "color": INK, "size": 12},
+        "colorway": [BRAND_PRIMARY, KNOCKED, SELECTED, "#C9A227", MUTED],
+        "plot_bgcolor": SURFACE,
+        "paper_bgcolor": SURFACE,
+        "hovermode": "closest",
+        "xaxis": {"gridcolor": GRID_LINE, "linecolor": GRID_LINE, "zeroline": False, "automargin": True},
+        "yaxis": {"gridcolor": GRID_LINE, "linecolor": GRID_LINE, "zeroline": False, "automargin": True},
+    }
+)
+
 AXIS = {"gridcolor": GRID_LINE, "tickfont": {"color": MUTED}, "zeroline": False}
 LEGEND = {
     "orientation": "h",
@@ -30,6 +46,7 @@ LEGEND = {
 
 def _base_layout(fig: go.Figure, **layout):
     fig.update_layout(
+        template=TEMPLATE,
         autosize=True,
         margin={"l": 8, "r": 8, "t": 8, "b": 8},
         plot_bgcolor=SURFACE,

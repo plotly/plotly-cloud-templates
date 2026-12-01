@@ -22,6 +22,7 @@ from dash import Input, Output, State, ctx, dcc, html
 from dash_iconify import DashIconify
 
 import demand as dm
+from why_plotly import add_why_plotly, header_buttons
 
 # Chart colors, kept in sync with assets/style.css
 SURFACE = "#fcfcfb"
@@ -379,13 +380,7 @@ header = html.Header([
         dmc.Stack([dmc.Text("Cascade Market", className="brand-name"),
                    dmc.Text("Store demand forecast", className="brand-sub")], gap=0),
     ], gap="sm", wrap="nowrap"),
-    dmc.Group([
-        dmc.Badge(f"Actuals through {dm.AS_OF.strftime('%a, %b %-d %Y')}", variant="light", color="gray",
-                  leftSection=DashIconify(icon="tabler:database", width=12), className="header-badge"),
-        dmc.Badge(f"Forecast {short(dm.FORECAST_DATES[0])} – {short(dm.FORECAST_DATES[-1])}", variant="light",
-                  color="gray", leftSection=DashIconify(icon="tabler:calendar-stats", width=12),
-                  className="header-badge"),
-    ], gap="xs", visibleFrom="sm"),
+    html.Div(header_buttons("forecast-store-level-demand", className="topbar-btn"), className="topbar-actions"),
 ], className="topbar")
 
 filters = dmc.Paper(
@@ -399,6 +394,19 @@ filters = dmc.Paper(
         dmc.Stack([dmc.Text("Show", className="field-label"),
                    dmc.SegmentedControl(id="view", value="week", data=[{"value": "week", "label": "Weekly"},
                                                                        {"value": "day", "label": "Daily"}])], gap=4),
+        dmc.Stack([
+            dmc.Text("Time frame", className="field-label"),
+            html.Div([
+                html.Span([DashIconify(icon="tabler:database", width=14),
+                           html.Span("Actuals", className="timeframe-key"),
+                           f"through {dm.AS_OF.strftime('%b %-d, %Y')}"], className="timeframe-item"),
+                html.Span(className="timeframe-sep"),
+                html.Span([DashIconify(icon="tabler:calendar-stats", width=14),
+                           html.Span("Forecast", className="timeframe-key"),
+                           f"{short(dm.FORECAST_DATES[0])} – {short(dm.FORECAST_DATES[-1])}"],
+                          className="timeframe-item forecast"),
+            ], className="timeframe"),
+        ], gap=4, className="timeframe-field"),
     ], gap="lg", align="flex-end"),
     className="card filters",
 )
@@ -634,6 +642,7 @@ def update_network(store, dept, temp, weeks):
 
 
 app.layout = build_layout()
+add_why_plotly(app, "forecast-store-level-demand", floating=False)
 
 if __name__ == "__main__":
     app.run(debug=True, port=8082)

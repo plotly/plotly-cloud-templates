@@ -20,6 +20,7 @@ from dash._hooks import HooksManager
 from dash_iconify import DashIconify
 
 import screening as sc
+from why_plotly import add_why_plotly
 
 # Chart colors, kept in sync with assets/style.css
 SURFACE = "#ffffff"
@@ -369,6 +370,7 @@ app.layout = dmc.MantineProvider(
     theme=THEME,
     forceColorScheme="light",
 )
+add_why_plotly(app, "hts-plate-qc")
 
 
 # ---------------------------------------------------------------- callbacks

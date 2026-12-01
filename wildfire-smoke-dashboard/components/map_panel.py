@@ -155,5 +155,5 @@ def map_view(season: str, day: str) -> dmc.Flex:
             ),
             dmc.ScrollArea(stats_column(season, day), w=STATS_WIDTH, type="scroll", scrollbarSize=6, className="stats-column"),
         ],
-        h=f"calc(100vh - {HEADER_HEIGHT}px)",
+        h=f"calc(100vh - var(--app-shell-header-height, {HEADER_HEIGHT}px))",
     )

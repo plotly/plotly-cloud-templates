@@ -1,7 +1,10 @@
-"""Colors and fonts used by the figures.
+"""Colors, fonts and the Plotly template used by the figures.
 
-Keep these in sync with assets/theme.js (DDK theme) and assets/style.css.
+Keep these in sync with the CSS custom properties in assets/style.css.
 """
+
+import plotly.graph_objects as go
+import plotly.io as pio
 
 FONT = "Inter, system-ui, sans-serif"
 
@@ -32,7 +35,32 @@ def formation_color(group):
 # so the well markers stay the loudest thing on the diagram.
 ROCK_TYPE_FILLS = ["#ECEAE4", "#F3F1EC", "#E4E1D9", "#F8F7F3"]
 
+# Single-hue blue ramp for continuous values (lifetime gas, completion year)
+SEQUENTIAL = ["#CDE2FB", "#9EC5F4", "#6DA7EC", "#3987E5", "#256ABF", "#184F95", "#0D366B"]
+
+# Page-matched template: transparent backgrounds, theme font and text color,
+# formation colorway and light warm-grey grid/axis lines.
+TEMPLATE = go.layout.Template(pio.templates["plotly_white"])
+_axis = dict(
+    gridcolor=GRID,
+    linecolor=GRID,
+    zerolinecolor=GRID,
+    tickcolor=GRID,
+    tickfont=dict(color=MUTED),
+    title=dict(font=dict(color=TEXT)),
+)
+TEMPLATE.layout.update(
+    font=dict(family=FONT, size=12, color=TEXT),
+    colorway=[*FORMATION_COLORS.values(), OTHER_COLOR],
+    paper_bgcolor="rgba(0,0,0,0)",
+    plot_bgcolor="rgba(0,0,0,0)",
+    xaxis=_axis,
+    yaxis=_axis,
+    colorscale=dict(sequential=SEQUENTIAL),
+)
+
 BASE_LAYOUT = dict(
+    template=TEMPLATE,
     font=dict(family=FONT, size=12, color=TEXT),
     paper_bgcolor="rgba(0,0,0,0)",
     plot_bgcolor="rgba(0,0,0,0)",

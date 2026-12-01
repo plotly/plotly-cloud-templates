@@ -191,10 +191,6 @@ body {
 }
 
 @media (max-width: 600px) {
-  .dash-logo {
-    display: none;
-  }
-
   .app-title {
     font-size: 16px !important;
   }
@@ -220,4 +216,86 @@ body {
   .metric-row > :nth-child(4) {
     display: none;
   }
+}
+
+/* Header buttons: "View source" + "Why Plotly" (why_plotly.header_buttons),
+   sized like the Mantine sm controls next to them */
+.header-btn {
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 14px;
+  justify-content: center;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-default);
+  background: var(--mantine-color-default);
+  color: var(--mantine-color-text);
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.header-btn:hover {
+  background: var(--mantine-color-default-hover);
+}
+
+#wp-open.header-btn {
+  border-color: transparent;
+  background: var(--mantine-primary-color-light);
+  color: var(--mantine-primary-color-light-color);
+}
+
+#wp-open.header-btn:hover {
+  background: var(--mantine-primary-color-light-hover);
+}
+
+/* Labels hide at 640px (why_plotly): icon-only squares */
+@media (max-width: 640px) {
+  .header-btn {
+    width: 36px;
+    padding: 0;
+  }
+}
+
+/* ---- Color accents ---- */
+body {
+  background: linear-gradient(
+      180deg,
+      var(--mantine-color-blue-0) 0%,
+      var(--mantine-color-gray-0) 320px
+    )
+    fixed;
+}
+
+/* Gradient strip along the top of the header */
+.mantine-AppShell-header {
+  background:
+    linear-gradient(
+        90deg,
+        var(--mantine-color-blue-6),
+        var(--mantine-color-cyan-5),
+        var(--mantine-color-indigo-5)
+      )
+      top / 100% 3px no-repeat,
+    var(--mantine-color-body);
+}
+
+/* Each stat card carries its accent color along the top edge */
+.stat-card {
+  border-top: 3px solid var(--accent, var(--mantine-color-blue-6));
+}
+
+.stat-card.controls {
+  border-top-color: var(--mantine-color-cyan-5);
+}
+
+.card {
+  border-top: 3px solid var(--mantine-color-blue-6);
+}
+
+.main-grid > .card:last-child {
+  border-top-color: var(--mantine-color-cyan-5);
+}
+
+.metric-rows .metric-row:hover {
+  background: var(--mantine-color-blue-0);
 }

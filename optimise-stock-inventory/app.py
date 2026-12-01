@@ -21,6 +21,7 @@ from dash import ALL, Input, Output, State, ctx, dcc, html
 from dash_iconify import DashIconify
 
 import inventory as inv
+from why_plotly import add_why_plotly, header_buttons
 
 # Chart colors, kept in sync with assets/style.css
 SURFACE = "#ffffff"
@@ -252,51 +253,57 @@ header = html.Header(
             className="brand",
         ),
         html.Div(
-            [
-                html.Span("Stock position as of"),
-                html.Strong(f"{inv.AS_OF:%a %b} {inv.AS_OF.day}, {inv.AS_OF.year}"),
-                html.Span("·"),
-                html.Span(f"{len(inv.SKUS)} SKUs · {len(inv.SUPPLIERS)} suppliers"),
-            ],
-            className="asof",
+            header_buttons("optimise-stock-inventory", className="topbar-btn"),
+            className="topbar-actions",
         ),
     ],
     className="topbar",
 )
 
 controls = dmc.Paper(
-    dmc.SimpleGrid(
-        [
-            dmc.Select(id="category", label="Category", data=["All", *inv.CATEGORIES], value="All",
-                       allowDeselect=False, className="ctl"),
-            dmc.Select(id="supplier", label="Supplier", data=["All", *inv.SUPPLIERS], value="All",
-                       allowDeselect=False, className="ctl"),
-            html.Div([
-                dmc.Group([dmc.Text("Purchase budget", className="ctl-label"),
-                           dmc.Text(id="budget-readout", className="ctl-readout")], justify="space-between"),
-                dmc.Slider(id="budget", min=0, max=60000, step=1000, value=20000, label=None, size="sm",
-                           marks=[{"value": v, "label": f"${v // 1000}k"} for v in (0, 20000, 40000, 60000)]),
-            ], className="ctl"),
-            html.Div([
-                dmc.Text("Review cycle", className="ctl-label"),
-                dmc.SegmentedControl(id="review", value="14", fullWidth=True, size="sm",
-                                     data=[{"label": "Weekly", "value": "7"}, {"label": "Biweekly", "value": "14"},
-                                           {"label": "Monthly", "value": "28"}]),
-            ], className="ctl"),
-            html.Div([
-                dmc.Group([
-                    dmc.Text("Cost of a lost sale", className="ctl-label"),
-                    dmc.Tooltip(DashIconify(icon="tabler:info-circle", width=14, className="muted"),
-                                label="Multiple of the item's margin. Above 1× accounts for customers who "
-                                      "don't come back after a stockout.", multiline=True, w=240),
-                ], gap=4),
-                dmc.SegmentedControl(id="penalty", value="1.5", fullWidth=True, size="sm",
-                                     data=[{"label": f"{v}× margin", "value": v} for v in ("1", "1.5", "2")]),
-            ], className="ctl"),
-        ],
-        cols={"base": 1, "sm": 2, "lg": 5},
-        spacing="lg",
-    ),
+    [
+        html.Div(
+            [
+                html.Span("Stock position as of", className="ctl-label"),
+                html.Span(f"{inv.AS_OF:%a %b} {inv.AS_OF.day}, {inv.AS_OF.year}", className="asof-date"),
+                html.Span("·", className="muted"),
+                html.Span(f"{len(inv.SKUS)} SKUs · {len(inv.SUPPLIERS)} suppliers", className="asof-meta"),
+            ],
+            className="asof",
+        ),
+        dmc.SimpleGrid(
+            [
+                dmc.Select(id="category", label="Category", data=["All", *inv.CATEGORIES], value="All",
+                           allowDeselect=False, className="ctl"),
+                dmc.Select(id="supplier", label="Supplier", data=["All", *inv.SUPPLIERS], value="All",
+                           allowDeselect=False, className="ctl"),
+                html.Div([
+                    dmc.Group([dmc.Text("Purchase budget", className="ctl-label"),
+                               dmc.Text(id="budget-readout", className="ctl-readout")], justify="space-between"),
+                    dmc.Slider(id="budget", min=0, max=60000, step=1000, value=20000, label=None, size="sm",
+                               marks=[{"value": v, "label": f"${v // 1000}k"} for v in (0, 20000, 40000, 60000)]),
+                ], className="ctl"),
+                html.Div([
+                    dmc.Text("Review cycle", className="ctl-label"),
+                    dmc.SegmentedControl(id="review", value="14", fullWidth=True, size="sm",
+                                         data=[{"label": "Weekly", "value": "7"}, {"label": "Biweekly", "value": "14"},
+                                               {"label": "Monthly", "value": "28"}]),
+                ], className="ctl"),
+                html.Div([
+                    dmc.Group([
+                        dmc.Text("Cost of a lost sale", className="ctl-label"),
+                        dmc.Tooltip(DashIconify(icon="tabler:info-circle", width=14, className="muted"),
+                                    label="Multiple of the item's margin. Above 1× accounts for customers who "
+                                          "don't come back after a stockout.", multiline=True, w=240),
+                    ], gap=4),
+                    dmc.SegmentedControl(id="penalty", value="1.5", fullWidth=True, size="sm",
+                                         data=[{"label": f"{v}× margin", "value": v} for v in ("1", "1.5", "2")]),
+                ], className="ctl"),
+            ],
+            cols={"base": 1, "sm": 2, "lg": 5},
+            spacing="lg",
+        ),
+    ],
     className="card controls",
 )
 
@@ -400,6 +407,7 @@ app.layout = dmc.MantineProvider(
     theme=THEME,
     forceColorScheme="light",
 )
+add_why_plotly(app, "optimise-stock-inventory", floating=False)
 
 
 # ---------------------------------------------------------------- callbacks

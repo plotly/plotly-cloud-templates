@@ -224,14 +224,69 @@ textarea:focus {
   background: #00a8ff0d !important;
 }
 
-.cloud-button {
-  background-color: #6e56cf;
-  box-shadow: #00000070 0px 10px 50px;
-  font-family: sans-serif !important;
-  font-size: 1rem;
-  width: 170px;
-  height: 40px;
+
+
+/* Header buttons: View source + Why Plotly (header_buttons in app.py) */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  flex: none;
 }
-.cloud-button:hover {
-  background-color: #5a43b0;
+
+.header .header-btn,
+.header .header-btn * {
+  font-size: 14px;
+  font-weight: 600;
+  text-shadow: none;
+}
+
+.header .wp-hbtn.header-btn {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.header .wp-hbtn.header-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.header #wp-open.header-btn,
+.header #wp-open.header-btn * {
+  color: #c22e20;
+}
+
+.header #wp-open.header-btn {
+  border-color: #fff;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.header #wp-open.header-btn:hover {
+  background: #fff4ee;
+}
+
+@media (max-width: 640px) {
+  .header {
+    padding: 0 12px;
+  }
+
+  .header .header-title {
+    font-size: 1.15rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  .header .wp-hbtn.header-btn {
+    padding: 0 10px;
+  }
 }

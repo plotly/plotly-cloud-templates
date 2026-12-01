@@ -9,28 +9,18 @@ import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 
-from dash_opencellid.theme import (
-    BAR_SELECTED,
-    BAR_TOTAL,
-    BAR_UNSELECTED,
-    RADIO_CATEGORIES,
-    RADIO_COLORS,
-    RADIO_LABELS,
-    TEMPLATE,
-)
+from dash_opencellid.theme import RADIO_COLORS, RADIO_LABELS, palette, template
 
 # When this many towers or fewer are in view, draw each one as a point with a tooltip
 # instead of a Datashader image
 MAX_POINTS = 5000
 
-MAP_HEIGHT = 560
-HISTOGRAM_HEIGHT = 260
-RADIO_HEIGHT = 150
+HISTOGRAM_HEIGHT = 170
 
 
-def blank_figure(height):
+def blank_figure(height=None, scheme="light"):
     """Empty placeholder figure shown until the dataset has loaded"""
-    fig = go.Figure(layout={"template": TEMPLATE, "height": height})
+    fig = go.Figure(layout={"template": template(scheme), "height": height})
     fig.update_xaxes(visible=False)
     fig.update_yaxes(visible=False)
     return fig
@@ -58,71 +48,9 @@ def _selections(selected_data):
     return [selection]
 
 
-def build_radio_histogram(total_counts, selected_counts, selected_data):
-    """Horizontal bar chart of the number of towers of each radio technology"""
-    categories = [cat for cat in RADIO_CATEGORIES if cat in total_counts.index]
-    labels = [RADIO_LABELS[cat] for cat in categories]
-    selectedpoints = _selection_props(selected_data)
-    hovertemplate = "%{y}: %{x:,} towers<extra></extra>"
-
-    fig = go.Figure(
-        [
-            go.Bar(
-                x=total_counts.loc[categories].values,
-                y=labels,
-                customdata=categories,
-                orientation="h",
-                marker={"color": BAR_TOTAL, "cornerradius": 4},
-                selectedpoints=selectedpoints,
-                selected={"marker": {"opacity": 1}},
-                unselected={"marker": {"opacity": 1}},
-                hovertemplate=hovertemplate,
-            ),
-            go.Bar(
-                x=selected_counts.reindex(categories, fill_value=0).values,
-                y=labels,
-                customdata=categories,
-                orientation="h",
-                marker={
-                    "color": [RADIO_COLORS[cat] for cat in categories],
-                    "cornerradius": 4,
-                },
-                selectedpoints=selectedpoints,
-                unselected={"marker": {"opacity": 0.2}},
-                hovertemplate=hovertemplate,
-            ),
-        ]
-    )
-    fig.update_layout(
-        template=TEMPLATE,
-        height=RADIO_HEIGHT,
-        margin={"l": 8, "r": 8, "t": 0, "b": 0},
-        barmode="overlay",
-        bargap=0.3,
-        showlegend=False,
-        dragmode="select",
-        selectdirection="v",
-        clickmode="event+select",
-        selectionrevision=True,
-        selections=_selections(selected_data),
-    )
-    fig.update_xaxes(
-        type="log",
-        dtick=1,
-        range=[0, np.log10(max(total_counts.max(), 1) * 2)],
-    )
-    fig.update_yaxes(
-        type="category",
-        categoryorder="array",
-        categoryarray=labels[::-1],
-        showgrid=False,
-        tickfont={"size": 12},
-    )
-    return fig
-
-
-def _overlay_histogram(x, total, selected, selected_data, hovertemplate, customdata):
+def _overlay_histogram(x, total, selected, selected_data, hovertemplate, customdata, scheme):
     """Histogram of all towers with the selected towers overlaid on top"""
+    colors = palette(scheme)
     selectedpoints = _selection_props(selected_data)
     fig = go.Figure(
         [
@@ -130,7 +58,7 @@ def _overlay_histogram(x, total, selected, selected_data, hovertemplate, customd
                 x=x,
                 y=total,
                 customdata=customdata,
-                marker={"color": BAR_TOTAL, "cornerradius": 4},
+                marker={"color": colors["bar_total"], "cornerradius": 3},
                 selectedpoints=selectedpoints,
                 unselected={"marker": {"opacity": 1}},
                 hovertemplate=hovertemplate,
@@ -139,19 +67,19 @@ def _overlay_histogram(x, total, selected, selected_data, hovertemplate, customd
                 x=x,
                 y=selected,
                 customdata=customdata,
-                marker={"color": BAR_SELECTED, "cornerradius": 4},
+                marker={"color": colors["bar_selected"], "cornerradius": 3},
                 selectedpoints=selectedpoints,
-                selected={"marker": {"color": BAR_SELECTED, "opacity": 1}},
-                unselected={"marker": {"color": BAR_UNSELECTED, "opacity": 0.8}},
+                selected={"marker": {"color": colors["bar_selected"], "opacity": 1}},
+                unselected={"marker": {"color": colors["bar_unselected"], "opacity": 0.8}},
                 hovertemplate=hovertemplate,
             ),
         ]
     )
     fig.update_layout(
-        template=TEMPLATE,
+        template=template(scheme),
         height=HISTOGRAM_HEIGHT,
         barmode="overlay",
-        bargap=0.15,
+        bargap=0.12,
         showlegend=False,
         dragmode="select",
         selectdirection="h",
@@ -159,11 +87,11 @@ def _overlay_histogram(x, total, selected, selected_data, hovertemplate, customd
         selectionrevision=True,
         selections=_selections(selected_data),
     )
-    fig.update_yaxes(type="log", dtick=1, title_text="Towers (log scale)")
+    fig.update_yaxes(type="log", dtick=1)
     return fig
 
 
-def build_range_histogram(total_counts, selected_counts, selected_data):
+def build_range_histogram(total_counts, selected_counts, selected_data, scheme="light"):
     """Histogram of the towers' signal range, binned by log10(range)"""
     fig = _overlay_histogram(
         total_counts.index,
@@ -172,23 +100,23 @@ def build_range_histogram(total_counts, selected_counts, selected_data):
         selected_data,
         "Range ≈ %{customdata:,} m<br>%{y:,} towers<extra></extra>",
         (10 ** total_counts.index).astype("int64"),
+        scheme,
     )
     tick_values = np.arange(np.ceil(total_counts.index.min()), total_counts.index.max() + 1)
     fig.update_xaxes(
-        title_text="Signal range",
         tickvals=tick_values,
-        ticktext=[_format_distance(10**v) for v in tick_values],
+        ticktext=[format_distance(10**v) for v in tick_values],
     )
     return fig
 
 
-def _format_distance(meters):
+def format_distance(meters):
     if meters >= 1000:
         return f"{meters / 1000:,.0f} km"
     return f"{meters:,.0f} m"
 
 
-def build_created_histogram(total_counts, selected_counts, selected_data):
+def build_created_histogram(total_counts, selected_counts, selected_data, scheme="light"):
     """Histogram of the year each tower was added to the database"""
     fig = _overlay_histogram(
         total_counts.index,
@@ -197,14 +125,16 @@ def build_created_histogram(total_counts, selected_counts, selected_data):
         selected_data,
         "%{x|%Y}<br>%{y:,} towers<extra></extra>",
         None,
+        scheme,
     )
-    fig.update_xaxes(title_text="Year added")
     return fig
 
 
 def _shaded_image_uri(agg):
     """Shade a Datashader aggregation into a base64 encoded png"""
-    img = tf.shade(agg, color_key=RADIO_COLORS, min_alpha=100).to_pil()
+    img = tf.shade(agg, color_key=RADIO_COLORS, min_alpha=100)
+    # Grow isolated pixels so that sparse towers stay visible when zoomed in
+    img = tf.dynspread(img, threshold=0.5, max_px=2).to_pil()
     # Upscale to reduce blurring when the map is zoomed before the next update
     img = img.resize((img.width * 2, img.height * 2))
     buffer = io.BytesIO()
@@ -212,7 +142,7 @@ def _shaded_image_uri(agg):
     return "data:image/png;base64," + base64.b64encode(buffer.getvalue()).decode()
 
 
-def _tower_points(towers):
+def _tower_points(towers, colors):
     """Scattermap trace with one point and tooltip per tower"""
     description = towers["Description"].astype(object).fillna("Unknown operator")
     status = towers["Status"].astype(object).fillna("Unknown")
@@ -234,7 +164,7 @@ def _tower_points(towers):
         lon=towers["lon"],
         mode="markers",
         marker={
-            "color": radio.map(RADIO_COLORS).fillna(BAR_SELECTED),
+            "color": radio.map(RADIO_COLORS).fillna(colors["bar_selected"]),
             "size": 9,
             "opacity": 0.85,
         },
@@ -251,14 +181,25 @@ def _tower_points(towers):
     )
 
 
-def build_map(view, coordinates_4326, agg, towers, uirevision):
+# An empty layer added to the dark map, so that it never has the same number of layers
+# as the light map. Plotly loses its layers when the map style changes, and only
+# recreates them when their number changes.
+_STYLE_SWITCH_LAYER = {
+    "sourcetype": "geojson",
+    "source": {"type": "FeatureCollection", "features": []},
+    "visible": False,
+}
+
+
+def build_map(view, coordinates_4326, agg, towers, uirevision, scheme="light"):
     """
     Map of the selected towers: each tower as a point when few are in view (towers is
     not None), otherwise a Datashader image of agg covering coordinates_4326
     """
+    colors = palette(scheme)
     layers = []
     if towers is not None:
-        trace = _tower_points(towers)
+        trace = _tower_points(towers, colors)
     else:
         # The map needs a trace even when every tower is drawn as an image layer
         trace = go.Scattermap(lat=[], lon=[], hoverinfo="skip")
@@ -276,15 +217,17 @@ def build_map(view, coordinates_4326, agg, towers, uirevision):
                     ],
                 }
             )
+    if scheme == "dark":
+        layers.append(_STYLE_SWITCH_LAYER)
 
     fig = go.Figure(trace)
     fig.update_layout(
-        template=TEMPLATE,
-        height=MAP_HEIGHT,
+        template=template(scheme),
+        autosize=True,
         margin={"l": 0, "r": 0, "t": 0, "b": 0},
         showlegend=False,
-        # Keep the user's pan/zoom across updates; a new value resets the view
+        # Keep the user's pan/zoom across updates; a new value moves the view
         uirevision=uirevision,
-        map={"style": "carto-positron", "layers": layers, **view},
+        map={"style": colors["map_style"], "layers": layers, **view},
     )
     return fig

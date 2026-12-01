@@ -68,6 +68,118 @@
   border-color: var(--accent);
 }
 
+/* ── Header actions: "View source" + "Why Plotly" (why_plotly.header_buttons),
+   set off from the nav tabs by a hairline so they don't read as tabs ───────── */
+.mantine-AppShell-header .header-nav {
+  height: 100%;
+  margin-left: auto;
+}
+
+.mantine-AppShell-header .header-sep {
+  flex: none;
+  width: 1px;
+  height: 22px;
+  background: var(--mantine-color-gray-3);
+}
+
+.mantine-AppShell-header .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.mantine-AppShell-header .header-btn {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--mantine-color-gray-3);
+  border-radius: var(--mantine-radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 500;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.mantine-AppShell-header .header-btn:hover {
+  background: var(--mantine-color-gray-0);
+  border-color: var(--mantine-color-gray-4);
+}
+
+.mantine-AppShell-header #wp-open.header-btn {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--mantine-color-white);
+}
+
+.mantine-AppShell-header #wp-open.header-btn:hover {
+  border-color: var(--mantine-color-charcoal-7);
+  background: var(--mantine-color-charcoal-7);
+}
+
+/* Mid widths: the title gives way first, then the button labels */
+@media (max-width: 1180px) {
+  .mantine-AppShell-header .header-btn .wp-hbtn-label {
+    display: none;
+  }
+
+  .mantine-AppShell-header .header-btn {
+    padding: 0 8px;
+  }
+}
+
+/* Phones (below Mantine's sm, where config.HEADER_HEIGHT_MOBILE applies): brand and
+   buttons on the first row, nav tabs across the second */
+@media (max-width: 47.99em) {
+  .mantine-AppShell-header .header-row {
+    flex-wrap: wrap;
+    align-content: stretch;
+    row-gap: 0;
+    padding: 0;
+  }
+
+  .mantine-AppShell-header .header-brand {
+    order: 0;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    padding-left: var(--mantine-spacing-md);
+    overflow: hidden;
+  }
+
+  .mantine-AppShell-header .header-brand .mantine-Title-root,
+  .mantine-AppShell-header .header-brand .mantine-Divider-root {
+    display: none;
+  }
+
+  .mantine-AppShell-header .header-actions {
+    order: 1;
+    padding-right: var(--mantine-spacing-md);
+  }
+
+  .mantine-AppShell-header .header-sep {
+    display: none;
+  }
+
+  .mantine-AppShell-header .header-nav {
+    order: 2;
+    flex: 0 0 100%;
+    height: 43px;
+    margin-left: 0;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .mantine-AppShell-header .nav-tabs-list {
+    justify-content: space-around;
+  }
+
+  .mantine-AppShell-header .nav-tab {
+    padding: 0 8px;
+  }
+}
+
 /* ── Sidebar: papaya canvas with white section panels ────────────────────── */
 #sidebar {
   background: var(--canvas);

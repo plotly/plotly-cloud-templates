@@ -5,6 +5,7 @@ import plotly.graph_objects as go
 
 from data import LANDMARK_PLAYERS, POSITION_NAMES, POSITIONS, stat_label
 from theme import (
+    ACCENT,
     BASE_LAYOUT,
     CATEGORICAL,
     GRID,
@@ -78,18 +79,20 @@ def _label(fig, x, y, text, size=11, color=MUTED, yshift=12):
     )
 
 
-def player_map(df, name):
+def player_map(df, name, pool=None):
     """Every player placed by statistical profile and build.
 
-    The most similar players are drawn solid and outlined, the rest faded.
+    The most similar players in `pool` (all players by default) are drawn solid and
+    outlined, the rest faded.
     """
+    pool = df if pool is None else pool
     fig = _layout(
         xaxis=_axis("Playing style  →  more perimeter", showticklabels=False),
         yaxis=_axis("Build  →  bigger", showticklabels=False),
         legend=TOP_LEGEND,
         hovermode="closest",
     )
-    similar_names = set(df[df["name"] != name].head(N_SIMILAR)["name"])
+    similar_names = set(pool[pool["name"] != name].head(N_SIMILAR)["name"])
     for i, pos in enumerate(POSITIONS):
         sub = df[df["pos"] == pos]
         similar = sub["name"].isin(similar_names)
@@ -173,10 +176,11 @@ def similar_players(df, name):
     return fig
 
 
-def group_map(df, n_players=100):
+def group_map(df, names, n_players=100):
     """The top scorers placed on a 2D map of the grouping stats, colored by group.
 
     Bubbles are sized by career minutes, and as many players are labeled as fit.
+    `names` maps each group to its descriptive name, shown on hover.
     """
     df = df.head(n_players)  # players are sorted by points per game
     fig = _layout(
@@ -203,7 +207,10 @@ def group_map(df, n_players=100):
                 line=dict(color=SURFACE, width=1),
             ),
             customdata=[[*row, group] for row in _customdata(sub)],
-            hovertemplate=PLAYER_HOVER + "<br>Group %{customdata[3]}<extra></extra>",
+            hovertemplate=(
+                PLAYER_HOVER
+                + f"<br>Group %{{customdata[3]}} · {names[group]}<extra></extra>"
+            ),
         )
 
     keep = _spread_labels(df["dim_a"], df["dim_b"], width=0.15, height=0.09)
@@ -297,3 +304,31 @@ def group_scatter(df, x, y, focus, x_title=None, y_title=None):
         )
     return fig
 
+
+
+def career_sparkline(seasons, career_ppg):
+    """Points per game each season, against the career average."""
+    fig = _layout(
+        xaxis=dict(visible=False),
+        yaxis=dict(visible=False, rangemode="tozero"),
+        showlegend=False,
+        hovermode="x",
+        margin=dict(l=2, r=2, t=4, b=2),
+    )
+    fig.add_hline(y=career_ppg, line=dict(color=NEUTRAL, width=1, dash="dot"))
+    fig.add_scatter(
+        x=seasons["season"],
+        y=seasons["ppg"],
+        mode="lines+markers",
+        line=dict(color=ACCENT, width=2, shape="spline", smoothing=0.6),
+        marker=dict(size=5, color=ACCENT, line=dict(color=SURFACE, width=1)),
+        fill="tozeroy",
+        fillcolor="rgba(232, 89, 12, 0.08)",
+        hovertemplate="%{x}: <b>%{y:.1f}</b> ppg<extra></extra>",
+    )
+    best = seasons.loc[seasons["ppg"].idxmax()]
+    fig.add_annotation(
+        x=best["season"], y=best["ppg"], text=f"{best['ppg']:.1f}", showarrow=False,
+        yshift=10, font=dict(size=10, color=TEXT),
+    )
+    return fig

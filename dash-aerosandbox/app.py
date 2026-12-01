@@ -5,6 +5,7 @@ import plotly.graph_objects as go
 from dash import Dash, Input, Output, callback, dcc, html
 
 from airplane import make_airplane
+from why_plotly import add_why_plotly, header_buttons
 
 app = Dash(
     __name__,
@@ -102,10 +103,12 @@ header = dmc.AppShellHeader(
                             ),
                         ],
                         gap=0,
+                        className="brand-text",
                     ),
                 ],
                 gap="md",
                 wrap="nowrap",
+                className="brand",
             ),
             dmc.Group(
                 [
@@ -119,12 +122,10 @@ header = dmc.AppShellHeader(
                         className="telemetry",
                         visibleFrom="md",
                     ),
-                    html.A(
-                        html.Img(
-                            src=app.get_asset_url("dash-logo-dark.png"), height=32, alt="Plotly"
-                        ),
-                        href="https://dash.plotly.com/",
-                        className="dash-logo",
+                    dmc.Group(
+                        header_buttons("dash-aerosandbox", className="header-btn"),
+                        gap="xs",
+                        wrap="nowrap",
                     ),
                 ],
                 gap="xl",
@@ -293,6 +294,7 @@ app.layout = dmc.MantineProvider(
     },
     forceColorScheme="dark",
 )
+add_why_plotly(app, "dash-aerosandbox", floating=False)
 
 
 def body_mesh(points, faces, color=BODY_COLOR, opacity=1.0, name="Airframe"):

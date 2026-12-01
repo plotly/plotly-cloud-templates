@@ -24,6 +24,7 @@ from dash.exceptions import PreventUpdate
 from dash_iconify import DashIconify
 
 import segmentation
+from why_plotly import add_why_plotly, header_buttons
 
 IMAGE_PATH = "assets/segmentation_img.jpg"
 IMG = np.array(PIL.Image.open(IMAGE_PATH).convert("RGB"))
@@ -204,13 +205,9 @@ header = dmc.AppShellHeader(
                         size="sm",
                         leftSection=DashIconify(icon="tabler:book-2", width=16),
                     ),
-                    html.A(
-                        html.Img(src=app.get_asset_url("dash-logo.png"), height=26, alt="Plotly Dash"),
-                        href="https://dash.plotly.com/",
-                        className="dash-logo",
-                    ),
+                    *header_buttons("dash-image-segmentation", className="header-btn"),
                 ],
-                gap="md",
+                gap="xs",
                 wrap="nowrap",
             ),
         ],
@@ -391,6 +388,7 @@ app.layout = dmc.MantineProvider(
     theme=THEME,
     forceColorScheme="light",
 )
+add_why_plotly(app, "dash-image-segmentation", floating=False)
 
 
 @app.callback(

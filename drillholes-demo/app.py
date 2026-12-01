@@ -8,6 +8,7 @@ import callbacks.cross_section  # noqa: F401 — registers callbacks
 import callbacks.downhole       # noqa: F401
 import callbacks.comparison     # noqa: F401
 import callbacks.block_model   # noqa: F401
+from why_plotly import add_why_plotly
 # Explorer page is fully driven by assets/explorer.js — no Python callbacks.
 
 app = dash.Dash(
@@ -43,6 +44,7 @@ app.layout = dmc.MantineProvider(
         ),
     ],
 )
+add_why_plotly(app, "drillholes-demo", floating=False)
 
 clientside_callback(
     """

@@ -24,6 +24,7 @@ import plotly.graph_objects as go
 import requests
 from dash import Input, Output, State, ctx, dcc, html
 from dash_iconify import DashIconify
+from why_plotly import add_why_plotly, header_buttons
 
 IMAGE_BUCKET = "https://images.plot.ly/udacity-self-driving-cars/"
 WEIGHTS_URL = IMAGE_BUCKET + "yolov3.weights"
@@ -350,25 +351,17 @@ header = dmc.AppShellHeader(
             ),
             dmc.Group(
                 [
-                    dmc.Anchor(
-                        dmc.Group(
-                            [DashIconify(icon="tabler:book-2", width=16), "Learn more"],
-                            gap=6,
-                            wrap="nowrap",
-                        ),
+                    *header_buttons("self-driving", className="header-link"),
+                    html.A(
+                        [DashIconify(icon="tabler:book-2", width=16), html.Span("Learn more", className="header-label")],
                         href="https://medium.com/plotly/productionizing-object-detection-models-with-dash-enterprise-dba1c9402c2f",
                         target="_blank",
+                        rel="noopener",
+                        title="Learn more",
                         className="header-link",
-                        visibleFrom="md",
-                    ),
-                    html.A(
-                        html.Img(src=app.get_asset_url("dash-logo.png"), alt="Plotly"),
-                        href="https://plotly.com/",
-                        target="_blank",
-                        className="plotly-logo",
                     ),
                 ],
-                gap="lg",
+                gap="sm",
                 wrap="nowrap",
             ),
         ],
@@ -545,6 +538,7 @@ app.layout = dmc.MantineProvider(
     theme=THEME,
     forceColorScheme="light",
 )
+add_why_plotly(app, "self-driving", floating=False)
 
 
 # Callbacks

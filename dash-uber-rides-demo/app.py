@@ -7,6 +7,7 @@ import pandas as pd
 import plotly.graph_objects as go
 from dash import Dash, Input, Output, State, callback, ctx, dcc, html, no_update
 from dash_iconify import DashIconify
+from why_plotly import add_why_plotly, header_buttons
 
 app = Dash(
     __name__,
@@ -96,10 +97,10 @@ header = dmc.AppShellHeader(
                 ],
                 gap=0,
             ),
-            html.A(
-                html.Img(src=app.get_asset_url("dash-logo-dark.png"), height=32, alt="Plotly"),
-                href="https://dash.plotly.com/",
-                className="dash-logo",
+            dmc.Group(
+                header_buttons("dash-uber-rides-demo", className="header-btn"),
+                gap="sm",
+                wrap="nowrap",
             ),
         ],
         justify="space-between",
@@ -248,6 +249,7 @@ app.layout = dmc.MantineProvider(
     },
     forceColorScheme="dark",
 )
+add_why_plotly(app, "dash-uber-rides-demo", floating=False)
 
 
 def selected_hours(hours):

@@ -1,27 +1,5 @@
 /* Keep colors in sync with theme.py */
 
-body {
-  background:
-    radial-gradient(circle at 15% 0%, rgba(255, 46, 151, 0.12), transparent 40%),
-    radial-gradient(circle at 85% 100%, rgba(0, 229, 255, 0.10), transparent 45%),
-    #0A0C18;
-  background-attachment: fixed;
-}
-
-.mantine-AppShell-header,
-.mantine-AppShell-navbar {
-  background: rgba(15, 18, 34, 0.85);
-  backdrop-filter: blur(8px);
-  border-color: rgba(255, 46, 151, 0.25);
-}
-
-.app-title {
-  background: linear-gradient(90deg, #FF2E97, #00E5FF);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 /* Each view fills the window below the header, so the page never scrolls on desktop */
 .dashboard {
   display: grid;
@@ -55,18 +33,10 @@ body {
 }
 
 .viz-card {
-  border-color: rgba(0, 229, 255, 0.18) !important;
-  box-shadow: 0 0 0 1px rgba(255, 46, 151, 0.06), 0 8px 30px rgba(0, 0, 0, 0.45);
-  transition: box-shadow 0.2s ease, border-color 0.2s ease;
   display: flex;
   flex-direction: column;
   min-width: 0;
   min-height: 0;
-}
-
-.viz-card:hover {
-  border-color: rgba(255, 46, 151, 0.5) !important;
-  box-shadow: 0 0 18px rgba(255, 46, 151, 0.25), 0 8px 30px rgba(0, 0, 0, 0.45);
 }
 
 .viz-body {
@@ -81,13 +51,12 @@ body {
   line-height: 1.1;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
-  color: #00E5FF;
-  text-shadow: 0 0 12px rgba(0, 229, 255, 0.55);
+  color: var(--mantine-color-blue-4);
 }
 
 .source a,
 .about a {
-  color: #00E5FF;
+  color: var(--mantine-color-blue-4);
 }
 
 .about p,
@@ -117,12 +86,6 @@ body {
   }
 }
 
-@media (max-width: 900px) {
-  .dash-logo {
-    display: none;
-  }
-}
-
 @media (max-width: 1000px) {
   .title-group,
   .title-group > div {
@@ -146,5 +109,64 @@ body {
   .view-control .mantine-SegmentedControl-label {
     padding-inline: 6px;
     font-size: 12px;
+  }
+}
+
+/* Header buttons: "View source" + "Why Plotly" (why_plotly.header_buttons),
+   sized like the Mantine sm controls next to them */
+.header-btn {
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 14px;
+  justify-content: center;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-default);
+  background: var(--mantine-color-default);
+  color: var(--mantine-color-text);
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.header-btn:hover {
+  background: var(--mantine-color-default-hover);
+}
+
+#wp-open.header-btn {
+  border-color: transparent;
+  background: var(--mantine-primary-color-light);
+  color: var(--mantine-primary-color-light-color);
+}
+
+#wp-open.header-btn:hover {
+  background: var(--mantine-primary-color-light-hover);
+}
+
+/* Labels hide at 640px (why_plotly): icon-only squares */
+@media (max-width: 640px) {
+  .header-btn {
+    width: 36px;
+    padding: 0;
+  }
+}
+
+/* Phones: burger, view switcher, About and two icon buttons share one row;
+   match the About icon's 34px and tighten spacing so nothing is squeezed */
+@media (max-width: 600px) {
+  .title-group {
+    min-width: 28px;
+  }
+
+  .header-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .view-control .mantine-SegmentedControl-label {
+    padding-inline: 4px;
+  }
+
+  .mantine-AppShell-header .mantine-Group-root {
+    gap: 6px;
   }
 }

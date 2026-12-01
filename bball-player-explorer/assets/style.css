@@ -184,10 +184,6 @@ body {
 }
 
 @media (max-width: 600px) {
-  .dash-logo {
-    display: none;
-  }
-
   .title-group,
   .title-group > div {
     min-width: 0;
@@ -199,4 +195,94 @@ body {
     overflow: hidden;
     text-overflow: ellipsis;
   }
+}
+
+/* Header buttons: "View source" + "Why Plotly" (why_plotly.header_buttons),
+   sized like the Mantine sm controls next to them */
+.header-btn {
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 14px;
+  justify-content: center;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-default);
+  background: var(--mantine-color-default);
+  color: var(--mantine-color-text);
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.header-btn:hover {
+  background: var(--mantine-color-default-hover);
+}
+
+#wp-open.header-btn {
+  border-color: transparent;
+  background: var(--mantine-primary-color-light);
+  color: var(--mantine-primary-color-light-color);
+}
+
+#wp-open.header-btn:hover {
+  background: var(--mantine-primary-color-light-hover);
+}
+
+/* Labels hide at 640px (why_plotly): icon-only squares */
+@media (max-width: 640px) {
+  .header-btn {
+    width: 36px;
+    padding: 0;
+  }
+}
+
+/* Phones: burger + view switcher + two icon buttons share one row; tighten the
+   switcher and keep the burger from being squeezed under it */
+@media (max-width: 600px) {
+  .title-group {
+    min-width: 28px;
+  }
+
+  .mantine-AppShell-header .mantine-SegmentedControl-label {
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+
+  .mantine-AppShell-header .mantine-Group-root {
+    gap: 8px;
+  }
+}
+
+/* Small phones: the title would truncate to a couple of letters next to the
+   view switcher and header buttons, so drop it (the burger stays) */
+@media (max-width: 440px) {
+  .app-title {
+    display: none;
+  }
+}
+
+/* Clickable player names in the comparison table */
+.player-link {
+  cursor: pointer;
+  text-decoration: underline dotted var(--muted);
+  text-underline-offset: 3px;
+}
+
+.player-link:hover {
+  color: var(--orange);
+  text-decoration-color: var(--orange);
+}
+
+/* Focus group profile in the groupings sidebar */
+.group-profile {
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #FFFFFF;
+}
+
+.group-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
 }

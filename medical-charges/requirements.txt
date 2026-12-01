@@ -1,0 +1,8 @@
+--extra-index-url https://dash-enterprise-demo.plotly.host/packages/
+dash==4.1.0
+dash-design-kit==1.9.0
+dash-ag-grid>=31.0.0
+gunicorn==21.2.0
+pandas>=2.1.0
+plotly>=5.18.0
+setuptools<81

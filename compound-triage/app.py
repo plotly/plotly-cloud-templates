@@ -15,7 +15,7 @@ from dash import ALL, Input, Output, State, ctx, dcc, html
 from dash_iconify import DashIconify
 
 import compounds as cp
-from why_plotly import add_why_plotly
+from why_plotly import add_why_plotly, header_buttons
 
 # Chart colors, kept in sync with assets/style.css
 SURFACE = "#ffffff"
@@ -243,7 +243,9 @@ header = dmc.AppShellHeader(
             dmc.Burger(id="burger", size="sm", hiddenFrom="sm", opened=False),
             html.Div(DashIconify(icon="tabler:hexagons", width=20), className="brand-mark"),
             dmc.Stack([dmc.Text("Compound Triage", className="brand-name"),
-                       dmc.Text(f"{cp.TARGET} kinase · hit-to-lead", className="brand-sub")], gap=0),
+                       dmc.Text(f"{cp.TARGET} kinase · hit-to-lead", className="brand-sub")],
+                      gap=0, className="brand-text"),
+            html.Div(header_buttons("compound-triage", className="header-btn"), className="header-actions"),
         ],
         gap="sm", h="100%", px="lg", wrap="nowrap",
     ),
@@ -300,7 +302,7 @@ app.layout = dmc.MantineProvider(
     ),
     theme=THEME, forceColorScheme="light",
 )
-add_why_plotly(app, "compound-triage")
+add_why_plotly(app, "compound-triage", floating=False)
 
 
 # ---------- Callbacks ----------

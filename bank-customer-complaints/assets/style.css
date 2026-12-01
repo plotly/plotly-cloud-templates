@@ -81,10 +81,6 @@ body {
 }
 
 @media (max-width: 600px) {
-  .dash-logo {
-    display: none;
-  }
-
   .title-group,
   .title-group > div {
     min-width: 0;
@@ -96,4 +92,103 @@ body {
     overflow: hidden;
     text-overflow: ellipsis;
   }
+}
+
+/* Header buttons: "View source" + "Why Plotly" (why_plotly.header_buttons),
+   sized like the Mantine sm controls next to them */
+.header-btn {
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 14px;
+  justify-content: center;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-default);
+  background: var(--mantine-color-default);
+  color: var(--mantine-color-text);
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.header-btn:hover {
+  background: var(--mantine-color-default-hover);
+}
+
+#wp-open.header-btn {
+  border-color: transparent;
+  background: var(--mantine-primary-color-light);
+  color: var(--mantine-primary-color-light-color);
+}
+
+#wp-open.header-btn:hover {
+  background: var(--mantine-primary-color-light-hover);
+}
+
+/* Labels hide at 640px (why_plotly): icon-only squares */
+@media (max-width: 640px) {
+  .header-btn {
+    width: 36px;
+    padding: 0;
+  }
+}
+
+/* Small phones: the title would truncate to a couple of letters next to the
+   view switcher and header buttons, so drop it (the burger stays) */
+@media (max-width: 440px) {
+  .app-title {
+    display: none;
+  }
+}
+
+/* Colored header: dark blue (theme.BLUE_RAMP[4]) with white text */
+.app-header {
+  background: #1C5CAB;
+  border-bottom-color: #104281;
+  color: #FFFFFF;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.app-header .app-title {
+  color: #FFFFFF;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.app-header .app-subtitle {
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+.app-header .mantine-ThemeIcon-root {
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+}
+
+.app-header .mantine-Burger-root {
+  --burger-color: #FFFFFF;
+}
+
+.app-header .mantine-SegmentedControl-root {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.app-header .mantine-SegmentedControl-label {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.app-header .mantine-SegmentedControl-label[data-active] {
+  color: #1F2328;
+}
+
+/* "Why Plotly" uses the primary light variant, which is blue-on-blue here */
+.app-header #wp-open.header-btn {
+  background: #FFFFFF;
+  color: #1C5CAB;
+  font-weight: 600;
+}
+
+.app-header #wp-open.header-btn:hover {
+  background: #E8F0FB;
 }

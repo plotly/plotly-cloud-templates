@@ -1,725 +1,575 @@
-import json
+"""
+Alignment Chart
+
+View multiple sequence alignments of genomic or proteomic sequences with the
+Dash Bio AlignmentChart: pick a bundled dataset or upload a FASTA file, tune
+colors, conservation and gap tracks, and inspect any residue or column.
+"""
+
 import base64
+import json
 import os
+import re
 
-from dash import html, dcc, Input, Output, clientside_callback
+import dash
 import dash_bio
+import dash_mantine_components as dmc
+from dash import ALL, Input, Output, State, clientside_callback, ctx, dcc, html
+from dash_iconify import DashIconify
 
-try:
-    from layout_helper import run_standalone_app
-    from why_plotly import add_why_plotly
-except ModuleNotFoundError:
-    from .layout_helper import run_standalone_app
-    from .why_plotly import add_why_plotly
+import alignment as aln
+from why_plotly import add_why_plotly, header_buttons
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FONT = "Manrope, system-ui, sans-serif"
+THEME = {"fontFamily": FONT, "headings": {"fontFamily": FONT}, "primaryColor": "teal", "defaultRadius": "md"}
 
 
-text_style = {
-    'color': "#506784",
-    'font-family': 'Open Sans'
-}
+def _read(name):
+    with open(os.path.join(HERE, "data", name), encoding="utf-8") as f:
+        return f.read()
 
-DATAPATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')
-
-# Datasets
-with open(os.path.join(DATAPATH, 'sample.fasta'), encoding='utf-8') as data_file:
-    dataset1 = data_file.read()
-
-with open(os.path.join(DATAPATH, 'p53.fasta'), encoding='utf-8') as data_file:
-    dataset2 = data_file.read()
-
-with open(os.path.join(DATAPATH, 'p53_clustalo.fasta'), encoding='utf-8') as data_file:
-    dataset3 = data_file.read()
 
 DATASETS = {
-    'dataset1': dataset1,
-    'dataset2': dataset2,
-    'dataset3': dataset3,
+    "dataset1": {"label": "Ferredoxin sample", "file": "sample.fasta",
+                 "blurb": "Plant ferredoxin proteins, pre-aligned"},
+    "dataset2": {"label": "p53, unaligned", "file": "p53.fasta",
+                 "blurb": "Raw p53 sequences before alignment"},
+    "dataset3": {"label": "p53, aligned (Clustal)", "file": "p53_clustalo.fasta",
+                 "blurb": "p53 sequences aligned with Clustal"},
 }
+for d in DATASETS.values():
+    d["fasta"] = _read(d["file"])
 
-COLORSCALES_DICT = [
-    {'value': 'buried', 'label': 'Buried'},
-    {'value': 'cinema', 'label': 'Cinema'},
-    {'value': 'clustal2', 'label': 'Clustal2'},
-    {'value': 'clustal', 'label': 'Clustal'},
-    {'value': 'helix', 'label': 'Helix'},
-    {'value': 'hydro', 'label': 'Hydrophobicity'},
-    {'value': 'lesk', 'label': 'Lesk'},
-    {'value': 'mae', 'label': 'Mae'},
-    {'value': 'nucleotide', 'label': 'Nucleotide'},
-    {'value': 'purine', 'label': 'Purine'},
-    {'value': 'strand', 'label': 'Strand'},
-    {'value': 'taylor', 'label': 'Taylor'},
-    {'value': 'turn', 'label': 'Turn'},
-    {'value': 'zappo', 'label': 'Zappo'},
+COLORSCALES = [
+    ("buried", "Buried"), ("cinema", "Cinema"), ("clustal2", "Clustal2"), ("clustal", "Clustal"),
+    ("helix", "Helix"), ("hydro", "Hydrophobicity"), ("lesk", "Lesk"), ("mae", "Mae"),
+    ("nucleotide", "Nucleotide"), ("purine", "Purine"), ("strand", "Strand"), ("taylor", "Taylor"),
+    ("turn", "Turn"), ("zappo", "Zappo"),
 ]
-
-GAP_COLORS_OPT = [
-    'black',
-    'grey',
-    'white',
-    'turquoise',
-    'blue',
-    'green',
-    'red',
-    'purple',
+CONSERVATION_COLORSCALES = [
+    "Blackbody", "Bluered", "Blues", "Earth", "Electric", "Greens", "Greys", "Hot", "Jet",
+    "Picnic", "Portland", "Rainbow", "RdBu", "Reds", "Viridis", "YlGnBu", "YlOrRd",
 ]
+GAP_COLORS = ["black", "grey", "white", "turquoise", "blue", "green", "red", "purple"]
 
-CONSERVATION_COLORS_OPT = [
-    'Blackbody',
-    'Bluered',
-    'Blues',
-    'Earth',
-    'Electric',
-    'Greens',
-    'Greys',
-    'Hot',
-    'Jet',
-    'Picnic',
-    'Portland',
-    'Rainbow',
-    'RdBu',
-    'Reds',
-    'Viridis',
-    'YlGnBu',
-    'YlOrRd'
-]
+# Control id -> (chart prop, default). One place drives the chart, the reset button and the layout.
+CONTROLS = {
+    "ctl-colorscale": ("colorscale", "clustal2"),
+    "ctl-overview": ("overview", "heatmap"),
+    "ctl-textsize": ("textsize", 10),
+    "ctl-consensus": ("showconsensus", True),
+    "ctl-labels": ("showlabel", True),
+    "ctl-ids": ("showid", True),
+    "ctl-conservation": ("showconservation", True),
+    "ctl-cons-method": ("conservationmethod", "entropy"),
+    "ctl-cons-colorscale": ("conservationcolorscale", "Viridis"),
+    "ctl-gap": ("showgap", True),
+    "ctl-correctgap": ("correctgap", True),
+    "ctl-groupbars": ("groupbars", False),
+    "ctl-gapcolor": ("gapcolor", "grey"),
+}
+DEFAULT_DATASET = "dataset3"
+UPLOAD_EXT = (".fasta", ".fa", ".fas", ".faa", ".fna", ".txt")
 
-
-def description():
-    return 'View multiple sequence alignments of genomic or protenomic sequences.'
-
-
-def header_colors():
-    return {
-        'bg_color': '#0C4142',
-        'font_color': 'white',
-    }
-
-
-def layout():
-    return html.Div(id='alignment-body', className='app-body', children=[
-        html.Div([
-            html.Div(id='alignment-control-tabs', className='control-tabs', children=[
-                dcc.Tabs(
-                    id='alignment-tabs', value='what-is',
-                    children=[
-                        dcc.Tab(
-                            label='About',
-                            value='what-is',
-                            children=html.Div(className='control-tab', children=[
-                                html.H4(
-                                    className='what-is',
-                                    children='What is Alignment Viewer?'
-                                ),
-                                html.P(
-                                    """
-                                    The Alignment Viewer (MSA) component is used to align
-                                    multiple genomic or proteomic sequences from a FASTA or
-                                    Clustal file. Among its extensive set of features,
-                                    the multiple sequence alignment viewer can display
-                                    multiple subplots showing gap and conservation info,
-                                    alongside industry standard colorscale support and
-                                    consensus sequence. No matter what size your alignment
-                                    is, Alignment Viewer is able to display your genes or
-                                    proteins snappily thanks to the underlying WebGL
-                                    architecture powering the component. You can quickly
-                                    scroll through your long sequence with a slider or a
-                                    heatmap overview.
-                                    """
-                                ),
-                                html.P(
-                                    """
-                                    Note that the AlignmentChart only returns a chart of
-                                    the sequence, while AlignmentViewer has integrated
-                                    controls for colorscale, heatmaps, and subplots allowing
-                                    you to interactively control your sequences.
-                                    """
-                                ),
-                                html.P(
-                                    """
-                                    Read more about the component here:
-                                    https://github.com/plotly/react-alignment-viewer
-                                    """
-                                ),
-                            ])
-                        ),
-                        dcc.Tab(
-                            label='Data',
-                            value='alignment-tab-select',
-                            children=html.Div(className='control-tab', children=[
-                                html.Div(className='app-controls-block', children=[
-                                    html.Div(
-                                        className='fullwidth-app-controls-name',
-                                        children="Select preloaded dataset"
-                                    ),
-                                    dcc.Dropdown(
-                                        id='alignment-dropdown',
-                                        options=[
-                                            {
-                                                'label': 'Sample.fasta',
-                                                'value': 'dataset1'
-                                            },
-                                            {
-                                                'label': 'P53.fasta naive',
-                                                'value': 'dataset2'
-                                            },
-                                            {
-                                                'label': 'P53.fasta aligned (ClustalW)',
-                                                'value': 'dataset3'
-                                            },
-                                        ],
-                                        value='dataset3',
-                                    )
-                                ]),
-
-
-                                html.Div(className='app-controls-block', children=[
-                                    html.Div(className='fullwidth-app-controls-name',
-                                             children="Upload your own dataset"),
-                                    html.A(
-                                        html.Button(
-                                            "Download sample data",
-                                            className='control-download'
-                                        ),
-                                        href="/assets/sample_data/p53_clustalo.fasta",
-                                        download="p53_clustalo.fasta",
-                                    ),
-                                    html.Div(id='alignment-file-upload-container', children=[
-                                        dcc.Upload(
-                                            id='alignment-file-upload',
-                                            className='control-upload',
-                                            children=html.Div([
-                                                "Drag and drop FASTA files or select files."
-                                            ]),
-                                        )
-                                    ])
-                                ]),
-
-                            ])
-                        ),
-                        dcc.Tab(
-                            label='Interactions',
-                            value='control-tab-select2',
-                            children=html.Div(className='control-tab', children=[
-
-                                html.Div(
-                                    className='app-controls-name',
-                                    children='Event Metadata'
-                                ),
-                                html.P('Hover or click on data to see it here.'),
-                                html.Div(
-                                    id='alignment-events'
-                                )
-                            ]),
-                        ),
-                        dcc.Tab(
-                            label='Graph',
-                            value='control-tab-customize',
-                            children=html.Div(className='control-tab', children=[
-                                html.Div([
-                                    html.H3('General', className='alignment-settings-section'),
-                                    html.Div(
-                                        className='app-controls-block',
-                                        children=[
-                                            html.Div(className='app-controls-name',
-                                                     children="Colorscale"),
-                                            dcc.Dropdown(
-                                                id='alignment-colorscale-dropdown',
-                                                className='app-controls-block-dropdown',
-                                                options=COLORSCALES_DICT,
-                                                value='clustal2',
-                                            ),
-                                            html.Div(
-                                                className='app-controls-desc',
-                                                children='Choose the color theme of the viewer.'
-                                            )
-                                        ],
-                                    ),
-                                    html.Div(
-                                        className='app-controls-block',
-                                        children=[
-                                            html.Div(className='app-controls-name',
-                                                     children='Overview'),
-                                            dcc.Dropdown(
-                                                id='alignment-overview-dropdown',
-                                                className='app-controls-block-dropdown',
-                                                options=[
-                                                    {'label': 'Heatmap', 'value': 'heatmap'},
-                                                    {'label': 'Slider', 'value': 'slider'},
-                                                    {'label': 'None', 'value': 'none'},
-                                                ],
-                                                value='heatmap',
-                                            ),
-
-                                            html.Div(
-                                                className='app-controls-desc',
-                                                children='Show slider, heatmap or no overview.'
-                                            )
-                                        ],
-                                    ),
-                                    html.Div(
-                                        className='app-controls-block',
-                                        children=[
-                                            html.Div(className='app-controls-name',
-                                                     children='Consensus'),
-                                            dcc.RadioItems(
-                                                id='alignment-showconsensus-radio',
-                                                className='alignment-radio',
-                                                options=[
-                                                    {'label': 'Show', 'value': True},
-                                                    {'label': 'Hide', 'value': False},
-                                                ],
-                                                value=True,
-                                                labelStyle={
-                                                    'display': 'inline-block',
-                                                    'margin-right': '8px',
-                                                },
-                                            ),
-
-                                            html.Div(
-                                                className='app-controls-desc',
-                                                children='Toggle the consensus '
-                                                '(most frequent) sequence.'
-                                            ),
-                                        ],
-                                    ),
-                                    html.Div(
-                                        className='app-controls-block',
-                                        children=[
-                                            html.Div(className='app-controls-name',
-                                                     children='Text size'),
-                                            dcc.Slider(
-                                                className='control-slider',
-                                                id='alignment-textsize-slider',
-                                                value=10,
-                                                min=8,
-                                                max=12,
-                                                step=1,
-                                                marks={
-                                                    '8': 8,
-                                                    '9': 9,
-                                                    '10': 10,
-                                                    '11': 11,
-                                                    '12': 12,
-                                                },
-                                            ),
-
-                                            html.Div(
-                                                className='app-controls-desc',
-                                                children='Adjust the font size '
-                                                '(in px) of viewer text.'
-                                            ),
-                                        ],
-                                    ),
-                                ]),
-                                html.Hr(),
-                                html.Div([
-                                    html.H3('Conservation', className='alignment-settings-section'),
-                                    html.Div(
-                                        className='app-controls-block',
-                                        children=[
-                                            html.Div(className='app-controls-name',
-                                                     children='Barplot'),
-                                            dcc.RadioItems(
-                                                id='alignment-showconservation-radio',
-                                                className='alignment-radio',
-                                                options=[
-                                                    {'label': 'Show', 'value': True},
-                                                    {'label': 'Hide', 'value': False},
-                                                ],
-                                                value=True,
-                                                labelStyle={
-                                                    'display': 'inline-block',
-                                                    'margin-right': '8px',
-                                                },
-                                            ),
-                                            html.Div(
-                                                className='app-controls-desc',
-                                                children='Show or hide the conservation barplot.'
-                                            )
-                                        ],
-                                    ),
-                                    html.Div(
-                                        className='app-controls-block',
-                                        children=[
-                                            html.Div(className='app-controls-name',
-                                                     children='Colorscale'),
-                                            dcc.Dropdown(
-                                                id='alignment-conservationcolorscale-dropdown',
-                                                className='app-controls-block-dropdown',
-                                                options=[
-                                                    {'label': col_code, 'value': col_code}
-                                                    for col_code in CONSERVATION_COLORS_OPT
-                                                ],
-                                                value='Viridis',
-                                            ),
-                                            html.Div(
-                                                className='app-controls-desc',
-                                                children='Change the colorscale for the '
-                                                'conservation barplot.'),
-                                        ],
-                                    ),
-                                    html.Div(
-                                        className='app-controls-block',
-                                        children=[
-                                            html.Div(className='app-controls-name',
-                                                     children='Method'),
-                                            dcc.Dropdown(
-                                                id='alignment-conservationmethod-dropdown',
-                                                className='app-controls-block-dropdown',
-                                                options=[
-                                                    {'label': 'Entropy',
-                                                     'value': 'entropy'},
-                                                    {'label': 'Conservation',
-                                                     'value': 'conservation'},
-                                                ],
-                                                value='entropy',
-                                            ),
-
-                                            html.Div(
-                                                className='app-controls-desc',
-                                                children="Conservation (MLE) or normalized entropy."
-                                            ),
-                                        ],
-                                    ),
-                                ]),
-                                html.Hr(),
-                                html.Div([
-                                    html.H3('Conservation gap',
-                                            className='alignment-settings-section'),
-                                    html.Div(
-                                        className='app-controls-block',
-                                        children=[
-                                            html.Div(className='app-controls-name',
-                                                     children='Colorscale'),
-                                            dcc.RadioItems(
-                                                id='alignment-correctgap-radio',
-                                                className='alignment-radio',
-                                                options=[
-                                                    {'label': 'Yes', 'value': True},
-                                                    {'label': 'No', 'value': False},
-                                                ],
-                                                value=True,
-                                                labelStyle={
-                                                    'display': 'inline-block',
-                                                    'margin-right': '8px',
-                                                },
-                                            ),
-                                            html.Div(
-                                                className='app-controls-desc',
-                                                children="Lowers conservation "
-                                                "of high gap sequences."
-                                            )
-                                        ],
-                                    ),
-                                    html.Div(
-                                        className='app-controls-block',
-                                        children=[
-                                            html.Div(className='app-controls-name',
-                                                     children='Gap'),
-                                            dcc.RadioItems(
-                                                id='alignment-showgap-radio',
-                                                className='alignment-radio',
-                                                options=[
-                                                    {'label': 'Show', 'value': True},
-                                                    {'label': 'Hide', 'value': False},
-                                                ],
-                                                value=True,
-                                                labelStyle={
-                                                    'display': 'inline-block',
-                                                    'margin-right': '8px',
-                                                },
-                                            ),
-                                            html.Div(
-                                                className='app-controls-desc',
-                                                children="Show/hide the gap barplot."
-                                            )
-                                        ],
-                                    ),
-                                    html.Div(
-                                        className='app-controls-block',
-                                        children=[
-                                            html.Div(className='app-controls-name',
-                                                     children='Color'),
-                                            dcc.Dropdown(
-                                                id='alignment-gapcolor-dropdown',
-                                                className='app-controls-block-dropdown',
-                                                options=[
-                                                    {'label': col_code, 'value': col_code}
-                                                    for col_code in GAP_COLORS_OPT
-                                                ],
-                                                value='grey',
-                                            ),
-                                            html.Div(
-                                                className='app-controls-desc',
-                                                children='Set the color of the traces '
-                                                'that represent the gap.'
-                                            )
-                                        ],
-                                    ),
-                                    html.Div(
-                                        className='app-controls-block',
-                                        children=[
-                                            html.Div(className='app-controls-name',
-                                                     children='Group'),
-                                            dcc.RadioItems(
-                                                id='alignment-groupbars-radio',
-                                                className='alignment-radio',
-                                                options=[
-                                                    {'label': 'Yes', 'value': True},
-                                                    {'label': 'No', 'value': False},
-                                                ],
-                                                value=False,
-                                                labelStyle={
-                                                    'display': 'inline-block',
-                                                    'margin-right': '8px',
-                                                },
-                                            ),
-                                            html.Div(
-                                                className='app-controls-desc',
-                                                children='Group gap and conservation bars.'
-                                            )
-                                        ],
-                                    ),
-                                    # Conservation colorscale
-                                    # Gap color
-                                ]),
-                                html.Hr(),
-                                html.Div([
-                                    html.H3('Layout', className='alignment-settings-section'),
-                                    html.Div(
-                                        className='app-controls-block',
-                                        children=[
-                                            html.Div(className='app-controls-name',
-                                                     children='Labels'),
-                                            dcc.RadioItems(
-                                                id='alignment-showlabel-radio',
-                                                className='alignment-radio',
-                                                options=[
-                                                    {'label': 'Show ',
-                                                     'value': True},
-                                                    {'label': 'Hide ',
-                                                     'value': False},
-                                                ],
-                                                value=True,
-                                                labelStyle={
-                                                    'display': 'inline-block',
-                                                    'margin-right': '8px',
-                                                },
-                                            ),
-                                            html.Div(
-                                                className='app-controls-desc',
-                                                children='Show track labels on the left.'
-                                            ),
-                                        ],
-                                    ),
-                                    html.Div(
-                                        className='alignment-settings',
-                                        children=[
-                                            html.Div(className='app-controls-name',
-                                                     children='IDs'),
-                                            dcc.RadioItems(
-                                                id='alignment-showid-radio',
-                                                className='alignment-radio',
-                                                options=[
-                                                    {'label': 'Show ',
-                                                     'value': True},
-                                                    {'label': 'Hide ',
-                                                     'value': False},
-                                                ],
-                                                value=True,
-                                                labelStyle={
-                                                    'display': 'inline-block',
-                                                    'margin-right': '8px',
-                                                },
-                                            ),
-                                            html.Div(
-                                                className='app-controls-desc',
-                                                children='Show track IDs on the left.'
-                                            )
-
-                                        ],
-                                    ),
-                                ]),
-                            ]),
-                        ),
-                    ],
-                ),
-            ]),
-        ]),
-        dcc.Loading(parent_className='dashbio-loading', children=html.Div([
-            dash_bio.AlignmentChart(
-                id='alignment-chart',
-                height=725,
-                data=dataset3,
-            ),
-        ])),
-
-        dcc.Store(id='alignment-data-store'),
-    ])
-
-
-def callbacks(_app):
-
-    # Size the chart to the browser window so the page never scrolls vertically
-    # (118px = header, body padding and margins; see dash-alignment-chart.css)
-    clientside_callback(
-        """
-        function(pathname) {
-            const chartHeight = () => Math.max(window.innerHeight - 118, 300);
-            if (!window._alignmentResizeListener) {
-                window._alignmentResizeListener = true;
-                window.addEventListener('resize', () => {
-                    dash_clientside.set_props('alignment-chart', {height: chartHeight()});
-                });
-            }
-            return chartHeight();
-        }
-        """,
-        Output('alignment-chart', 'height'),
-        Input('url', 'pathname'),
-    )
-
-    # Handle file upload/selection into data store
-    @_app.callback(
-        Output('alignment-data-store', 'data'),
-        [Input('alignment-dropdown', 'value'),
-         Input('alignment-file-upload', 'contents'),
-         Input('alignment-file-upload', 'filename')]
-    )
-    def update_storage(dropdown, contents, filename):
-
-        if (contents is not None) and ('fasta' in filename):
-            content_type, content_string = contents.split(',')
-            content = base64.b64decode(content_string).decode('UTF-8')
-        else:
-            content = DATASETS[dropdown]
-
-        return content
-
-    # Handle event data
-    @_app.callback(
-        Output("alignment-events", "children"),
-        [Input("alignment-chart", "eventDatum")]
-    )
-    def event_data_select(data):
-        if data is None:
-            data = '{}'
-
-        data = json.loads(data)
-
-        if len(data.keys()) == 0:
-            return 'No event data to display.'
-
-        return [
-            html.Div('- {}: {}'.format(key, data[key]))
-            for key in data.keys()
-        ]
-
-    # Render main chart
-    @_app.callback(
-        Output('alignment-chart', 'data'),
-        [Input('alignment-data-store', 'data')]
-    )
-    def update_chart(input_data):
-        return input_data
-
-    # Customization callbacks
-    @_app.callback(
-        Output('alignment-chart', 'colorscale'),
-        [Input('alignment-colorscale-dropdown', 'value')],
-    )
-    def customize_colorscale(val):
-        return val
-
-    @_app.callback(
-        Output('alignment-chart', 'overview'),
-        [Input('alignment-overview-dropdown', 'value')],
-    )
-    def customize_overview(val):
-        return val
-
-    @_app.callback(
-        Output('alignment-chart', 'showconsensus'),
-        [Input('alignment-showconsensus-radio', 'value')],
-    )
-    def customize_showconsensus(val):
-        return val
-
-    @_app.callback(
-        Output('alignment-chart', 'textsize'),
-        [Input('alignment-textsize-slider', 'value')],
-    )
-    def customize_textsize(val):
-        return val
-
-    @_app.callback(
-        Output('alignment-chart', 'showconservation'),
-        [Input('alignment-showconservation-radio', 'value')],
-    )
-    def customize_showconservation(val):
-        return val
-
-    @_app.callback(
-        Output('alignment-chart', 'conservationcolorscale'),
-        [Input('alignment-conservationcolorscale-dropdown', 'value')],
-    )
-    def customize_conservationcolorscale(val):
-        return val
-
-    @_app.callback(
-        Output('alignment-chart', 'conservationmethod'),
-        [Input('alignment-conservationmethod-dropdown', 'value')],
-    )
-    def customize_conservationmethod(val):
-        return val
-
-    @_app.callback(
-        Output('alignment-chart', 'correctgap'),
-        [Input('alignment-correctgap-radio', 'value')],
-    )
-    def customize_correctgap(val):
-        return val
-
-    @_app.callback(
-        Output('alignment-chart', 'showgap'),
-        [Input('alignment-showgap-radio', 'value')],
-    )
-    def customize_showgap(val):
-        return val
-
-    @_app.callback(
-        Output('alignment-chart', 'gapcolor'),
-        [Input('alignment-gapcolor-dropdown', 'value')],
-    )
-    def customize_gapcolor(val):
-        return val
-
-    @_app.callback(
-        Output('alignment-chart', 'groupbars'),
-        [Input('alignment-groupbars-radio', 'value')],
-    )
-    def customize_groupbars(val):
-        return val
-
-    @_app.callback(
-        Output('alignment-chart', 'showlabel'),
-        [Input('alignment-showlabel-radio', 'value')],
-    )
-    def customize_showlabel(val):
-        return val
-
-    @_app.callback(
-        Output('alignment-chart', 'showid'),
-        [Input('alignment-showid-radio', 'value')],
-    )
-    def customize_showid(val):
-        return val
-
-
-app = run_standalone_app(layout, callbacks, header_colors, __file__)
-add_why_plotly(app, "dash-alignment-chart")
+app = dash.Dash(
+    __name__,
+    title="Alignment Chart",
+    external_stylesheets=[
+        "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800"
+        "&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    ],
+)
 server = app.server
 
-if __name__ == '__main__':
+
+# ---------- Layout helpers ----------
+
+def section(title, icon, children):
+    return html.Div(
+        [
+            dmc.Group([DashIconify(icon=icon, width=15), dmc.Text(title, className="side-title")], gap=6),
+            dmc.Stack(children, gap="sm"),
+        ],
+        className="side-section",
+    )
+
+
+def field(label, control, hint=None):
+    return html.Div(
+        [
+            dmc.Text(label, className="field-label"),
+            control,
+            dmc.Text(hint, className="field-hint") if hint else None,
+        ],
+        className="field",
+    )
+
+
+def switch(cid, label, hint):
+    return dmc.Switch(id=cid, label=label, description=hint, checked=CONTROLS[cid][1],
+                      size="sm", color="teal", className="toggle")
+
+
+def segmented(cid, data):
+    return dmc.SegmentedControl(id=cid, data=data, value=CONTROLS[cid][1], fullWidth=True, size="xs",
+                                color="teal")
+
+
+def kpi(kid, label, icon):
+    return dmc.GridCol(
+        dmc.Paper(
+            [
+                dmc.Group([dmc.Text(label, className="kpi-label"),
+                           html.Div(DashIconify(icon=icon, width=16), className="kpi-icon")],
+                          justify="space-between", wrap="nowrap"),
+                dmc.Text(id=f"{kid}-value", className="kpi-value"),
+                dmc.Text(id=f"{kid}-hint", className="kpi-hint"),
+            ],
+            className="card kpi",
+        ),
+        span={"base": 6, "md": 3},
+    )
+
+
+# ---------- Sidebar ----------
+
+navbar = dmc.AppShellNavbar(
+    dmc.ScrollArea(
+        dmc.Stack(
+            [
+                section("Data", "tabler:database", [
+                    dmc.Select(
+                        id="dataset", value=DEFAULT_DATASET, allowDeselect=False, checkIconPosition="right",
+                        data=[{"value": k, "label": d["label"]} for k, d in DATASETS.items()],
+                        leftSection=DashIconify(icon="tabler:dna-2", width=16),
+                    ),
+                    dcc.Upload(
+                        id="upload",
+                        children=html.Div([
+                            DashIconify(icon="tabler:cloud-upload", width=22),
+                            html.Div([html.B("Drop a FASTA file"), html.Span(" or browse")]),
+                        ], className="dropzone-inner"),
+                        className="dropzone",
+                        accept=",".join(UPLOAD_EXT),
+                    ),
+                    html.Div(id="upload-status"),
+                    html.A(
+                        [DashIconify(icon="tabler:download", width=14), "Download sample file"],
+                        href="/assets/sample_data/p53_clustalo.fasta", download="p53_clustalo.fasta",
+                        className="side-link",
+                    ),
+                ]),
+                section("Display", "tabler:palette", [
+                    field("Residue colorscale", dmc.Select(
+                        id="ctl-colorscale", value=CONTROLS["ctl-colorscale"][1], allowDeselect=False,
+                        data=[{"value": v, "label": l} for v, l in COLORSCALES], searchable=True,
+                    )),
+                    field("Overview", segmented("ctl-overview", [
+                        {"value": "heatmap", "label": "Heatmap"},
+                        {"value": "slider", "label": "Slider"},
+                        {"value": "none", "label": "None"},
+                    ])),
+                    field("Text size", dmc.Slider(
+                        id="ctl-textsize", min=8, max=12, step=1, value=CONTROLS["ctl-textsize"][1],
+                        marks=[{"value": v, "label": f"{v}px"} for v in range(8, 13)],
+                        size="sm", color="teal", className="slider",
+                    )),
+                    switch("ctl-consensus", "Consensus row", "Most frequent residue per column"),
+                    switch("ctl-labels", "Track labels", None),
+                    switch("ctl-ids", "Sequence IDs", None),
+                ]),
+                section("Conservation", "tabler:chart-bar", [
+                    switch("ctl-conservation", "Conservation bars", "Bar plot above the alignment"),
+                    field("Method", segmented("ctl-cons-method", [
+                        {"value": "entropy", "label": "Entropy"},
+                        {"value": "conservation", "label": "Conservation"},
+                    ]), "Normalized entropy or conservation (MLE)"),
+                    field("Colorscale", dmc.Select(
+                        id="ctl-cons-colorscale", value=CONTROLS["ctl-cons-colorscale"][1], allowDeselect=False,
+                        data=CONSERVATION_COLORSCALES, searchable=True,
+                    )),
+                ]),
+                section("Gaps", "tabler:separator", [
+                    switch("ctl-gap", "Gap bars", "Share of gaps per column"),
+                    switch("ctl-correctgap", "Penalize gaps", "Lowers conservation of gappy columns"),
+                    switch("ctl-groupbars", "Group bars", "Draw gap and conservation side by side"),
+                    field("Gap color", html.Div(
+                        [html.Button(id={"type": "swatch", "color": c}, title=c, n_clicks=0,
+                                     className="swatch", style={"--swatch": c}) for c in GAP_COLORS],
+                        className="swatches",
+                    )),
+                    dcc.Store(id="ctl-gapcolor", data=CONTROLS["ctl-gapcolor"][1]),
+                ]),
+            ],
+            gap="lg", p="md",
+        ),
+        type="auto", h="100%",
+    ),
+    className="navbar",
+)
+
+# ---------- Header ----------
+
+header = dmc.AppShellHeader(
+    dmc.Group(
+        [
+            dmc.Burger(id="burger", size="sm", hiddenFrom="sm", opened=False),
+            html.Div(DashIconify(icon="tabler:dna-2", width=20), className="brand-mark"),
+            dmc.Stack([dmc.Text("Alignment Chart", className="brand-name"),
+                       dmc.Text("Multiple sequence alignment viewer · Dash Bio", className="brand-sub")],
+                      gap=0, className="brand-text"),
+            html.Div(header_buttons("dash-alignment-chart", className="header-btn"), className="header-actions"),
+        ],
+        gap="sm", h="100%", px="lg", wrap="nowrap",
+    ),
+    className="header",
+)
+
+# ---------- Main ----------
+
+about = dmc.Modal(
+    id="about",
+    title=dmc.Text("About the Alignment Chart", fw=700),
+    size="lg",
+    children=dmc.Stack([
+        dmc.Text(
+            "The AlignmentChart component aligns multiple genomic or proteomic sequences from a FASTA "
+            "or Clustal file. It can show subplots for gap and conservation, industry-standard residue "
+            "colorscales and a consensus sequence. It renders with WebGL, so large alignments stay "
+            "responsive, and you can move through long sequences with the slider or heatmap overview."
+        ),
+        dmc.Text(
+            "Hover or click a residue to see its column in the inspector. Drag on the chart to zoom "
+            "into a range of columns, and double-click to reset."
+        ),
+        dmc.Anchor("dash.plotly.com/dash-bio/alignmentchart",
+                   href="https://dash.plotly.com/dash-bio/alignmentchart", target="_blank"),
+    ], gap="sm", className="about"),
+)
+
+main = dmc.AppShellMain(
+    html.Div(
+        [
+            dcc.Store(id="data-store"),
+            dmc.Group(
+                [
+                    html.Div([html.H1(id="headline", className="headline"),
+                              html.Div(id="subline", className="subline")]),
+                    dmc.Button("Reset view", id="reset", variant="default", size="xs",
+                               leftSection=DashIconify(icon="tabler:restore", width=14)),
+                ],
+                justify="space-between", align="flex-end", wrap="nowrap",
+            ),
+            dmc.Grid(
+                [
+                    kpi("kpi-seqs", "Sequences", "tabler:list-details"),
+                    kpi("kpi-len", "Alignment length", "tabler:ruler-2"),
+                    kpi("kpi-gaps", "Gap content", "tabler:separator"),
+                    kpi("kpi-ident", "Identical columns", "tabler:equal"),
+                ],
+                gutter="md",
+            ),
+            dmc.Grid(
+                [
+                    dmc.GridCol(dmc.Paper(
+                        [
+                            dmc.Group(
+                                [
+                                    dmc.Text("Alignment", className="card-title"),
+                                    dmc.Group([
+                                        dmc.Text("Drag to zoom · double-click to reset", className="card-hint",
+                                                 visibleFrom="md"),
+                                        dmc.ActionIcon(DashIconify(icon="tabler:info-circle", width=18),
+                                                       id="about-open", variant="subtle", color="gray",
+                                                       **{"aria-label": "About this chart"}),
+                                    ], gap=6),
+                                ],
+                                justify="space-between", wrap="nowrap",
+                            ),
+                            dcc.Loading(
+                                html.Div(
+                                    dash_bio.AlignmentChart(
+                                        id="chart", height=640, data=DATASETS[DEFAULT_DATASET]["fasta"],
+                                        **{prop: default for prop, default in CONTROLS.values()},
+                                    ),
+                                    className="chart-wrap",
+                                ),
+                                type="dot", color="#0f766e", delay_show=300,
+                            ),
+                        ],
+                        className="card chart-card",
+                    ), span={"base": 12, "lg": 9}),
+                    dmc.GridCol(dmc.Paper(
+                        [
+                            dmc.Group([dmc.Text("Inspector", className="card-title"),
+                                       html.Div(id="event-badge")], justify="space-between", wrap="nowrap"),
+                            html.Div(id="inspector"),
+                        ],
+                        className="card",
+                    ), span={"base": 12, "lg": 3}),
+                ],
+                gutter="md",
+            ),
+            about,
+        ],
+        className="main",
+    ),
+)
+
+app.layout = dmc.MantineProvider(
+    dmc.AppShell(
+        [header, navbar, main],
+        id="shell", header={"height": 60}, padding=0,
+        navbar={"width": 300, "breakpoint": "sm", "collapsed": {"mobile": True}},
+    ),
+    theme=THEME, forceColorScheme="light",
+)
+add_why_plotly(app, "dash-alignment-chart", floating=False)
+
+
+# ---------- Inspector rendering ----------
+
+def empty_state(icon, title, text):
+    return html.Div(
+        [DashIconify(icon=icon, width=28), dmc.Text(title, fw=700, size="sm"), dmc.Text(text, className="card-hint")],
+        className="empty",
+    )
+
+
+def stat(label, value, mono=False):
+    return html.Div([dmc.Text(label, className="stat-label"),
+                     dmc.Text(value, className="stat-value mono" if mono else "stat-value")], className="stat")
+
+
+def composition(counts, total):
+    gaps = counts.pop(aln.GAP, 0)
+    rows = [
+        html.Div(
+            [
+                html.Span(res, className="comp-res mono"),
+                html.Div(html.Div(className="comp-fill", style={"width": f"{100 * n / total:.1f}%"}),
+                         className="comp-track"),
+                html.Span(f"{100 * n / total:.0f}%", className="comp-pct"),
+            ],
+            className="comp-row",
+        )
+        for res, n in counts.most_common(6)
+    ]
+    if gaps:
+        rows.append(html.Div(
+            [html.Span("gap", className="comp-res comp-gap"),
+             html.Div(html.Div(className="comp-fill comp-fill-gap", style={"width": f"{100 * gaps / total:.1f}%"}),
+                      className="comp-track"),
+             html.Span(f"{100 * gaps / total:.0f}%", className="comp-pct")],
+            className="comp-row",
+        ))
+    return rows
+
+
+def hover_fields(text):
+    """Turn the chart's '<b>Name</b>: X<br><b>Letter</b>: S' hover text into {'Name': 'X', ...}."""
+    fields = {}
+    for part in re.split(r"<br\s*/?>", str(text or "")):
+        key, sep, value = re.sub(r"</?b>", "", part).partition(":")
+        if sep and value.strip():
+            fields[key.strip()] = value.strip()
+    return fields
+
+
+# ---------- Callbacks ----------
+
+@app.callback(Output("shell", "navbar"), Input("burger", "opened"), State("shell", "navbar"))
+def toggle_nav(opened, navbar):
+    navbar["collapsed"] = {"mobile": not opened}
+    return navbar
+
+
+@app.callback(Output("about", "opened"), Input("about-open", "n_clicks"), prevent_initial_call=True)
+def open_about(_):
+    return True
+
+
+@app.callback(
+    Output("data-store", "data"),
+    Output("upload-status", "children"),
+    Input("dataset", "value"),
+    Input("upload", "contents"),
+    State("upload", "filename"),
+)
+def load_data(key, contents, filename):
+    if ctx.triggered_id == "upload" and contents:
+        try:
+            if not filename.lower().endswith(UPLOAD_EXT):
+                raise ValueError(f"Expected a FASTA file ({', '.join(UPLOAD_EXT)}).")
+            text = base64.b64decode(contents.split(",", 1)[1]).decode("utf-8")
+            aln.parse_fasta(text)
+        except (ValueError, UnicodeDecodeError) as err:
+            return dash.no_update, dmc.Alert(str(err), color="red", variant="light", className="upload-alert",
+                                             icon=DashIconify(icon="tabler:alert-circle"))
+        status = dmc.Badge(filename, variant="light", color="teal", radius="sm", fullWidth=True, tt="none",
+                           leftSection=DashIconify(icon="tabler:file-check", width=14))
+        return {"label": filename, "blurb": "Uploaded file", "fasta": text}, status
+    d = DATASETS[key]
+    return {"label": d["label"], "blurb": d["blurb"], "fasta": d["fasta"]}, None
+
+
+@app.callback(
+    Output("chart", "data"),
+    Output("headline", "children"),
+    Output("subline", "children"),
+    Output("kpi-seqs-value", "children"), Output("kpi-seqs-hint", "children"),
+    Output("kpi-len-value", "children"), Output("kpi-len-hint", "children"),
+    Output("kpi-gaps-value", "children"), Output("kpi-gaps-hint", "children"),
+    Output("kpi-ident-value", "children"), Output("kpi-ident-hint", "children"),
+    Input("data-store", "data"),
+)
+def update_data(store):
+    s = aln.summarize(aln.parse_fasta(store["fasta"]))
+    status = (dmc.Badge("Aligned", color="teal", variant="light", radius="sm") if s["aligned"]
+              else dmc.Badge("Unaligned", color="yellow", variant="light", radius="sm"))
+    subline = dmc.Group([dmc.Text(store["blurb"], className="subline-text"),
+                         dmc.Badge(s["kind"], color="gray", variant="light", radius="sm"), status], gap=8)
+    if s["aligned"]:
+        length_hint = "columns per sequence"
+        ident = (f"{s['identical']:,}", f"{100 * s['identical'] / s['width']:.0f}% of columns, no gaps")
+    else:
+        length_hint = f"longest; shortest is {s['min_len']:,}"
+        ident = ("—", "Align the sequences first")
+    return (
+        store["fasta"], store["label"], subline,
+        f"{s['count']:,}", "records in the file",
+        f"{s['width']:,}", length_hint,
+        f"{s['gap_pct']:.1f}%", "of all positions are gaps",
+        *ident,
+    )
+
+
+@app.callback(
+    [Output("chart", prop) for prop, _ in CONTROLS.values()],
+    [Input(cid, "data" if cid == "ctl-gapcolor" else
+           "checked" if isinstance(default, bool) else "value")
+     for cid, (_, default) in CONTROLS.items()],
+)
+def style_chart(*values):
+    return list(values)
+
+
+@app.callback(
+    Output("ctl-gapcolor", "data"),
+    Input({"type": "swatch", "color": ALL}, "n_clicks"),
+    Input("reset", "n_clicks"),
+    prevent_initial_call=True,
+)
+def pick_gap_color(clicks, _):
+    if ctx.triggered_id == "reset":
+        return CONTROLS["ctl-gapcolor"][1]
+    if not ctx.triggered_id or not any(clicks):
+        return dash.no_update
+    return ctx.triggered_id["color"]
+
+
+@app.callback(
+    Output({"type": "swatch", "color": ALL}, "className"),
+    Input("ctl-gapcolor", "data"),
+)
+def mark_swatch(color):
+    return ["swatch active" if c == color else "swatch" for c in GAP_COLORS]
+
+
+RESETTABLE = {cid: default for cid, (_, default) in CONTROLS.items() if cid != "ctl-gapcolor"}
+
+
+@app.callback(
+    [Output(cid, "checked" if isinstance(default, bool) else "value") for cid, default in RESETTABLE.items()],
+    Input("reset", "n_clicks"),
+    prevent_initial_call=True,
+)
+def reset(_):
+    return list(RESETTABLE.values())
+
+
+@app.callback(
+    Output("inspector", "children"),
+    Output("event-badge", "children"),
+    Input("chart", "eventDatum"),
+    Input("data-store", "data"),
+)
+def inspect(datum, store):
+    idle = empty_state("tabler:hand-click", "Nothing selected",
+                       "Hover or click a residue to see what sits in that column.")
+    if ctx.triggered_id == "data-store" or not datum:
+        return idle, None
+    try:
+        event = json.loads(datum)
+    except (TypeError, ValueError):
+        return idle, None
+
+    kind = event.get("eventType") if isinstance(event, dict) else None
+    if not kind:  # raw Plotly relayout events (autosize, dragmode) carry nothing to inspect
+        return dash.no_update, dash.no_update
+    badge = dmc.Badge(kind, variant="light", radius="sm",
+                      color={"Click": "teal", "Hover": "gray", "Zoom": "indigo"}.get(kind, "gray"))
+
+    if kind == "Zoom":
+        start = max(int(round(event.get("xStart", 0) or 0)) + 1, 1)
+        end = int(round(event.get("xEnd", 0) or 0)) + 1
+        return html.Div([stat("Visible columns", f"{start:,} – {end:,}"),
+                         stat("Window", f"{max(end - start + 1, 0):,} columns")], className="stats"), badge
+    if kind == "Autoscale":
+        return empty_state("tabler:zoom-reset", "View reset", "Showing the full alignment."), badge
+
+    x = event.get("x")
+    if not isinstance(x, (int, float)):
+        return dash.no_update, dash.no_update
+
+    records = aln.parse_fasta(store["fasta"])
+    col = int(x)
+    width = max(len(s) for _, s in records)
+    track = event.get("name", "—")
+    detail = [stat("Column", f"{col + 1:,} of {width:,}"), stat("Track", track)]
+    if track == "Annotations":
+        info = hover_fields(event.get("text"))
+        detail = [
+            stat("Residue", info.get("Letter", "—"), mono=True),
+            stat("Column", f"{col + 1:,} of {width:,}"),
+            stat("Sequence", info.get("Name", "—")),
+            stat("Organism", info.get("Organism", "—")),
+        ]
+    elif isinstance(event.get("y"), (int, float)):
+        detail.append(stat(f"{track} value", f"{event['y']:.3f}"))
+
+    counts = aln.column(records, col) if 0 <= col < width else None
+    body = [html.Div(detail, className="stats")]
+    if counts:
+        top_res, top_n = max(((r, n) for r, n in counts.items() if r != aln.GAP),
+                             key=lambda t: t[1], default=("—", 0))
+        body += [
+            dmc.Divider(my="sm"),
+            dmc.Group([dmc.Text("Column composition", className="stat-label"),
+                       dmc.Text(f"consensus {top_res}", className="card-hint mono")], justify="space-between"),
+            html.Div(composition(counts, len(records)), className="comp"),
+            dmc.Text(f"{top_n} of {len(records)} sequences share the top residue.", className="card-hint"),
+        ]
+    return body, badge
+
+
+# Size the chart to the viewport so the alignment uses the available height
+clientside_callback(
+    """
+    function(_) {
+        const h = () => Math.max(window.innerHeight - 420, 480);
+        if (!window._alnResize) {
+            window._alnResize = true;
+            window.addEventListener('resize', () => dash_clientside.set_props('chart', {height: h()}));
+        }
+        return h();
+    }
+    """,
+    Output("chart", "height"),
+    Input("data-store", "data"),
+)
+
+
+if __name__ == "__main__":
     app.run(debug=True, port=8050)

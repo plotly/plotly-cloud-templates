@@ -4,6 +4,7 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 from dash import Dash, dcc, html
+from why_plotly import add_why_plotly
 
 app = Dash(__name__)
 server = app.server
@@ -220,18 +221,11 @@ app.layout = dmc.MantineProvider(
                     ),
                 ],
             ),
-            dmc.Affix(
-                dcc.Link(
-                    dmc.Button("Try Plotly Cloud", className="cloud-button"),
-                    href="https://cloud.plotly.com/",
-                    target="_blank",
-                ),
-                position={"bottom": 20, "right": 20},
-            ),
         ],
         className="main-container",
     )
 )
+add_why_plotly(app, "coffee-flavours")
 
 if __name__ == "__main__":
     app.run(debug=True, port=8050)

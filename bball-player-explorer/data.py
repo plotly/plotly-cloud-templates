@@ -193,3 +193,67 @@ def groups(stats, n_groups):
         dim_a=dims[:, 0],
         dim_b=dims[:, 1],
     )
+
+
+# ===== Enrichments: career arcs, percentiles, group names =====
+
+SEASONS_PATH = Path(__file__).parent / "srcdata" / "seasons_stats_proc.csv"
+
+
+def _load_seasons():
+    df = pd.read_csv(SEASONS_PATH, usecols=["link", "season", "g", "mp", "pts_per_mp"])
+    df = df[df["link"].isin(PLAYERS["link"])]
+    # pts_per_mp is points per 36 minutes
+    df["ppg"] = df["pts_per_mp"] * df["mp"] / 36 / df["g"]
+    return df.sort_values("season")
+
+
+SEASONS = _load_seasons()
+
+
+def career(name):
+    """Points per game in each season of `name`'s career."""
+    return SEASONS[SEASONS["link"] == player(name)["link"]][["season", "ppg"]]
+
+
+# Every player's percentile (0 to 1) among the 500, for each numeric column
+PERCENTILES = PLAYERS.select_dtypes("number").rank(pct=True)
+
+_TRAITS = {"height": ("Tall", "Short"), "weight": ("Heavy", "Light"), "bmi": ("Stocky", "Lean")}
+
+
+def _trait(stat, z):
+    if stat in _TRAITS:
+        return _TRAITS[stat][0 if z > 0 else 1]
+    label = stat_label(stat) if stat.endswith("_pct") else short_label(stat)
+    return f"{'High' if z > 0 else 'Low'} {label}"
+
+
+def group_traits(df, stats):
+    """For each group, its stats as (stat, z-score) pairs, most distinctive first.
+
+    z-score: how far the group's average is from the league's, in standard deviations.
+    """
+    stats = list(stats)
+    z = (df.groupby("group")[stats].mean() - PLAYERS[stats].mean()) / PLAYERS[stats].std()
+    return {
+        group: sorted(row.items(), key=lambda item: -abs(item[1]))
+        for group, row in z.iterrows()
+    }
+
+
+def group_names(df, stats):
+    """A short descriptive name per group, from its two most distinctive stats."""
+    names = {}
+    for group, traits in group_traits(df, stats).items():
+        strong, seen = [], set()
+        for stat, z in traits:
+            # Makes and attempts (3P, 3PA) say the same thing: keep the first
+            base = stat.split("_")[0].removesuffix("a")
+            if abs(z) < 0.5 or len(strong) == 2:
+                break
+            if base not in seen:
+                seen.add(base)
+                strong.append(_trait(stat, z))
+        names[group] = " · ".join(strong) or "All-round"
+    return names

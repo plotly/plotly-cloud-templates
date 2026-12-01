@@ -87,5 +87,5 @@ def timeseries_view(season: str, day: str, counties: list[str]) -> dmc.Box:
     return dmc.Box(
         dmc.Card([header, chart], shadow="xs", className="ts-card"),
         p="md",
-        h=f"calc(100vh - {HEADER_HEIGHT}px)",
+        h=f"calc(100vh - var(--app-shell-header-height, {HEADER_HEIGHT}px))",
     )

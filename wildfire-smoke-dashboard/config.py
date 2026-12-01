@@ -26,7 +26,8 @@ APP_TITLE = "Wildfire Smoke & Respiratory Health Dashboard"
 # ── Chrome (palette lives in theme.py; these are for components that need a raw hex) ─
 LOADER_COLOR = "#294c60"  # charcoal-blue
 
-HEADER_HEIGHT = 56  # single row: brand, nav tabs
+HEADER_HEIGHT = 56  # single row: brand, nav tabs, source/Why Plotly buttons
+HEADER_HEIGHT_MOBILE = 96  # below Mantine's sm breakpoint: brand + buttons, then nav tabs
 SIDEBAR_WIDTH = 260
 STATS_WIDTH = 316  # 16px gutters either side of 284px cards
 

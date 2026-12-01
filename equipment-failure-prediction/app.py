@@ -28,6 +28,7 @@ from dash_iconify import DashIconify
 from plotly.subplots import make_subplots
 
 import plant as pl
+from why_plotly import add_why_plotly
 
 # Chart colors, kept in sync with assets/style.css
 SURFACE = "#fcfcfb"
@@ -349,6 +350,7 @@ app.layout = dmc.MantineProvider(
     ),
     theme=THEME,
 )
+add_why_plotly(app, "equipment-failure-prediction")
 
 
 # ---------------------------------------------------------------- fleet tab

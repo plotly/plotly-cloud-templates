@@ -170,6 +170,98 @@ body {
   position: absolute !important;
 }
 
+/* "View source" + "Why Plotly" (header_buttons), right of the category dropdown */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  padding-left: 1rem;
+  margin-left: -1rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.header-actions .header-btn {
+  height: 40px;
+  padding: 0 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
+}
+
+.header-actions .header-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.header-actions #wp-open.header-btn {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  border-color: #e74c3c;
+}
+
+.header-actions #wp-open.header-btn:hover {
+  background: #e74c3c;
+}
+
+/* Header: drop the secondary labels as the width shrinks, then wrap onto two rows on phones */
+@media (max-width: 1240px) {
+  .dropdown-label {
+    display: none;
+  }
+}
+
+@media (max-width: 1080px) {
+  .source-label {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .header {
+    flex-wrap: wrap;
+    padding: 0.75rem 1rem;
+    gap: 0.75rem;
+  }
+
+  .title-section {
+    flex-basis: 100%;
+  }
+
+  .header-title {
+    font-size: 1.4rem;
+  }
+
+  .dropdown-container {
+    flex: 1 1 0;
+    min-width: 0;
+    margin-left: 0;
+  }
+
+  .dropdown-container > .dash-dropdown {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .category-dropdown {
+    min-width: 0;
+  }
+
+  .header-actions {
+    padding-left: 0;
+    margin-left: 0;
+    border-left: 0;
+  }
+
+  .header-actions .header-btn {
+    padding: 0 0.75rem;
+  }
+}
+
 .newsapi-credit {
   display: flex;
   align-items: center;

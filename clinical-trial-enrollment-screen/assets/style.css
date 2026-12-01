@@ -22,7 +22,13 @@ body {
 
 .main {
   background: var(--page);
-  max-width: 1560px;
+}
+
+/* Cap the content width and center it in the space right of the sidebar */
+.main > * {
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .num {
@@ -116,6 +122,36 @@ body {
 
 .page-head {
   margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+/* "View source" / "Why Plotly" (header_buttons from why_plotly.py) */
+.head-actions {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+
+.head-btn {
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.head-btn:hover {
+  color: var(--brand);
+  border-color: var(--brand);
 }
 
 .eyebrow {

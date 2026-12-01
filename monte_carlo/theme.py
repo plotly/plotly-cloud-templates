@@ -3,7 +3,7 @@
 The module-level colors are the light print palette used by the PDF report;
 DARK holds the on-screen (dark mode) chart colors used by figures.py.
 
-Keep brand colors in sync with assets/theme.js (DDK theme) and assets/style.css.
+Keep brand colors in sync with the CSS custom properties in assets/style.css.
 """
 
 BRAND_PRIMARY = "#0E3B43"

@@ -14,13 +14,15 @@ from timeline_data import (
     parse_minute,
     team_color,
 )
+from why_plotly import add_why_plotly, header_buttons
 
-BG = "#05070a"
-PLOT_BG = "#05070a"
-AXIS_LINE = "#2a3140"
+BG = "#07080b"
+PLOT_BG = "#07080b"
+AXIS_LINE = "#252a33"
 TEXT_MUTED = "#6b7280"
-TEXT_WHITE = "#f5f7fa"
-HOVER_ACCENT = "#72bcd4"
+TEXT_WHITE = "#f2efe9"
+HOVER_ACCENT = "#c9c4b8"
+FONT = "'IBM Plex Mono', ui-monospace, Menlo, monospace"
 GOAL_TYPES = ("Goal", "Penalty Shootout Goal")
 GOAL_MARKER_BASE = 9
 GOAL_MARKER_STEP = 10
@@ -167,12 +169,12 @@ def hover_customdata(df: pd.DataFrame) -> list[list]:
 
 
 HOVER_TEMPLATE = (
-    f"<span style='font-size:9px;color:{TEXT_MUTED}'>%{{customdata[0]}}</span><br>"
-    f"<span style='font-size:17px;font-weight:700;color:{TEXT_WHITE};"
-    f"letter-spacing:0.04em'>%{{customdata[1]}}</span><br>"
-    f"<span style='font-size:10px;color:{HOVER_ACCENT};letter-spacing:0.08em'>"
-    f"%{{customdata[2]}} • %{{customdata[3]}} • #%{{customdata[4]}}</span><br>"
-    f"<span style='font-size:9px;color:{TEXT_MUTED}'>%{{customdata[5]}} · "
+    f"<span style='font-size:10px;color:{TEXT_MUTED}'>%{{customdata[0]}}</span><br>"
+    f"<span style='font-size:16px;font-weight:600;color:{TEXT_WHITE};"
+    f"letter-spacing:0.02em'>%{{customdata[1]}}</span><br>"
+    f"<span style='font-size:10px;color:{HOVER_ACCENT};letter-spacing:0.1em'>"
+    f"%{{customdata[2]}} · %{{customdata[3]}} · #%{{customdata[4]}}</span><br>"
+    f"<span style='font-size:10px;color:{TEXT_MUTED}'>%{{customdata[5]}} · "
     f"%{{customdata[6]}}</span>"
     "<extra></extra>"
 )
@@ -185,9 +187,9 @@ def axis_padding(df: pd.DataFrame) -> tuple[float, float]:
     return 2.0, pad
 
 
-FIG_HEIGHT = 280
-MARGIN_TOP = 28
-MARGIN_BOTTOM = 36
+FIG_HEIGHT = 360
+MARGIN_TOP = 36
+MARGIN_BOTTOM = 40
 MARGIN_LEFT = 12
 MARGIN_RIGHT = 28
 
@@ -272,7 +274,7 @@ def build_figure(df: pd.DataFrame, teams: list[str] | None = None) -> go.Figure:
         else:
             subtitle = f"{len(teams)} TEAMS"
     else:
-        subtitle = "KNOCKOUT STAGE"
+        subtitle = "ALL TEAMS"
 
     y_pad = 0.75 if not df.empty else 0.35
 
@@ -302,32 +304,35 @@ def build_figure(df: pd.DataFrame, teams: list[str] | None = None) -> go.Figure:
         line=dict(color=AXIS_LINE, width=1.5),
         layer="below",
     )
-    fig.add_shape(
-        type="line",
-        x0=45,
-        x1=45,
-        y0=-0.08,
-        y1=0.08,
-        line=dict(color=AXIS_LINE, width=1, dash="dash"),
-        layer="below",
-    )
-    fig.add_annotation(
-        x=42,
-        y=0.12,
-        text="HT",
-        showarrow=False,
-        xanchor="right",
-        font=dict(size=8, color=TEXT_MUTED),
-    )
+    for x, label in ((45, "HT"), (90, "FT"), (120, "AET")):
+        fig.add_shape(
+            type="line",
+            x0=x,
+            x1=x,
+            y0=-y_pad,
+            y1=y_pad,
+            line=dict(color=AXIS_LINE, width=1, dash="dot"),
+            layer="below",
+        )
+        fig.add_annotation(
+            x=x,
+            y=1.0,
+            yref="paper",
+            text=label,
+            showarrow=False,
+            yanchor="bottom",
+            font=dict(size=9, color=TEXT_MUTED),
+        )
     fig.add_annotation(
         x=0.0,
-        y=1.08,
+        y=1.0,
         xref="paper",
         yref="paper",
-        text=f"{len(df)} GOALS · {subtitle}",
+        text=f"<b style='color:{TEXT_WHITE}'>{len(df)}</b>  GOALS · {subtitle}",
         showarrow=False,
         xanchor="left",
-        font=dict(size=8, color=TEXT_MUTED, family="monospace"),
+        yanchor="bottom",
+        font=dict(size=10, color=TEXT_MUTED),
     )
 
     fig.update_xaxes(
@@ -342,7 +347,7 @@ def build_figure(df: pd.DataFrame, teams: list[str] | None = None) -> go.Figure:
         showgrid=False,
         showline=False,
         side="bottom",
-        tickfont=dict(size=9, color=TEXT_MUTED),
+        tickfont=dict(size=10, color=TEXT_MUTED),
         zeroline=False,
     )
     fig.update_yaxes(
@@ -358,14 +363,11 @@ def build_figure(df: pd.DataFrame, teams: list[str] | None = None) -> go.Figure:
         height=FIG_HEIGHT,
         margin=dict(l=MARGIN_LEFT, r=MARGIN_RIGHT, t=MARGIN_TOP, b=MARGIN_BOTTOM),
         showlegend=False,
+        font=dict(family=FONT),
         hoverlabel=dict(
-            bgcolor="#0d1118",
-            bordercolor="#2a3544",
-            font=dict(
-                size=12,
-                color=TEXT_WHITE,
-                family="Helvetica Neue, Arial, sans-serif",
-            ),
+            bgcolor="#0e1015",
+            bordercolor=AXIS_LINE,
+            font=dict(size=12, color=TEXT_WHITE, family=FONT),
             align="left",
         ),
     )
@@ -377,9 +379,7 @@ def country_cards(df: pd.DataFrame, selected: list[str] | None = None) -> html.D
     summaries: list[dict] = []
     for team_name, team_df in df.groupby("team_name"):
         opponent_counts = (
-            team_df.groupby("opponent_name")
-            .size()
-            .sort_values(ascending=False)
+            team_df.groupby("opponent_name").size().sort_values(ascending=False)
         )
         summaries.append(
             {
@@ -388,92 +388,61 @@ def country_cards(df: pd.DataFrame, selected: list[str] | None = None) -> html.D
                 "total_goals": len(team_df),
                 "selected": team_name in selected_set,
                 "opponents": [
-                    {
-                        "name": opponent,
-                        "count": int(count),
-                        "color": goal_team_color(opponent),
-                    }
-                    for opponent, count in opponent_counts.items()
+                    (opponent, int(count)) for opponent, count in opponent_counts.items()
                 ],
             }
         )
 
     summaries.sort(key=lambda row: (-row["total_goals"], row["team_name"]))
 
+    def card(row: dict) -> html.Div:
+        color = row["team_color"]
+        return html.Div(
+            className="country-card is-selected" if row["selected"] else "country-card",
+            style={"--team": color},
+            **{"data-team": row["team_name"]},
+            children=[
+                html.Div(
+                    className="card-head",
+                    children=[
+                        html.Span(className="card-dot"),
+                        html.Span(row["team_name"], className="card-name"),
+                    ],
+                ),
+                html.Div(str(row["total_goals"]), className="card-total"),
+                html.Div(
+                    className="card-opps",
+                    children=[
+                        html.Span(
+                            [f"vs {name} ", html.B(count)], className="card-opp"
+                        )
+                        for name, count in row["opponents"]
+                    ],
+                ),
+            ],
+        )
+
     return html.Div(
         className="country-cards-section",
         children=[
-            html.H2("Goals by Country", className="cards-heading"),
-            html.P(
-                "Click a country to filter the chart. Click more to compare. "
-                "Click again to remove. With none selected, all goals are shown.",
-                className="cards-hint",
+            html.Div(
+                className="cards-head",
+                children=[
+                    html.H2("By country", className="cards-heading"),
+                    html.P(
+                        "Select countries to compare. Select again to remove.",
+                        className="cards-hint",
+                    ),
+                ],
             ),
             html.Div(
                 id="country-cards-grid",
-                className="country-cards-grid",
-                children=[
-                    html.Div(
-                        className=(
-                            "country-card country-card-selected"
-                            if row["selected"]
-                            else "country-card"
-                        ),
-                        **{"data-team": row["team_name"]},
-                        style=(
-                            {"borderColor": row["team_color"]}
-                            if row["selected"]
-                            else None
-                        ),
-                        children=[
-                            html.Div(
-                                className="country-card-header",
-                                children=[
-                                    html.Span(
-                                        className="country-card-dot",
-                                        style={
-                                            "borderColor": row["team_color"],
-                                            "boxShadow": f"0 0 8px {row['team_color']}55",
-                                        },
-                                    ),
-                                    html.Span(
-                                        row["team_name"].upper(),
-                                        className="country-card-name",
-                                        style={"color": row["team_color"]},
-                                    ),
-                                    html.Span(
-                                        str(row["total_goals"]),
-                                        className="country-card-total",
-                                    ),
-                                ],
-                            ),
-                            html.Div(
-                                className="country-card-breakdown",
-                                children=[
-                                    html.Div(
-                                        className="country-card-opponent",
-                                        children=[
-                                            html.Span(
-                                                className="country-card-opponent-dot",
-                                                style={"borderColor": opp["color"]},
-                                            ),
-                                            html.Span(
-                                                f"vs {opp['name']}",
-                                                className="country-card-opponent-name",
-                                            ),
-                                            html.Span(
-                                                str(opp["count"]),
-                                                className="country-card-opponent-count",
-                                            ),
-                                        ],
-                                    )
-                                    for opp in row["opponents"]
-                                ],
-                            ),
-                        ],
-                    )
-                    for row in summaries
-                ],
+                className=(
+                    "country-cards-grid has-selection"
+                    if selected_set
+                    else "country-cards-grid"
+                ),
+                children=[card(row) for row in summaries],
             ),
         ],
     )
@@ -481,23 +450,46 @@ def country_cards(df: pd.DataFrame, selected: list[str] | None = None) -> html.D
 
 goals_df = build_goals_dataframe()
 
-app = Dash(__name__)
+app = Dash(
+    __name__,
+    # Load dcc's lazy chunks as version-stamped scripts: Plotly Cloud's CDN caches the
+    # unversioned async-graph.js across deploys, which blanks the chart after a Dash upgrade.
+    eager_loading=True,
+    title="Knockout Goals · World Cup 2026",
+    meta_tags=[{"name": "viewport", "content": "width=device-width, initial-scale=1"}],
+    external_stylesheets=[
+        "https://fonts.googleapis.com/css2?"
+        "family=IBM+Plex+Mono:wght@300;400;500;600&display=swap"
+    ],
+)
 app.layout = html.Div(
     className="app-shell",
     children=[
         dcc.Store(id="selected-teams", data=[]),
         dcc.Store(id="card-click-listener", data=0),
-        html.P("FIFA WORLD CUP 2026 · USA", className="eyebrow"),
-        html.H1("Knockout Goals", className="title"),
+        html.Header(
+            className="app-header",
+            children=[
+                html.Div(
+                    className="header-text",
+                    children=[
+                        html.P("FIFA World Cup 2026 · Knockout stage", className="eyebrow"),
+                        html.H1("Every goal, in time", className="title"),
+                    ],
+                ),
+                html.Div(
+                    header_buttons("fifa", className="header-btn"),
+                    className="header-actions",
+                ),
+            ],
+        ),
         html.P(
-            "Every goal and penalty shootout goal from completed knockout matches. "
-            "Click countries below to filter. Bubble size grows with each team's "
-            "cumulative tally.",
+            "Each ring is a goal, placed at the minute it was scored. Rings grow "
+            "with a team's running tally; dotted rings are shootout penalties.",
             className="subtitle",
         ),
-        html.Hr(className="title-rule"),
         html.Div(
-            className="graph-wrap goals-graph-wrap",
+            className="graph-wrap",
             children=[
                 dcc.Graph(
                     id="knockout-goals",
@@ -517,6 +509,7 @@ app.layout = html.Div(
         ),
     ],
 )
+add_why_plotly(app, "fifa", floating=False)
 
 
 @callback(

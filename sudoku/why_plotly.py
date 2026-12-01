@@ -6,13 +6,20 @@
     app.layout = ...
     add_why_plotly(app, "<this app's folder name>")
 
+By default the "View source" and "Why Plotly" buttons float bottom-left. To put them
+in the app's own header instead:
+
+    from why_plotly import add_why_plotly, header_buttons
+    header = ...[..., *header_buttons("<folder>", className="my-header-link")]...
+    add_why_plotly(app, "<folder>", floating=False)
+
 Self-contained: the stylesheet is injected into the page by add_why_plotly, it only
 uses plain Dash HTML components plus one clientside callback (ids prefixed "wp-"),
 so it works with any component library, theme, layout function or multi-page app.
 
-SOURCE OF TRUTH: shared/why_plotly.py at the repo root. Each app carries a copy
-because Plotly Cloud deploys an app folder on its own. Edit the shared file, then
-run `python shared/sync_why_plotly.py` to update every app. Don't edit app copies.
+SOURCE OF TRUTH: shared_components/why_plotly.py at the repo root. Each app carries a
+copy because Plotly Cloud deploys an app folder on its own. Edit the shared file, then
+run `python shared_components/sync.py` to update every app. Don't edit app copies.
 """
 
 from dash import Input, Output, clientside_callback, html
@@ -537,7 +544,43 @@ CSS = """
   font-size: 12px;
 }
 
+/* Header buttons (header_buttons): the app's className supplies the look; this only
+   neutralises <button> defaults and lays out icon + label. Lives outside .wp-root. */
+.wp-hbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  font-family: inherit;
+  line-height: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.wp-hbtn-default {
+  padding: 6px 12px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.wp-hbtn-gh {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: var(--wp-gh) center / contain no-repeat;
+  mask: var(--wp-gh) center / contain no-repeat;
+}
+
+/* dash_ai_analyst's "Ask AI" bar spans the bottom of narrow screens; sit above it. */
+@media (max-width: 767px) {
+  body:has(#_dash-ai-analyst-container) .wp-fabs { bottom: 56px; }
+}
+
 @media (max-width: 640px) {
+  .wp-hbtn-label { display: none; }
   .wp-scroll { padding: 0 16px 24px; }
   .wp-hero { margin: 0 -16px 8px; padding: 20px 16px; }
   .wp-grid, .wp-deploys { grid-template-columns: 1fr; }
@@ -665,37 +708,58 @@ def _drawer_body():
     ]
 
 
-def why_plotly_component(app_dir):
-    """Floating "Source" + "Why Plotly" buttons and the drawer they open.
+def source_url(app_dir):
+    return f"{REPO_URL}/tree/main/{app_dir}"
+
+
+def header_buttons(app_dir, className="wp-hbtn-default"):
+    """[View source link, Why Plotly button] to place in an app's own header.
+
+    Pass the app's header-link class as className so they match its other header links,
+    and call add_why_plotly(app, app_dir, floating=False) so the floating pair is not added.
+    """
+    gh = html.Span(className="wp-hbtn-gh", style={"--wp-gh": f'url("{_GITHUB_SVG}")'})
+    return [
+        html.A([gh, html.Span("View source", className="wp-hbtn-label")], href=source_url(app_dir),
+               target="_blank", rel="noopener", title="See this app's code on GitHub",
+               className=f"wp-hbtn {className}"),
+        html.Button([html.Span("✦"), html.Span("Why Plotly", className="wp-hbtn-label")], id="wp-open",
+                    n_clicks=0, title="Why Plotly", className=f"wp-hbtn {className}"),
+    ]
+
+
+def why_plotly_component(app_dir, floating=True):
+    """The drawer, plus (if floating) the bottom-left "View source" + "Why Plotly" buttons.
 
     app_dir: this app's folder name in the plotly-cloud-templates repo, used
-    for the GitHub link.
+    for the GitHub link. With floating=False the app must render header_buttons().
     """
-    source_url = f"{REPO_URL}/tree/main/{app_dir}"
+    src = source_url(app_dir)
     github_icon = html.Img(src=_GITHUB_SVG, alt="", className="wp-icon")
+    fabs = html.Div(
+        [
+            html.A(
+                [github_icon, html.Span("View source")],
+                href=src, target="_blank", rel="noopener", className="wp-fab wp-fab-dark",
+                title="See this app's code on GitHub",
+            ),
+            html.Button(
+                [html.Span("✦", className="wp-spark"), html.Span("Why Plotly")],
+                id="wp-open", n_clicks=0, className="wp-fab wp-fab-brand",
+            ),
+        ],
+        className="wp-fabs",
+    )
     return html.Div(
         [
-            html.Div(
-                [
-                    html.A(
-                        [github_icon, html.Span("View source")],
-                        href=source_url, target="_blank", rel="noopener", className="wp-fab wp-fab-dark",
-                        title="See this app's code on GitHub",
-                    ),
-                    html.Button(
-                        [html.Span("✦", className="wp-spark"), html.Span("Why Plotly")],
-                        id="wp-open", n_clicks=0, className="wp-fab wp-fab-brand",
-                    ),
-                ],
-                className="wp-fabs",
-            ),
+            *([fabs] if floating else []),
             html.Div(id="wp-backdrop", n_clicks=0, className="wp-backdrop"),
             html.Aside(
                 [
                     html.Div(
                         [
                             html.A([github_icon, html.Span("This app on GitHub")],
-                                   href=source_url, target="_blank", rel="noopener", className="wp-src"),
+                                   href=src, target="_blank", rel="noopener", className="wp-src"),
                             html.Button("×", id="wp-close", n_clicks=0, className="wp-close", title="Close"),
                         ],
                         className="wp-bar",
@@ -731,12 +795,13 @@ clientside_callback(
 # Public entry point
 # ---------------------------------------------------------------------------
 
-def add_why_plotly(app, app_dir):
+def add_why_plotly(app, app_dir, floating=True):
     """Add the drawer, source link and styles to `app`. Call once, after app.layout is set.
 
     app_dir: this app's folder name in the repo, used for the GitHub link.
+    floating: False when the app renders header_buttons() in its own header instead.
     """
-    extra = why_plotly_component(app_dir)
+    extra = why_plotly_component(app_dir, floating)
     layout = app.layout
 
     def wrap(content):

@@ -21,6 +21,7 @@ from numpy.lib.stride_tricks import sliding_window_view
 from plotly.subplots import make_subplots
 
 import simulator as sim
+from why_plotly import add_why_plotly, header_buttons
 
 REFRESH_MS = 2000
 DEPTH_LOG_FT = 400
@@ -309,6 +310,8 @@ header = dmc.AppShellHeader(
                     ),
                     dmc.SegmentedControl(id="window", data=list(WINDOWS), value="1 hr", visibleFrom="sm"),
                     dmc.Switch(id="live", label="Live", checked=True, color="green", size="md"),
+                    html.Div(header_buttons("live-well-drilling-metrics", className="header-btn"),
+                             className="header-actions"),
                 ],
                 gap="md",
                 wrap="nowrap",
@@ -389,6 +392,7 @@ app.layout = dmc.MantineProvider(
     theme=THEME,
     forceColorScheme="dark",
 )
+add_why_plotly(app, "live-well-drilling-metrics", floating=False)
 
 
 @app.callback(Output("tick", "disabled"), Output("pulse", "className"), Input("live", "checked"))

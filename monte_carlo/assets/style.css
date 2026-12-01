@@ -1,5 +1,47 @@
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Serif:wght@400;600&display=swap");
 
+/* Halcyon Capital dark theme. Python-side chart colors live in theme.py;
+   keep the two in sync. */
+:root {
+  --page-bg: #0b1416;
+  --content-bg: #132326;
+  --control-bg: #0f1c1e;
+  --text: #e3eceb;
+  --text-muted: #8fa2a3;
+  --heading: #7fc8be;
+  --accent: #3db8a8;
+  --accent-negative: #f0705f;
+  --brand-accent: #d97b29;
+  --border: #24383b;
+  --control-border: #2e4548;
+  --header-bg: #0a2a30;
+  --header-text: #ffffff;
+  --card-padding: 10px 12px;
+  --font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-size: 15px;
+}
+
+/* Dash core components (dropdowns, radios, tooltips) in the dark palette.
+   :root:root outranks Dash's own :root defaults whatever the load order. */
+:root:root {
+  --Dash-Fill-Inverse-Strong: var(--control-bg);
+  --Dash-Fill-Interactive-Strong: var(--accent);
+  --Dash-Fill-Interactive-Weak: rgba(61, 184, 168, 0.08);
+  --Dash-Fill-Primary-Hover: rgba(127, 200, 190, 0.08);
+  --Dash-Fill-Primary-Active: rgba(127, 200, 190, 0.16);
+  --Dash-Fill-Disabled: rgba(143, 162, 163, 0.12);
+  --Dash-Stroke-Strong: var(--control-border);
+  --Dash-Stroke-Weak: var(--border);
+  --Dash-Text-Strong: var(--text);
+  --Dash-Text-Primary: var(--text);
+  --Dash-Text-Weak: var(--text-muted);
+  --Dash-Text-Disabled: #6f8384;
+  --Dash-Shading-Strong: rgba(0, 0, 0, 0.6);
+  --Dash-Shading-Weak: rgba(0, 0, 0, 0.4);
+  --Dash-Tooltip-Background-Color: #1d3438;
+  --Dash-Tooltip-Border-Color: var(--border);
+}
+
 /* One-screen shell: header, then a sidebar + results workspace */
 html,
 body {
@@ -13,8 +55,58 @@ html {
 }
 
 body {
-  background: #0b1416;
-  color: #e3eceb;
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--text);
+  font-family: var(--font-family);
+  font-size: var(--font-size);
+}
+
+@media (max-width: 700px) {
+  body {
+    font-size: 14px;
+  }
+}
+
+/* App header: brand on the left, meta on the right, copper rule below */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 0 16px !important;
+  box-sizing: border-box;
+  background: var(--header-bg);
+  color: var(--header-text);
+  border-bottom: 4px solid var(--brand-accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  position: relative;
+  z-index: 10;
+}
+
+/* Cards: flat panels with a hairline border and a title row */
+.card {
+  background: var(--content-bg);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  padding: var(--card-padding);
+  box-shadow: none;
+}
+
+.card-header {
+  flex: 0 0 auto;
+  margin: 0 0 6px;
+  padding: 0 0 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.card-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--heading);
 }
 
 .app-shell,
@@ -30,7 +122,7 @@ body {
   flex-direction: column;
 }
 
-/* Only the workspace grows; DDK's header would otherwise stretch too */
+/* Only the routed page grows; the header keeps its natural height */
 .app-shell > * {
   flex: 0 0 auto !important;
 }
@@ -80,14 +172,6 @@ body {
   height: 100%;
   box-sizing: border-box;
   overflow: hidden;
-}
-
-/* DDK wraps card children in .card--content; make that the flex column */
-.fill-card > .card--content {
-  flex: 1 1 0;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
 }
 
 .fill-graph {
@@ -240,10 +324,9 @@ body {
   max-width: 100%;
 }
 
-/* DDK forces dropdown menus to position: absolute, which leaves them
-   clipped by the sidebar's overflow. Fixed positioning lets them overlay
-   the workspace; Radix still places them under the trigger. (.app-shell
-   outranks DDK's rule, which is injected after this stylesheet.) */
+/* Keep dropdown menus out of the sidebar's overflow clipping: fixed
+   positioning lets them overlay the workspace; Radix still places them
+   under the trigger. */
 .app-shell .control-panel div[data-radix-popper-content-wrapper]:has(.dash-dropdown-content) {
   position: fixed !important;
 }
@@ -382,8 +465,7 @@ body {
   border-bottom: 0;
 }
 
-/* Secondary action: teal outline (!important beats DDK's button theme,
-   which would otherwise paint it copper like the primary Run button). */
+/* Secondary action: teal outline, distinct from the copper Run button. */
 .report-button {
   width: 100%;
   height: 32px;
@@ -536,110 +618,6 @@ body {
   color: #f0705f;
 }
 
-/* "How it works" code panel, opened by hovering the header icon */
-.code-peek {
-  position: relative;
-  outline: none;
-}
-
-.code-peek-trigger {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.12);
-  cursor: help;
-  transition: background 0.15s ease;
-}
-
-.code-peek:hover .code-peek-trigger,
-.code-peek:focus-within .code-peek-trigger {
-  background: #d97b29;
-}
-
-.code-peek-icon,
-.code-peek-icon * {
-  color: #ffffff !important;
-  font-size: 14px;
-}
-
-.code-peek-panel {
-  display: none;
-  position: absolute;
-  top: 100%;
-  right: 0;
-  z-index: 2000;
-  /* Transparent gap so the pointer can move from icon to panel */
-  padding-top: 10px;
-  width: min(780px, calc(100vw - 32px));
-}
-
-.code-peek:hover .code-peek-panel,
-.code-peek:focus-within .code-peek-panel {
-  display: block;
-}
-
-.code-peek-body {
-  max-height: calc(100vh - 90px);
-  overflow-y: auto;
-  background: #132326;
-  color: #e3eceb;
-  border-top: 4px solid #d97b29;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
-  padding: 16px 20px 8px;
-  text-align: left;
-}
-
-.code-peek-header {
-  border-bottom: 1px solid #24383b;
-  padding-bottom: 10px;
-  margin-bottom: 4px;
-}
-
-.code-peek-title {
-  font-size: 16px;
-  font-weight: 700;
-  color: #7fc8be;
-}
-
-.code-peek-subtitle {
-  font-size: 12px;
-  color: #8fa2a3;
-}
-
-.code-peek-heading {
-  margin-top: 14px;
-  font-size: 14px;
-  font-weight: 700;
-  color: #7fc8be;
-}
-
-.code-peek-caption {
-  margin: 2px 0 6px;
-  font-size: 13px;
-  color: #b4c3c2;
-}
-
-.code-peek-code pre code,
-.code-peek-code .hljs {
-  font-size: 12px !important;
-  line-height: 1.45;
-  background: transparent !important;
-  padding: 0 !important;
-}
-
-.code-peek-code pre {
-  margin: 0 0 8px;
-  padding: 10px 12px;
-  background: #0f1c1e;
-  border-left: 3px solid #7fc8be;
-  font-size: 12px;
-  line-height: 1.45;
-  overflow-x: auto;
-}
-
 /* Small screens: fall back to a normal scrolling page */
 @media (max-width: 1100px) {
   html,
@@ -650,6 +628,30 @@ body {
 
   .app-shell {
     height: auto;
+    min-height: 100vh;
+  }
+
+  /* Natural heights: a flex-basis of 0 would collapse the page to nothing */
+  .app-shell > .page-content,
+  .page-content > .workspace {
+    flex: 0 0 auto !important;
+  }
+
+  .results {
+    height: auto;
+  }
+
+  .app-header {
+    padding: 8px 12px !important;
+  }
+
+  .kpi-group {
+    flex-wrap: wrap;
+  }
+
+  .kpi {
+    flex: 1 1 110px;
+    border-bottom: 1px solid #1c2e31;
   }
 
   .workspace,
@@ -674,5 +676,56 @@ body {
   .brand-divider,
   .brand-product {
     display: none;
+  }
+}
+
+/* Header buttons: View source + Why Plotly (header_buttons in app.py),
+   sized for the header bar */
+.app-header .brand {
+  flex: none;
+}
+
+.header-meta {
+  min-width: 0;
+  gap: 8px;
+}
+
+.header-meta .data-source-note {
+  min-width: 0;
+  margin-right: 8px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.wp-hbtn.header-btn {
+  flex: none;
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.15s ease;
+}
+
+.wp-hbtn.header-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+#wp-open.header-btn {
+  background: var(--brand-accent);
+}
+
+#wp-open.header-btn:hover {
+  background: #e88d3e;
+}
+
+@media (max-width: 640px) {
+  .wp-hbtn.header-btn {
+    padding: 0 9px;
   }
 }

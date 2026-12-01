@@ -51,6 +51,10 @@ COLUMNS = [
 CATEGORY_COLUMNS = ["radio", "Description", "Status"]
 # Only read one file at a time to keep the memory used while loading low
 READ_OPTIONS = {"fragment_readahead": 1, "batch_readahead": 1}
+# Memory the app needs: the dataset takes ~2.3 GB at its peak while loading, plus room
+# for the copies made while filtering it. Smaller containers are killed part way
+# through loading, which looks like the loading message is stuck.
+MIN_MEMORY_GB = 3.5
 
 _datasets = {}
 _ready = threading.Event()
@@ -77,6 +81,33 @@ def _set_status(message):
     global status
     status = message
     print(message, flush=True)
+
+
+def _memory_limit():
+    """Return this container's memory limit in bytes, or None if there is none"""
+    for path in ["/sys/fs/cgroup/memory.max", "/sys/fs/cgroup/memory/memory.limit_in_bytes"]:
+        try:
+            with open(path) as f:
+                value = f.read().strip()
+        except OSError:
+            continue
+        if value.isdigit() and int(value) < 1 << 50:  # Huge values mean no limit
+            return int(value)
+        return None
+    return None
+
+
+def _check_memory():
+    """Fail early, with a clear message, when the container is too small"""
+    if os.getenv("CELL_TOWERS_SKIP_MEMORY_CHECK"):
+        return
+    limit = _memory_limit()
+    if limit is not None and limit < MIN_MEMORY_GB * 1024**3:
+        raise MemoryError(
+            f"This app needs at least {MIN_MEMORY_GB:g} GB of memory to load the "
+            f"dataset, but it only has {limit / 1024**3:.1f} GB. On Plotly Cloud, set "
+            "the app size to Standard 2x (4 GB) or larger in the app's Compute tab."
+        )
 
 
 def _memory_used():
@@ -251,7 +282,22 @@ def _load_in_background():
     try:
         t0 = time.time()
         print(f"Starting to load the cell towers dataset (process {os.getpid()})", flush=True)
-        _datasets.update(load(ensure_downloaded()))
+        _check_memory()
+        if os.path.realpath(_data_dir()) != os.path.realpath(DATA_DIR):
+            print(
+                f"WARNING: {DATA_DIR} is not writable, so the dataset is stored in "
+                f"{_data_dir()} and will be downloaded again after every restart. On "
+                "Plotly Cloud, attach a persistent filesystem at /data.",
+                flush=True,
+            )
+        elif DATA_DIR != "/data" and not os.getenv("CELL_TOWERS_DATA_DIR"):
+            print(
+                f"No persistent filesystem at /data: the dataset is stored in {DATA_DIR}.",
+                flush=True,
+            )
+        parquet_path = ensure_downloaded()
+        print(f"Using the dataset at {parquet_path}", flush=True)
+        _datasets.update(load(parquet_path))
         status = "Ready"
         print(
             f"Cell towers dataset ready in {time.time() - t0:.1f}s ({_memory_used()})",
@@ -271,6 +317,27 @@ def start_loading():
         if _thread is None:
             _thread = threading.Thread(target=_load_in_background, daemon=True)
             _thread.start()
+
+
+def _after_fork():
+    """
+    A forked process (e.g. a Gunicorn worker when the app is preloaded) doesn't get
+    the parent's loading thread, so a dataset that wasn't fully loaded yet would never
+    finish loading in it. Start loading again in the new process in that case. A
+    dataset that was already loaded is inherited as is.
+    """
+    global _thread, _lock, _ready, status, error
+    _lock = threading.Lock()
+    if _thread is None or _ready.is_set():
+        return
+    _datasets.clear()
+    _ready = threading.Event()
+    _thread = None
+    status, error = "Starting...", None
+    start_loading()
+
+
+os.register_at_fork(after_in_child=_after_fork)
 
 
 def is_ready():

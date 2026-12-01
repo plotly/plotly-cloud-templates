@@ -5,10 +5,11 @@ View multiple sequence alignments of genomic or proteomic sequences with the
 
 ## Features
 
-- **Sample datasets**: Three bundled FASTA files (in `data/`) to explore right away
-- **File upload**: Load your own FASTA alignment file
-- **Customization**: Colorscales, overview (heatmap/slider), consensus, conservation and gap bars, labels and IDs
-- **Event data**: Inspect hover and click events from the chart
+- **Sample datasets**: Three bundled FASTA files (in `data/`): ferredoxins, plus p53 before and after alignment
+- **File upload**: Drop in your own FASTA alignment, with a clear error if the file can't be parsed
+- **Summary tiles**: Sequence count, alignment length, gap content and fully identical columns, computed in `alignment.py`
+- **Customization**: Colorscales, overview (heatmap/slider), consensus, conservation and gap bars, gap color, labels and IDs, with one-click reset
+- **Inspector**: Hover or click a residue to see its sequence, organism and the residue composition of that column
 
 ## Run Locally
 

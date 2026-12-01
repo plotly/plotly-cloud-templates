@@ -447,7 +447,6 @@ annotation_bar = dmc.Stack([
 viewport_panel = dmc.Paper(
     dmc.Stack([
         dcc.Store(id="xray-annotations", data=[]),
-        dcc.Store(id="annotations-store", data={}),   # {study_id: [annotations]}
         dcc.Store(id="current-study-id", data=_default["study_id"]),
         viewport_toolbar,
         html.Div([
