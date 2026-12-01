@@ -1,3 +1,7 @@
 dash==4.4.1
 dash-bio==1.0.2
+dash-mantine-components==2.8.0
+dash-iconify==0.1.2
 gunicorn==26.2.0
+# dash_bio imports GEOparse, which needs six but does not declare it
+six==1.17.0

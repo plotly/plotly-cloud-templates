@@ -1,19 +1,114 @@
+:root {
+  --header-height: 60px;
+  --glass-bg: rgba(255, 255, 255, 0.86);
+  --glass-border: rgba(0, 0, 0, 0.06);
+  --track: var(--mantine-color-gray-1);
+}
+
+[data-mantine-color-scheme="dark"] {
+  --glass-bg: rgba(36, 36, 36, 0.84);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --track: var(--mantine-color-dark-5);
+}
+
 body {
-  background: var(--mantine-color-gray-0);
+  background: var(--mantine-color-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Sidebar ---------- */
+
+.navbar {
+  background: var(--mantine-color-body);
+}
+
+.sidebar-section {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--mantine-color-default-border);
+}
+
+.section-icon {
+  color: var(--mantine-color-dimmed);
+}
+
+.summary {
+  padding-top: 20px;
 }
 
 .hero-number {
-  font-size: 40px;
+  font-size: 34px;
   font-weight: 700;
   line-height: 1.1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress .mantine-Progress-section {
+  background: linear-gradient(90deg, #2a78d6, #1baf7a);
+  transition: width 400ms ease;
+}
+
+.active-filters {
+  margin-top: 14px;
+  min-height: 26px;
+}
+
+.filter-pill {
+  max-width: 100%;
+  padding-right: 4px;
+}
+
+.filter-pill .mantine-Badge-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Radio technology rows */
+.radio-row .only-button {
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.radio-row:hover .only-button,
+.radio-row .only-button:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .radio-row .only-button {
+    opacity: 1;
+  }
+}
+
+.radio-bar-track {
+  height: 4px;
+  margin: 6px 0 0 30px;
+  border-radius: 4px;
+  background: var(--track);
+  overflow: hidden;
+}
+
+.radio-bar-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 4px;
+  transition: width 400ms ease, opacity 200ms ease;
 }
 
 .legend-dot {
   display: inline-block;
-  width: 10px;
-  height: 10px;
+  flex: none;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
+}
+
+.histogram {
+  margin: 0 -4px;
 }
 
 .help-text p {
@@ -27,12 +122,158 @@ body {
   margin: 0;
 }
 
+.acknowledgements {
+  padding: 16px 20px 24px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--mantine-color-dimmed);
+}
+
 .acknowledgements a {
   color: inherit;
 }
 
-@media (max-width: 600px) {
-  .dash-logo {
+/* ---------- Map ---------- */
+
+.map-panel {
+  position: relative;
+  height: calc(100dvh - var(--header-height));
+  overflow: hidden;
+}
+
+.map-loading,
+.map-graph {
+  height: 100%;
+}
+
+.updating-badge {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: var(--mantine-shadow-md);
+}
+
+.overlay {
+  position: absolute;
+  z-index: 2;
+}
+
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.overlay-top-left {
+  top: 16px;
+  left: 16px;
+}
+
+.overlay-top-right {
+  top: 16px;
+  right: 16px;
+}
+
+.overlay-bottom-left {
+  bottom: 28px;
+  left: 16px;
+  max-width: calc(100% - 32px);
+}
+
+.overlay-center {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: min(480px, calc(100% - 32px));
+}
+
+.region-select .mantine-Select-input,
+.map-control {
+  box-shadow: var(--mantine-shadow-md);
+}
+
+.map-control:disabled,
+.map-control[data-disabled] {
+  background: var(--mantine-color-default);
+  opacity: 0.7;
+}
+
+.map-legend {
+  row-gap: 4px;
+}
+
+.map-mode {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--mantine-color-default-border);
+  font-size: var(--mantine-font-size-xs);
+  color: var(--mantine-color-dimmed);
+}
+
+.map-mode svg {
+  flex: none;
+}
+
+/* ---------- Header buttons (View source / Why Plotly) ---------- */
+/* Match the "Reset all" button (Mantine default variant, size sm) */
+.header-btn {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+  background: var(--mantine-color-default);
+  color: var(--mantine-color-default-color);
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 600;
+}
+
+.header-btn:hover {
+  background: var(--mantine-color-default-hover);
+  color: var(--mantine-color-default-color);
+}
+
+#wp-open.header-btn {
+  border-color: transparent;
+  background: var(--mantine-color-dark-6);
+  color: var(--mantine-color-white);
+}
+
+#wp-open.header-btn:hover {
+  background: var(--mantine-color-dark-7);
+}
+
+[data-mantine-color-scheme="dark"] #wp-open.header-btn {
+  background: var(--mantine-color-gray-1);
+  color: var(--mantine-color-black);
+}
+
+[data-mantine-color-scheme="dark"] #wp-open.header-btn:hover {
+  background: var(--mantine-color-white);
+}
+
+@media (max-width: 768px) {
+  .header-btn {
+    padding: 0 10px;
+  }
+
+  .header-btn .wp-hbtn-label {
     display: none;
+  }
+
+  .region-select {
+    width: calc(100% - 86px) !important;
+  }
+
+  .map-legend {
+    display: none;
+  }
+
+  .map-mode {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
   }
 }

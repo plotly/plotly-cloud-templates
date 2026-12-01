@@ -5,6 +5,7 @@ import pandas as pd
 from dash import html
 import dash_mantine_components as dmc
 from dash_iconify import DashIconify
+from why_plotly import header_buttons
 
 PATH = pathlib.Path(__file__).parent
 DATA_PATH = PATH / "data"
@@ -104,35 +105,46 @@ NAV_ITEMS = [
 
 def create_header():
     brand = dmc.Group([
-        html.Img(src="/assets/plotly-logo.png", height=40, alt="Plotly"),
+        html.Img(src="/assets/plotly-logo.png", height=40, alt="Plotly", className="brand-logo"),
         dmc.Divider(orientation="vertical", size="sm"),
         html.Div([
             html.P("Drillhole Visualizer", className="brand-title"),
             html.P("Western Australia", className="brand-subtitle"),
-        ]),
-    ], gap="sm", align="center", wrap="nowrap")
+        ], className="brand-text"),
+    ], gap="sm", align="center", wrap="nowrap", className="brand")
 
+    # The status pieces drop out as the header narrows (see .hdr-* in styles.css)
     status = dmc.Group([
         dmc.Group([
             DashIconify(icon="tabler:circle-filled", width=10, color="#40c057"),
             dmc.Text("Active", size="xs", c="dimmed"),
-        ], gap=4),
-        dmc.Divider(orientation="vertical", size="sm"),
-        dmc.Text("Prospect", size="xs", c="dimmed"),
-        dmc.Badge("WA Au-Cu Porphyry", color="orange", variant="light", size="sm"),
-        dmc.Divider(orientation="vertical", size="sm"),
-        dmc.Text("Last Survey", size="xs", c="dimmed"),
-        dmc.Text("Apr 2026", size="xs", fw=500),
+        ], gap=4, wrap="nowrap", className="hdr-active"),
+        dmc.Group([
+            dmc.Divider(orientation="vertical", size="sm"),
+            dmc.Text("Prospect", size="xs", c="dimmed"),
+            dmc.Badge("WA Au-Cu Porphyry", color="orange", variant="light", size="sm"),
+        ], gap="sm", wrap="nowrap", className="hdr-prospect"),
+        dmc.Group([
+            dmc.Divider(orientation="vertical", size="sm"),
+            dmc.Text("Last Survey", size="xs", c="dimmed"),
+            dmc.Text("Apr 2026", size="xs", fw=500),
+        ], gap="sm", wrap="nowrap", className="hdr-survey"),
         dmc.ActionIcon(
             DashIconify(icon="tabler:bell", width=18),
             variant="subtle",
             color="gray",
             size="lg",
         ),
-    ], gap="sm", wrap="nowrap")
+        dmc.Divider(orientation="vertical", size="sm", className="hdr-divider"),
+        dmc.Group(
+            header_buttons("drillholes-demo", className="header-btn"),
+            gap="xs",
+            wrap="nowrap",
+        ),
+    ], gap="sm", wrap="nowrap", className="hdr-status")
 
     return dmc.Paper(
-        dmc.Group([brand, status], justify="space-between", align="center"),
+        dmc.Group([brand, status], justify="space-between", align="center", wrap="nowrap"),
         px="md",
         py="sm",
         radius=0,

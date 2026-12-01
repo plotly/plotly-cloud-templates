@@ -15,10 +15,14 @@ Each view fits on one screen:
   - **A map of NBA players** places every player by playing style and build
     (the first principal component of each).
   - **Most similar players** shows each one's statistical and build similarity.
-  - **Player comparison** lists the stats of the closest matches.
+  - **Player comparison** lists the stats of the closest matches, shaded by each
+    player's percentile. Click a name to compare from that player.
+  - The sidebar shows the chosen player's points per game season by season, and
+    a switch limits matches to the same position.
 - **Player groupings**: group players with K-means, by statistics, by build or by a
   custom set of stats, then compare the groups. Click a group in the charts to focus
-  on it.
+  on it. Each group is named after the stats that set it apart, and the sidebar
+  profiles the group in focus (size, build, standout stats and top scorers).
 
 ## How to run this app
 

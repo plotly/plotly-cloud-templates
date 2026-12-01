@@ -36,6 +36,44 @@ body {
   border-bottom: 1px solid #dee2e6;
 }
 
+/* View source / Why Plotly, at the far right of the status group */
+.hdr-status {
+  flex: none;
+}
+
+.hdr-divider {
+  align-self: stretch;
+  margin: 4px 2px;
+}
+
+.header-btn {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #343a40;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.header-btn:hover {
+  background: #f8f9fa;
+  border-color: #ced4da;
+  color: #212529;
+}
+
+#wp-open.header-btn {
+  border-color: rgba(253, 126, 20, 0.35);
+  background: var(--mantine-color-orange-light);
+  color: var(--mantine-color-orange-light-color);
+}
+
+#wp-open.header-btn:hover {
+  background: var(--mantine-color-orange-light-hover);
+}
+
 .brand-title {
   font-size: 1.05rem;
   font-weight: 700;
@@ -320,6 +358,23 @@ body {
 }
 
 /* ===== Responsive ===== */
+@media (max-width: 1180px) {
+  .hdr-survey { display: none !important; }
+}
+
+@media (max-width: 900px) {
+  .hdr-prospect { display: none !important; }
+}
+
+@media (max-width: 640px) {
+  .hdr-active { display: none !important; }
+  .header-btn { padding: 0 9px; }
+  /* Keep just the Plotly mark so the title and buttons fit on one line */
+  .brand-logo { width: 26px; height: 28px; object-fit: cover; object-position: left center; }
+  .brand, .brand-text { min-width: 0; }
+  .brand-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+
 @media (max-width: 768px) {
   .brand-title { font-size: 0.95rem; }
   .brand-subtitle { display: none; }

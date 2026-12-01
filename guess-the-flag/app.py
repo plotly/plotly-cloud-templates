@@ -2,6 +2,7 @@ import dash
 import dash_mantine_components as dmc
 from dash import Input, Output, State, callback_context, dcc, html
 from utils.utils import create_flag_display, get_countries_data
+from why_plotly import add_why_plotly
 
 # Initialize the Dash app
 app = dash.Dash(__name__)
@@ -152,18 +153,11 @@ app.layout = dmc.MantineProvider(
                 ],
                 className="world-theme-container",
             ),
-            dmc.Affix(
-                dcc.Link(
-                    dmc.Button("Try Plotly Cloud", className="cloud-button"),
-                    href="https://cloud.plotly.com/",
-                    target="_blank",
-                ),
-                position={"bottom": 20, "right": 20},
-            ),
         ],
         className="app-container",
     )
 )
+add_why_plotly(app, "guess-the-flag")
 
 
 @app.callback(

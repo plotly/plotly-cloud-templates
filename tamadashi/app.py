@@ -3,6 +3,7 @@ import random
 import dash
 import dash_mantine_components as dmc
 from dash import Input, Output, State, callback, dcc, html, no_update
+from why_plotly import add_why_plotly
 
 app = dash.Dash(
     name="Tamadashi",
@@ -108,14 +109,6 @@ def layout():
                     storage_type="memory",
                 ),
                 html.Div(id="flying-text-container"),
-                dmc.Affix(
-                    dcc.Link(
-                        dmc.Button("Try Plotly Cloud", className="cloud-button"),
-                        href="https://cloud.plotly.com/",
-                        target="_blank",
-                    ),
-                    position={"bottom": 20, "right": 20},
-                ),
             ],
         )
     )
@@ -244,6 +237,7 @@ async def interact(status, n_clicks_feed, n_clicks_play, n_clicks_pat):
 
 
 app.layout = layout
+add_why_plotly(app, "tamadashi")
 
 
 if __name__ == "__main__":

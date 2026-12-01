@@ -21,7 +21,9 @@ Drag and drop the contents of this folder into a new app on [cloud.plotly.com](h
 
 ## How to use the app
 
-Select a subset of data points from the well map, ternary map or bar graph to cross-filter the other plots.
+Select a subset of data points from the well map, ternary map, lithofacies chart or bar graph to cross-filter the other plots.
+Use **Color wells by** to color the map and ternary by formation, lifetime gas or completion year; map marker size always shows lifetime gas.
+The **Lifetime gas by lithofacies** chart classifies each well into the ternary rock-type region it falls in and compares production across them; click a row to select those wells.
 Click individual points, or use the lasso tool to capture multiple points or bars. Hold SHIFT while clicking and dragging to select multiple regions.
 
 ## Data source

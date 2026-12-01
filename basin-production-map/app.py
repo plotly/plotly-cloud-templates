@@ -21,6 +21,7 @@ from dash_iconify import DashIconify
 from plotly.subplots import make_subplots
 
 import basin as bs
+from why_plotly import add_why_plotly, header_buttons
 
 # Chart colors, kept in sync with assets/style.css
 INK = "#f0efec"
@@ -668,6 +669,7 @@ app.layout = dmc.MantineProvider(
                 {"value": "pan", "label": html.Span([DashIconify(icon="tabler:hand-move", width=14), "Pan"], className="seg-label")},
                 {"value": "lasso", "label": html.Span([DashIconify(icon="tabler:lasso", width=14), "Lasso"], className="seg-label")},
             ]),
+            html.Div(header_buttons("basin-production-map", className="card-link"), className="card-links"),
         ], className="glass top-left"),
 
         html.Div(id="kpis", className="glass kpis"),
@@ -695,6 +697,7 @@ app.layout = dmc.MantineProvider(
         dcc.Interval(id="ticker", interval=650, disabled=True),
     ], className="app"),
 )
+add_why_plotly(app, "basin-production-map", floating=False)
 
 
 # ---------------------------------------------------------------- callbacks

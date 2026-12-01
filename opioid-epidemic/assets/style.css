@@ -1,0 +1,146 @@
+/* Colors for charts live in theme.py; this file only styles the page chrome. */
+
+body {
+  background: var(--mantine-color-gray-0);
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-mantine-color-scheme="dark"] body {
+  background: var(--mantine-color-dark-8);
+}
+
+.card {
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.app-title {
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.kpi-value {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.map-graph {
+  height: 560px;
+  border-radius: var(--mantine-radius-md);
+  overflow: hidden;
+}
+
+.side-graph {
+  height: 360px;
+}
+
+.side-graph.tall {
+  height: 410px;
+  margin-top: var(--mantine-spacing-sm);
+}
+
+.swatch {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+/* Header buttons: "View source" + "Why Plotly" (why_plotly.header_buttons),
+   sized like the Mantine controls next to them */
+.header-btn {
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 14px;
+  justify-content: center;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+  background: var(--mantine-color-default);
+  color: var(--mantine-color-text);
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.header-btn:hover {
+  background: var(--mantine-color-default-hover);
+}
+
+#wp-open.header-btn {
+  border-color: transparent;
+  background: var(--mantine-primary-color-filled);
+  color: #ffffff;
+}
+
+#wp-open.header-btn:hover {
+  background: var(--mantine-primary-color-filled-hover);
+}
+
+/* Labels hide at 640px (why_plotly): icon-only squares */
+@media (max-width: 640px) {
+  .header-btn {
+    width: 36px;
+    padding: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .app-title {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .map-graph {
+    height: 420px;
+  }
+  .kpi-value {
+    font-size: 24px;
+  }
+}
+
+/* Colored header: darkest step of the map's green scale (theme.GREENS) with white text */
+.app-header {
+  background: #10523e;
+  border-bottom-color: #0b3b2c;
+  color: #ffffff;
+}
+
+.app-header .app-title {
+  color: #ffffff;
+}
+
+.app-header .app-subtitle {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.app-header .mantine-ThemeIcon-root {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.app-header .header-btn,
+.app-header #scheme-toggle {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.app-header .header-btn:hover,
+.app-header #scheme-toggle:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* "Why Plotly" stands out as the solid white button */
+.app-header #wp-open.header-btn {
+  border-color: transparent;
+  background: #ffffff;
+  color: #10523e;
+}
+
+.app-header #wp-open.header-btn:hover {
+  background: #e3fff6;
+}

@@ -50,9 +50,32 @@ body {
   line-height: 1.15;
 }
 
-.dash-logo {
-  display: flex;
-  align-items: center;
+/* View source / Why Plotly: same height, radius and type as the "How it works" button */
+.header-btn {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.header-btn:hover {
+  background: var(--bench);
+  color: var(--ink);
+}
+
+#wp-open.header-btn {
+  border-color: rgba(227, 39, 110, 0.3);
+  background: var(--stain-soft);
+  color: var(--stain);
+}
+
+#wp-open.header-btn:hover {
+  background: rgba(227, 39, 110, 0.15);
 }
 
 /* Sidebar */
@@ -246,8 +269,25 @@ body {
 }
 
 @media (max-width: 600px) {
-  .dash-logo {
+  .header-btn {
+    padding: 0 10px;
+  }
+
+  /* Icon-only "How it works" on phones, like View source / Why Plotly */
+  #howto-open {
+    padding: 0 10px;
+  }
+
+  #howto-open .mantine-Button-label {
     display: none;
+  }
+
+  #howto-open .mantine-Button-section {
+    margin: 0;
+  }
+
+  .brand-mark {
+    flex: none;
   }
 
   .title-group,

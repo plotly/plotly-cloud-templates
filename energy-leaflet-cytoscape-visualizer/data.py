@@ -17,30 +17,35 @@ import pandas as pd
 # ---------------------------------------------------------------------------
 TRANSFO_META = {
     "IDM_K7G2R": {
+        "area": "Plateau-Mont-Royal",
         "note": None,
         "base": (45.5230, -73.5820),  # Plateau-Mont-Royal, Montreal
         "n_nodes": 11,
         "also_pr": False,
     },
     "IDM_H7Y8R": {
+        "area": "Rosemont",
         "note": "transformer and PR on the same node",
         "base": (45.5450, -73.5800),  # Rosemont, Montreal
         "n_nodes": 9,
         "also_pr": True,
     },
     "IDM_9X3LQ": {
+        "area": "Verdun",
         "note": None,
         "base": (45.4590, -73.5680),  # Verdun, Montreal
         "n_nodes": 14,
         "also_pr": False,
     },
     "IDM_3F9PL": {
+        "area": "Mile End",
         "note": None,
         "base": (45.5240, -73.6050),  # Mile End, Montreal
         "n_nodes": 7,
         "also_pr": False,
     },
     "IDM_Q2N6Z": {
+        "area": "Hochelaga-Maisonneuve",
         "note": "large feeder, many downstream PRs",
         "base": (45.5480, -73.5560),  # Hochelaga-Maisonneuve, Montreal
         "n_nodes": 19,

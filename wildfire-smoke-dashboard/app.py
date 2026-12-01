@@ -17,9 +17,10 @@ from components.header import header  # noqa: E402
 from components.map_panel import map_view  # noqa: E402
 from components.sidebar import sidebar  # noqa: E402
 from components.timeseries_tab import timeseries_view  # noqa: E402
-from config import APP_TITLE, DEFAULT_SEASON, DEFAULT_SPEED, DEFAULT_TS_COUNTIES_BY_SEASON, HEADER_HEIGHT, SIDEBAR_WIDTH  # noqa: E402
+from config import APP_TITLE, DEFAULT_SEASON, DEFAULT_SPEED, DEFAULT_TS_COUNTIES_BY_SEASON, HEADER_HEIGHT, HEADER_HEIGHT_MOBILE, SIDEBAR_WIDTH  # noqa: E402
 from theme import THEME  # noqa: E402
 from utils.data import peak_day  # noqa: E402
+from why_plotly import add_why_plotly  # noqa: E402
 
 app = Dash(
     __name__,
@@ -63,7 +64,7 @@ def serve_layout() -> dmc.MantineProvider:
                     ),
                 ],
                 id="appshell",
-                header={"height": HEADER_HEIGHT},
+                header={"height": {"base": HEADER_HEIGHT_MOBILE, "sm": HEADER_HEIGHT}},
                 navbar={"width": SIDEBAR_WIDTH, "breakpoint": "sm", "collapsed": {"mobile": True, "desktop": False}},
                 padding=0,
             ),
@@ -74,6 +75,7 @@ def serve_layout() -> dmc.MantineProvider:
 
 
 app.layout = serve_layout()
+add_why_plotly(app, "wildfire-smoke-dashboard", floating=False)
 
 if __name__ == "__main__":
     app.run(debug=True, port=8054)

@@ -1,0 +1,43 @@
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+#_dash-app-content, #react-entry-point {
+  height: 100%;
+}
+
+.mantine-Card-root {
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.mantine-Card-root:hover {
+  box-shadow: 0 10px 25px -8px rgba(112, 72, 232, 0.25);
+}
+
+.mantine-AppShellNavbar-navbar {
+  border-right: 1px solid rgba(148, 163, 184, 0.2) !important;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(112, 72, 232, 0.35);
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(112, 72, 232, 0.55);
+}
+
+.js-plotly-plot .plotly .modebar {
+  opacity: 0.35;
+  transition: opacity 0.15s ease;
+}
+
+.js-plotly-plot:hover .plotly .modebar {
+  opacity: 1;
+}

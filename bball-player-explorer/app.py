@@ -14,12 +14,13 @@ Originally written for Plotly by JP Hwang in 2020.
 
 import dash
 import dash_mantine_components as dmc
-from dash import Input, Output, State, ctx, dcc, html
+from dash import ALL, Input, Output, State, ctx, dcc, html
 from dash_iconify import DashIconify
 
 import data
 import figures
 from theme import CATEGORICAL, FONT, HEADING_FONT
+from why_plotly import add_why_plotly, header_buttons
 
 THEME = {
     "fontFamily": FONT,
@@ -32,6 +33,7 @@ GRAPH_CONFIG = {"displayModeBar": False, "responsive": True}
 STAT_OPTIONS = [{"value": s, "label": data.stat_label(s)} for s in data.GROUPING_STATS]
 PRESETS = {"stats": data.PROFILE_STATS, "build": data.BUILD_STATS}
 TABLE_ROWS = 7
+SPARK_CONFIG = {"displayModeBar": False, "responsive": True}
 
 
 def graph(graph_id):
@@ -135,11 +137,7 @@ header = dmc.AppShellHeader(
                         value="similar",
                         size="sm",
                     ),
-                    html.A(
-                        html.Img(src="assets/dash-logo.png", height=32, alt="Dash"),
-                        href="https://dash.plotly.com/",
-                        className="dash-logo",
-                    ),
+                    *header_buttons("bball-player-explorer", className="header-btn"),
                 ],
                 gap="md",
                 wrap="nowrap",
@@ -199,6 +197,13 @@ similar_controls = dmc.Stack(
                 fullWidth=True,
             ),
         ),
+        dmc.Switch(
+            id="same-position",
+            label="Same position only",
+            description="Only match players at the chosen player's position.",
+            size="sm",
+            color="orange",
+        ),
         dmc.Divider(),
         dmc.Stack(id="player-summary", gap=4),
     ],
@@ -256,6 +261,7 @@ groups_controls = dmc.Stack(
             allowDeselect=False,
             size="sm",
         ),
+        dmc.Stack(id="group-profile", gap=6, className="group-profile"),
         stat_select("stat-a", "First stat", "fg3a_per_mp"),
         stat_select("stat-b", "Second stat", "fg2a_per_mp"),
     ],
@@ -314,6 +320,7 @@ similar_view = html.Div(
             "Player comparison",
             html.Div(id="comparison-table", className="viz-body table-body"),
             area="table",
+            subtitle="Shading shows each player's percentile among the 500. Click a name to compare from them.",
             card_id="comparison-title",
         ),
     ],
@@ -367,6 +374,7 @@ app.layout = dmc.MantineProvider(
     theme=THEME,
     forceColorScheme="light",
 )
+add_why_plotly(app, "bball-player-explorer", floating=False)
 
 
 @app.callback(
@@ -422,7 +430,40 @@ def player_summary(name):
             verticalSpacing="xs",
             mt="xs",
         ),
+        dmc.Group(
+            [
+                dmc.Text("Points per game by season", className="eyebrow"),
+                dmc.Text("··· career avg", size="xs", c="dimmed"),
+            ],
+            justify="space-between",
+            mt="sm",
+        ),
+        dcc.Graph(
+            figure=figures.career_sparkline(data.career(name), row["ppg"]),
+            config=SPARK_CONFIG,
+            style={"height": 90},
+        ),
     ]
+
+
+def _shade(row, key):
+    """Cell style and tooltip showing the player's percentile for `key`."""
+    pct = data.PERCENTILES.at[row.name, key]
+    return {
+        "style": {"backgroundColor": f"rgba(232, 89, 12, {0.04 + 0.36 * pct ** 2:.3f})"},
+        "attributes": {"title": f"{pct:.0%} percentile"},
+    }
+
+
+def _name_cell(row, name):
+    if row["name"] == name:
+        return row["name"]
+    return html.Span(
+        row["name"],
+        id={"type": "table-player", "index": row["name"]},
+        className="player-link",
+        n_clicks=0,
+    )
 
 
 def comparison_table(df, name, stats):
@@ -430,6 +471,7 @@ def comparison_table(df, name, stats):
     columns = [("Player", "name", None), ("Pos", "pos", None), ("Match", "match", "{:.0%}")]
     columns += [("Height", "height", "{:.1f}"), ("Weight", "weight", "{:.1f}"), ("BMI", "bmi", "{:.1f}")]
     columns += [(data.short_label(s), s, "{:.2f}") for s in stats]
+    shaded = set(data.BUILD_STATS) | set(stats)
 
     head = dmc.TableThead(
         dmc.TableTr(
@@ -444,8 +486,11 @@ def comparison_table(df, name, stats):
             dmc.TableTr(
                 [
                     dmc.TableTd(
-                        fmt.format(row[key]) if fmt else row[key],
+                        _name_cell(row, name)
+                        if key == "name"
+                        else fmt.format(row[key]) if fmt else row[key],
                         className="num" if fmt else None,
+                        **(_shade(row, key) if key in shaded else {}),
                     )
                     for _, key, fmt in columns
                 ],
@@ -469,10 +514,17 @@ def comparison_table(df, name, stats):
 @app.callback(
     Output("player", "value"),
     Input("player-map", "clickData"),
+    Input({"type": "table-player", "index": ALL}, "n_clicks"),
     prevent_initial_call=True,
 )
-def select_player_from_map(click):
-    point = click["points"][0]
+def select_player(click, _table_clicks):
+    trigger = ctx.triggered_id
+    if isinstance(trigger, dict):
+        # The table re-renders with fresh links (n_clicks=0): only act on real clicks
+        if not ctx.triggered[0]["value"]:
+            return dash.no_update
+        return trigger["index"]
+    point = click["points"][0] if click else {}
     if "customdata" not in point:
         return dash.no_update
     return point["customdata"][0]
@@ -488,15 +540,22 @@ def select_player_from_map(click):
     Input("player", "value"),
     Input("build-weight", "value"),
     Input("stat-type", "value"),
+    Input("same-position", "checked"),
 )
-def update_similar(name, build_weight, stat_type):
+def update_similar(name, build_weight, stat_type, same_position):
     df, stats = data.similarity(name, build_weight / 100, stat_type)
     per = "per game" if stat_type == "per_game" else "per 36 minutes"
+    pool = df
+    who = "players"
+    if same_position:
+        pos = data.player(name)["pos"]
+        pool = df[df["pos"] == pos]
+        who = f"{data.POSITION_NAMES[pos].lower()}s"
     return (
-        figures.player_map(df, name),
-        figures.similar_players(df, name),
-        comparison_table(df, name, stats),
-        f"{name} and the {TABLE_ROWS} most similar players ({per})",
+        figures.player_map(df, name, pool),
+        figures.similar_players(pool, name),
+        comparison_table(pool, name, stats),
+        f"{name} and the {TABLE_ROWS} most similar {who} ({per})",
         player_summary(name),
         build_weight_label(build_weight),
     )
@@ -521,10 +580,16 @@ def apply_preset(preset):
     Input("group-count", "value"),
     Input("group-map", "clickData"),
     Input("group-positions", "clickData"),
+    Input("group-stats", "value"),
     State("focus-group", "value"),
 )
-def update_focus_group(n_groups, map_click, positions_click, focus):
-    options = [{"value": str(g), "label": f"Group {g}"} for g in range(1, n_groups + 1)]
+def update_focus_group(n_groups, map_click, positions_click, stats, focus):
+    stats = _grouping_stats(stats)
+    names = data.group_names(data.groups(stats, n_groups), stats) if stats else {}
+    options = [
+        {"value": str(g), "label": f"Group {g}" + (f" · {names[g]}" if g in names else "")}
+        for g in range(1, n_groups + 1)
+    ]
     if ctx.triggered_id == "group-map" and map_click:
         point = map_click["points"][0]
         if "customdata" in point:
@@ -553,7 +618,7 @@ def update_groups(stats, n_groups):
         message = figures.empty("Pick at least 2 stats to group players")
         return message, message
     df = data.groups(stats, n_groups)
-    return figures.group_map(df), figures.group_positions(df)
+    return figures.group_map(df, data.group_names(df, stats)), figures.group_positions(df)
 
 
 @app.callback(
@@ -562,6 +627,7 @@ def update_groups(stats, n_groups):
     Output("group-builds", "figure"),
     Output("box-title", "children"),
     Output("scatter-title", "children"),
+    Output("group-profile", "children"),
     Input("group-stats", "value"),
     Input("group-count", "value"),
     Input("focus-group", "value"),
@@ -576,7 +642,7 @@ def update_group_details(stats, n_groups, focus, stat_a, stat_b):
     stats = _grouping_stats(stats)
     if stats is None:
         message = figures.empty("Pick at least 2 stats to group players")
-        return message, message, message, *titles
+        return message, message, message, *titles, None
     df = data.groups(stats, n_groups)
     focus = min(int(focus), n_groups)
     return (
@@ -584,7 +650,53 @@ def update_group_details(stats, n_groups, focus, stat_a, stat_b):
         figures.group_scatter(df, stat_b, stat_a, focus),
         figures.group_scatter(df, "weight", "height", focus),
         *titles,
+        group_profile(df, stats, focus),
     )
+
+
+def group_profile(df, stats, focus):
+    """What sets the focus group apart, its size and build, and its top scorers."""
+    members = df[df["group"] == focus]
+    traits = data.group_traits(df, stats)[focus][:3]
+    color = CATEGORICAL[focus - 1]
+    badges = [
+        dmc.Badge(
+            f"{data.stat_label(s)} {'+' if z > 0 else '−'}{abs(z):.1f}σ",
+            variant="light" if z > 0 else "outline",
+            color="orange" if z > 0 else "gray",
+            size="sm",
+            radius="xs",
+        )
+        for s, z in traits
+    ]
+    top = members.nlargest(3, "ppg")
+    return [
+        dmc.Group(
+            [
+                html.Span(className="group-swatch", style={"background": color}),
+                dmc.Text(f"{len(members)} players", size="sm", fw=600),
+                dmc.Text(
+                    f"avg {members['height'].mean():.0f} cm · {members['weight'].mean():.0f} kg",
+                    size="xs",
+                    c="dimmed",
+                ),
+            ],
+            gap=6,
+        ),
+        dmc.Text("Stands out on", size="xs", c="dimmed"),
+        dmc.Group(badges, gap=4),
+        dmc.Text("Top scorers", size="xs", c="dimmed", mt=4),
+        dmc.Stack(
+            [
+                dmc.Group(
+                    [dmc.Text(r["name"], size="sm"), dmc.Text(f"{r['ppg']:.1f} ppg", size="xs", c="dimmed")],
+                    justify="space-between",
+                )
+                for _, r in top.iterrows()
+            ],
+            gap=0,
+        ),
+    ]
 
 
 if __name__ == "__main__":

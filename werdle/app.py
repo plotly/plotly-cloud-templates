@@ -15,6 +15,7 @@ from dash import (
     html,
 )
 from word_list import WORD_LIST
+from why_plotly import add_why_plotly
 
 # Convert word list to uppercase for consistent comparisons
 WORD_LIST_UPPER = [word.upper() for word in WORD_LIST]
@@ -178,18 +179,11 @@ app.layout = dmc.MantineProvider(
                     "won": game.won,
                 },
             ),
-            dmc.Affix(
-                dcc.Link(
-                    dmc.Button("Try Plotly Cloud", className="cloud-button"),
-                    href="https://cloud.plotly.com/",
-                    target="_blank",
-                ),
-                position={"bottom": 20, "right": 20},
-            ),
         ],
         className="container",
     )
 )
+add_why_plotly(app, "werdle")
 
 # Clientside callback to handle keyboard events
 app.clientside_callback(
@@ -629,16 +623,7 @@ app.index_string = """
                 }
             }
 
-            .cloud-button {
-                background-color: #6e56cf;
-                box-shadow: #00000070 0px 10px 50px;
-                font-size: 1rem;
-                width: 170px;
-                height: 40px;
-            }
-            .cloud-button:hover {
-                background-color: #5a43b0;
-            }
+
         </style>
     </head>
     <body>

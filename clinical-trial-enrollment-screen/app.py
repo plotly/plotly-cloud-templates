@@ -18,6 +18,7 @@ from dash import ALL, Input, Output, State, ctx, dcc, html
 from dash_iconify import DashIconify
 
 import trials as tr
+from why_plotly import add_why_plotly, header_buttons
 
 # Chart colors, kept in sync with assets/style.css
 SURFACE = "#fcfcfb"
@@ -406,9 +407,15 @@ app.layout = dmc.MantineProvider(
                     [
                         html.Div(
                             [
-                                dmc.Text("Portfolio review", className="eyebrow"),
-                                dmc.Title("Which trials need attention?", order=1, className="page-title"),
-                                dmc.Text(id="portfolio-meta", className="meta"),
+                                html.Div(
+                                    [
+                                        dmc.Text("Portfolio review", className="eyebrow"),
+                                        dmc.Title("Which trials need attention?", order=1, className="page-title"),
+                                        dmc.Text(id="portfolio-meta", className="meta"),
+                                    ],
+                                ),
+                                html.Div(header_buttons("clinical-trial-enrollment-screen", className="head-btn"),
+                                         className="head-actions"),
                             ],
                             className="page-head",
                         ),
@@ -462,6 +469,7 @@ app.layout = dmc.MantineProvider(
     theme=THEME,
     forceColorScheme="light",
 )
+add_why_plotly(app, "clinical-trial-enrollment-screen", floating=False)
 
 
 @app.callback(Output("shell", "navbar"), Input("burger", "opened"), State("shell", "navbar"))

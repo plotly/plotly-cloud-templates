@@ -5,7 +5,7 @@ A dispatcher's view of one shift at a made-up electric utility. Trouble calls
 come in as outages while planned work orders wait in the same queue. Pick a job
 to see who is affected and which crews could get there soonest, dispatch one,
 and watch the crew drive out, switch customers back on and close the job. The
-clock runs on its own; turn the storm on to see the queue fill faster than the
+clock runs on its own; a morning thunderstorm fills the queue faster than the
 crews can clear it, or switch auto-assign on and let it dispatch for you.
 
 The territory, crews and calls are synthetic, see dispatch.py.
@@ -22,6 +22,7 @@ from dash import ALL, Input, Output, State, ctx, dcc, html
 from dash_iconify import DashIconify
 
 import dispatch as dp
+from why_plotly import add_why_plotly
 
 # Chart colors, kept in sync with assets/style.css
 SURFACE = "#ffffff"
@@ -602,8 +603,6 @@ header = html.Header(
                 dmc.SegmentedControl(id="speed", value="5", size="xs",
                                      data=[{"label": "1 min/s", "value": "1"}, {"label": "5 min/s", "value": "5"},
                                            {"label": "15 min/s", "value": "15"}]),
-                dmc.Button("Storm", id="storm", variant="light", color="gray", size="sm", n_clicks=0,
-                           leftSection=DashIconify(icon="tabler:cloud-storm", width=16)),
                 dmc.Tooltip(
                     dmc.Button("Auto-assign on", id="auto", variant="filled", color="green", size="sm", n_clicks=0,
                                leftSection=DashIconify(icon="tabler:route", width=16)),
@@ -676,6 +675,7 @@ app.layout = dmc.MantineProvider(
     theme=THEME,
     forceColorScheme="light",
 )
+add_why_plotly(app, "utility-dispatch-console")
 
 
 # ---------------------------------------------------------------------------
@@ -688,13 +688,12 @@ app.layout = dmc.MantineProvider(
     Input({"type": "dispatch", "job": ALL, "crew": ALL}, "n_clicks"),
     Input({"type": "recall", "job": ALL}, "n_clicks"),
     Input("auto", "n_clicks"),
-    Input("storm", "n_clicks"),
     Input("reset", "n_clicks"),
     State("state", "data"),
     State("speed", "value"),
     prevent_initial_call=True,
 )
-def step(_, __, ___, ____, _____, ______, state, speed):
+def step(_, __, ___, ____, _____, state, speed):
     trig = ctx.triggered_id
     if trig is None:
         return dash.no_update
@@ -710,10 +709,6 @@ def step(_, __, ___, ____, _____, ______, state, speed):
         state["events"].insert(0, [state["t"], "Auto-assign on" if state["auto"] else "Auto-assign off"])
         # place what's already waiting right away rather than on the next tick
         return dp.auto_assign(state) if state["auto"] else state
-    if trig == "storm":
-        state.update(storm=not state["storm"], storm_until=None)
-        state["events"].insert(0, [state["t"], "Storm mode on" if state["storm"] else "Storm mode off"])
-        return state
     if trig["type"] == "dispatch":
         return dp.dispatch(state, trig["job"], trig["crew"])
     if trig["type"] == "recall":
@@ -751,8 +746,6 @@ def select(click, _):
 @app.callback(
     Output("clock", "children"),
     Output("storm-flag", "children"),
-    Output("storm", "variant"),
-    Output("storm", "color"),
     Output("auto", "children"),
     Output("auto", "variant"),
     Output("auto", "color"),
@@ -775,7 +768,6 @@ def render(state, selected, view):
         storm = dmc.Badge("End of day", color="gray", radius="xs")
     return (
         dp.clock(state["t"]), storm,
-        "filled" if state["storm"] else "light", "red" if state["storm"] else "gray",
         "Auto-assign on" if state.get("auto") else "Auto-assign off",
         "filled" if state.get("auto") else "light", "green" if state.get("auto") else "gray",
         kpis(state), map_figure(state, sel), queue(state, view, sel), detail(state, sel),

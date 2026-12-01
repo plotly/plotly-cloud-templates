@@ -21,19 +21,13 @@ from dash_iconify import DashIconify
 import data
 import figures
 from theme import FONT
+from why_plotly import add_why_plotly, header_buttons
 
 THEME = {
     "fontFamily": FONT,
     "headings": {"fontFamily": FONT},
-    "primaryColor": "pink",
+    "primaryColor": "blue",
     "defaultRadius": "md",
-    # Deep navy surfaces instead of Mantine's default charcoal (keep in sync with theme.py)
-    "colors": {
-        "dark": [
-            "#E8EAF6", "#B8BCD6", "#8A90B0", "#5C6288", "#3A4066",
-            "#262B45", "#1E2340", "#161A2E", "#0F1222", "#0A0C18",
-        ],
-    },
 }
 GRAPH_CONFIG = {"displayModeBar": False, "responsive": True}
 DEFAULT_ERA = "Dead Ball"
@@ -74,10 +68,10 @@ def grid(grid_id, column_defs=None):
                 "theme": {
                     "function": "themeQuartz.withParams({fontFamily: 'Inter, system-ui, sans-serif', "
                     "fontSize: 12, headerFontWeight: 600, spacing: 5, wrapperBorder: false, "
-                    "backgroundColor: '#161A2E', foregroundColor: '#E8EAF6', "
-                    "headerBackgroundColor: '#1E2340', headerTextColor: '#00E5FF', "
-                    "borderColor: '#262B45', rowHoverColor: 'rgba(255, 46, 151, 0.12)', "
-                    "oddRowBackgroundColor: '#191D33', accentColor: '#FF2E97'})"
+                    "backgroundColor: '#2E2E2E', foregroundColor: '#D9D9D9', "
+                    "headerBackgroundColor: '#333333', headerTextColor: '#D9D9D9', "
+                    "borderColor: '#3A3A3A', rowHoverColor: 'rgba(91, 155, 213, 0.10)', "
+                    "oddRowBackgroundColor: '#313131', accentColor: '#5B9BD5'})"
                 },
                 "localeText": {"noRowsToShow": "No seasons in this selection"},
                 "suppressCellFocus": True,
@@ -171,7 +165,6 @@ FIELDING_COLUMNS = [
     column("fld", "FLD%", "Fielding percentage", ".3f"),
 ]
 
-
 header = dmc.AppShellHeader(
     dmc.Group(
         [
@@ -181,8 +174,7 @@ header = dmc.AppShellHeader(
                     dmc.ThemeIcon(
                         DashIconify(icon="tabler:ball-baseball", width=22),
                         size="lg",
-                        variant="gradient",
-                        gradient={"from": "pink", "to": "cyan", "deg": 135},
+                        variant="light",
                         visibleFrom="sm",
                     ),
                     dmc.Stack(
@@ -219,11 +211,7 @@ header = dmc.AppShellHeader(
                         size="lg",
                         **{"aria-label": "About this app"},
                     ),
-                    html.A(
-                        html.Img(src="assets/dash-logo.png", height=32, alt="Dash"),
-                        href="https://dash.plotly.com/",
-                        className="dash-logo",
-                    ),
+                    *header_buttons("MLB-team-batting-analysis", className="header-btn"),
                 ],
                 gap="sm",
                 wrap="nowrap",
@@ -330,7 +318,7 @@ team_view = html.Div(
             "Win/loss record",
             graph("win-loss"),
             area="wl",
-            subtitle="Games won and lost each season, with winning percentage",
+            subtitle="Winning percentage each season, above or below .500"
         ),
         card("Titles", dmc.ScrollArea(id="titles", type="auto", className="viz-body"), area="titles"),
         card(
@@ -339,7 +327,7 @@ team_view = html.Div(
             area="bat",
             subtitle="BABIP: batting average on balls in play",
         ),
-        card("Fielding", graph("team-fielding"), area="fld", subtitle="Errors and double plays"),
+        card("Fielding", graph("team-fielding"), area="fld", subtitle="Double plays and errors"),
         card(
             "Pitching",
             graph("team-pitching"),
@@ -401,7 +389,7 @@ pitching_view = html.Div(
             area="kbb",
             subtitle="Marker size shows the ERA",
         ),
-        card("Winning percentage", graph("win-pct"), area="wpct", subtitle="Decisions won"),
+        card("Winning percentage", graph("win-pct"), area="wpct", subtitle="Decisions won, above or below .500"),
         card(
             "Season stats",
             grid("season-table"),
@@ -495,6 +483,7 @@ app.layout = dmc.MantineProvider(
     theme=THEME,
     forceColorScheme="dark",
 )
+add_why_plotly(app, "MLB-team-batting-analysis", floating=False)
 
 
 @app.callback(
@@ -780,3 +769,4 @@ def update_fielding(player, team, years, position):
 
 if __name__ == "__main__":
     app.run(debug=True)
+

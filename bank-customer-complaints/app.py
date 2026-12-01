@@ -26,6 +26,7 @@ from dash_iconify import DashIconify
 import data
 import figures
 from theme import CATEGORICAL, FONT
+from why_plotly import add_why_plotly, header_buttons
 
 THEME = {
     "fontFamily": FONT,
@@ -103,7 +104,7 @@ header = dmc.AppShellHeader(
                             dmc.Text(
                                 "Natural language processing of US consumer complaints, 2015–2017",
                                 size="xs",
-                                c="dimmed",
+                                className="app-subtitle",
                                 visibleFrom="md",
                             ),
                         ],
@@ -125,11 +126,7 @@ header = dmc.AppShellHeader(
                         value="explorer",
                         size="sm",
                     ),
-                    html.A(
-                        html.Img(src="assets/dash-logo.png", height=32, alt="Dash"),
-                        href="https://dash.plotly.com/",
-                        className="dash-logo",
-                    ),
+                    *header_buttons("bank-customer-complaints", className="header-btn"),
                 ],
                 gap="md",
                 wrap="nowrap",
@@ -139,7 +136,8 @@ header = dmc.AppShellHeader(
         h="100%",
         px="md",
         wrap="nowrap",
-    )
+    ),
+    className="app-header",
 )
 
 navbar = dmc.AppShellNavbar(
@@ -360,6 +358,7 @@ app.layout = dmc.MantineProvider(
     theme=THEME,
     forceColorScheme="light",
 )
+add_why_plotly(app, "bank-customer-complaints", floating=False)
 
 
 @app.callback(

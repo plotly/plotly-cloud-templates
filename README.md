@@ -94,6 +94,10 @@ template-name/
 5. **Collaboration tools** - Share and collaborate on apps
 6. **Enterprise features** - Advanced security and compliance options
 
+## 💡 "Why Plotly" drawer and source link
+
+Every app shows a **View source** button, linking to the app's folder in this repo, and a **Why Plotly** button that opens a Dash Enterprise pitch drawer. Each app has its own copy of `why_plotly.py` so it deploys on its own. The source lives in [`shared_components/why_plotly.py`](./shared_components/why_plotly.py): edit it there, then run `python shared_components/sync.py` to update every app. See [`shared_components/README.md`](./shared_components/README.md).
+
 ## 🤝 Contributing
 
 We welcome contributions! Feel free to:

@@ -1,6 +1,6 @@
 """Brand constants and the quilt's asset-class palette.
 
-Keep brand colors in sync with assets/theme.js (DDK theme) and assets/style.css.
+Keep brand colors in sync with the CSS custom properties in assets/style.css.
 """
 
 # Editorial "almanac" look: warm paper, ink-black type, one petrol accent.

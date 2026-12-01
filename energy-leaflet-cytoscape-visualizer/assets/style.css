@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
 html, body {
     margin: 0;
     padding: 0;
@@ -5,4 +7,318 @@ html, body {
 
 #react-entry-point, #_dash-app-content {
     min-height: 100vh;
+}
+
+/* ---------- Shell ---------- */
+.app-shell {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #f1f3f9;
+}
+
+/* Header: title left, View source + Why Plotly right */
+.app-header {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 24px;
+    background: linear-gradient(120deg, #1e1b4b 0%, #312e81 55%, #4338ca 100%);
+    box-shadow: 0 1px 0 rgba(15, 23, 42, 0.08);
+}
+
+.app-header-title {
+    min-width: 0;
+}
+
+.app-header-title p,
+.app-header-title h4 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.app-logo {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #f59f00, #e8590c);
+    box-shadow: 0 4px 12px rgba(232, 89, 12, 0.35);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+}
+
+.header-btn {
+    height: 34px;
+    padding: 0 14px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+a.header-btn,
+a.header-btn:visited {
+    color: #ffffff;
+}
+
+.header-btn:hover,
+a.header-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.6);
+    color: #ffffff;
+}
+
+#wp-open.header-btn {
+    border-color: #ffffff;
+    background: #ffffff;
+    color: #3730a3;
+}
+
+#wp-open.header-btn:hover {
+    background: #e0e7ff;
+}
+
+/* ---------- Dashboard grid ---------- */
+.app-grid {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    gap: 12px;
+    padding: 12px 16px 16px;
+    grid-template-columns: 290px minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-areas:
+        "control map  tree"
+        "control info chart";
+}
+
+.control-panel { grid-area: control; }
+.map-panel     { grid-area: map; }
+.tree-panel    { grid-area: tree; }
+.info-panel    { grid-area: info; }
+.chart-panel   { grid-area: chart; }
+
+.panel {
+    min-height: 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid #e3e7ef;
+    border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 14px rgba(16, 24, 40, 0.04);
+    overflow: hidden;
+}
+
+.panel-header {
+    flex: 0 0 auto;
+    padding: 12px 14px 10px;
+    border-bottom: 1px solid #eef0f5;
+}
+
+.panel-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    position: relative;
+}
+
+.info-panel .panel-header,
+.chart-panel .panel-header {
+    border-bottom: none;
+}
+
+.chart-panel .panel-body {
+    padding: 0 8px 6px;
+}
+
+/* ---------- Tiles & KPIs ---------- */
+.stat-tile {
+    background: #f8f9fc;
+    border: 1px solid #edf0f6;
+}
+
+.kpi {
+    background: #f8f9fc;
+    border: 1px solid #edf0f6;
+}
+
+.edit-edge-panel {
+    background: #f5f7ff;
+    border-color: #c5d0fa !important;
+}
+
+/* ---------- Legend swatches ---------- */
+.swatch {
+    flex: none;
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    box-sizing: border-box;
+}
+
+.swatch.tri {
+    background: var(--c);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.swatch.dot {
+    background: var(--c);
+    border-radius: 50%;
+    width: 12px;
+    height: 12px;
+    margin: 1px;
+}
+
+.swatch.sq {
+    border: 2.5px solid var(--c);
+    border-radius: 3px;
+    width: 12px;
+    height: 12px;
+    margin: 1px;
+}
+
+.swatch.line {
+    height: 3px;
+    width: 14px;
+    background: var(--c);
+    border-radius: 2px;
+    position: relative;
+}
+
+.swatch.line::after {
+    content: "";
+    position: absolute;
+    right: -4px;
+    top: -3px;
+    border-left: 6px solid var(--c);
+    border-top: 4.5px solid transparent;
+    border-bottom: 4.5px solid transparent;
+}
+
+/* ---------- Leaflet tweaks ---------- */
+.map-panel .leaflet-container {
+    background: #eef0f4;
+    font-family: inherit;
+}
+
+.map-panel .leaflet-control-attribution {
+    font-size: 10px;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1180px) {
+    .app-shell {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+    }
+
+    .app-grid {
+        grid-template-columns: 280px minmax(0, 1fr);
+        grid-template-rows: 460px 420px auto 340px;
+        grid-template-areas:
+            "control map"
+            "control tree"
+            "info    info"
+            "chart   chart";
+    }
+}
+
+@media (max-width: 760px) {
+    .app-header {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .app-grid {
+        padding: 12px;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto 420px 380px auto 320px;
+        grid-template-areas:
+            "control"
+            "map"
+            "tree"
+            "info"
+            "chart";
+    }
+
+    .header-btn .wp-hbtn-label {
+        display: none;
+    }
+}
+
+/* "Light" basemap: muted OSM tiles so the network reads first */
+.basemap-light .leaflet-tile-pane {
+    filter: grayscale(1) contrast(0.85) brightness(1.08);
+    opacity: 0.7;
+}
+
+.tip-kbd {
+    flex: none;
+    min-width: 74px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* ---------- Cytoscape right-click menu ----------
+   The plugin's defaults (fixed 170px width, 30px padding, wide letter-spacing,
+   nowrap) make longer labels overflow; size to content and match the app UI. */
+.cy-context-menus-cxt-menu {
+    width: auto !important;
+    min-width: 180px;
+    padding: 4px;
+    background: #ffffff;
+    border: 1px solid #e3e7ef;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(16, 24, 40, 0.14), 0 2px 6px rgba(16, 24, 40, 0.06);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.cy-context-menus-cxt-menuitem {
+    width: 100% !important;
+    height: auto !important;
+    padding: 7px 12px !important;
+    margin: 0;
+    border: none !important;
+    border-radius: 6px !important;
+    background: transparent !important;
+    color: #343a40 !important;
+    font-family: inherit !important;
+    font-size: 13px !important;
+    font-weight: 500;
+    line-height: 1.35 !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+    text-align: left !important;
+    white-space: nowrap;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.cy-context-menus-cxt-menuitem:hover,
+.cy-context-menus-cxt-menuitem:focus {
+    background: #eef1ff !important;
+    color: #3b5bdb !important;
+    outline: none;
+}
+
+#remove-edge.cy-context-menus-cxt-menuitem:hover {
+    background: #fff0f0 !important;
+    color: #c92a2a !important;
 }

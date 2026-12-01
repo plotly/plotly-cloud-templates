@@ -13,6 +13,7 @@ from dash._hooks import HooksManager
 from dash_iconify import DashIconify
 
 from demos import BY_SLUG, DEMOS
+from why_plotly import add_why_plotly, header_buttons
 
 FONTS = ("https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800"
          "&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap")
@@ -80,10 +81,7 @@ header = html.Header(
             [
                 html.A([DashIconify(icon="tabler:book-2", width=16), "dash-vtk docs"],
                        href="https://dash.plotly.com/vtk", target="_blank", className="header-link"),
-                html.A([DashIconify(icon="tabler:brand-github", width=16), "Source"],
-                       href="https://github.com/plotly/dash-vtk", target="_blank", className="header-link"),
-                html.A(html.Img(src=app.get_asset_url("dash-logo.png"), alt="Plotly"),
-                       href="https://plotly.com/dash/", target="_blank", className="logo-chip"),
+                *header_buttons("vtk-explorer", className="header-link"),
             ],
             className="header-actions",
         ),
@@ -132,6 +130,7 @@ app.layout = dmc.MantineProvider(
         className="shell",
     ),
 )
+add_why_plotly(app, "vtk-explorer", floating=False)
 
 
 def inspector(n, demo):

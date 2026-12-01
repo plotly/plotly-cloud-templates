@@ -104,9 +104,6 @@ body {
   color: inherit;
 }
 
-.dash-logo {
-  display: flex;
-}
 
 /* Small screens: stack the controls above the charts and let the page scroll */
 @media (max-width: 900px) {
@@ -133,4 +130,42 @@ body {
 
 .map-graph .maplibregl-ctrl-attrib a {
   color: inherit;
+}
+
+/* Header buttons: "View source" + "Why Plotly" (why_plotly.header_buttons),
+   sized like the Mantine sm controls next to them */
+.header-btn {
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 14px;
+  justify-content: center;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-default);
+  background: var(--mantine-color-default);
+  color: var(--mantine-color-text);
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.header-btn:hover {
+  background: var(--mantine-color-default-hover);
+}
+
+#wp-open.header-btn {
+  border-color: transparent;
+  background: var(--mantine-primary-color-light);
+  color: var(--mantine-primary-color-light-color);
+}
+
+#wp-open.header-btn:hover {
+  background: var(--mantine-primary-color-light-hover);
+}
+
+/* Labels hide at 640px (why_plotly): icon-only squares */
+@media (max-width: 640px) {
+  .header-btn {
+    width: 36px;
+    padding: 0;
+  }
 }

@@ -23,6 +23,7 @@ from dash_iconify import DashIconify
 from plotly.subplots import make_subplots
 
 import grid as gd
+from why_plotly import add_why_plotly, header_buttons
 
 # Chart colors, kept in sync with assets/style.css
 SURFACE = "#fdfdfc"
@@ -380,11 +381,15 @@ header = dmc.Group([
             dmc.Text(f"Hourly system load, {day_label(0)} to {day_label(gd.FC_DAYS - 1)}", className="subtitle"),
         ], gap=2),
     ], gap=12, wrap="nowrap"),
-    dmc.Group([
-        dmc.Badge(f"Actuals through {gd.AS_OF.strftime('%b %-d, 11 pm')}", variant="outline", color="gray",
-                  radius="sm", className="badge"),
-        dmc.Badge(f"{gd.ENSEMBLE}-member ensemble", variant="outline", color="gray", radius="sm", className="badge"),
-    ], gap=8),
+    dmc.Stack([
+        dmc.Group(header_buttons("forecast-peak-electricity-demand", className="header-btn"), gap=8),
+        dmc.Group([
+            dmc.Badge(f"Actuals through {gd.AS_OF.strftime('%b %-d, 11 pm')}", variant="outline", color="gray",
+                      radius="sm", className="badge"),
+            dmc.Badge(f"{gd.ENSEMBLE}-member ensemble", variant="outline", color="gray", radius="sm",
+                      className="badge"),
+        ], gap=8),
+    ], gap=10, align="flex-end"),
 ], justify="space-between", align="flex-end", className="header")
 
 main = dmc.Stack([
@@ -416,6 +421,7 @@ app.layout = dmc.MantineProvider(
     ], navbar={"width": 300, "breakpoint": "sm", "collapsed": {"mobile": True}}, id="shell", padding=0),
     theme=THEME,
 )
+add_why_plotly(app, "forecast-peak-electricity-demand", floating=False)
 
 
 # ---------- callbacks ----------

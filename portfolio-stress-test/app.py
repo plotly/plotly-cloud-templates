@@ -26,6 +26,7 @@ from dash._hooks import HooksManager
 from dash_iconify import DashIconify
 
 import risk as rk
+from why_plotly import add_why_plotly, header_buttons
 
 # Chart colors, kept in sync with assets/style.css (dark theme only)
 SURFACE = "#1a1a19"
@@ -430,6 +431,7 @@ rail = html.Aside([
         html.Div([html.Div("Larkspur Multi-Asset Fund", className="brand-name"),
                   html.Div("Risk & stress testing", className="brand-sub")]),
     ], className="brand"),
+    html.Div(header_buttons("portfolio-stress-test", className="rail-btn"), className="rail-btns"),
     html.Div([
         html.Div("Net asset value", className="ctl-label"),
         html.Div(money(rk.NAV), className="nav-value"),
@@ -509,6 +511,7 @@ app.layout = dmc.MantineProvider(
              className="shell"),
     theme=THEME, forceColorScheme="dark",
 )
+add_why_plotly(app, "portfolio-stress-test", floating=False)
 
 
 # ---------------------------------------------------------------- callbacks

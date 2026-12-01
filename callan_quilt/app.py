@@ -2,11 +2,8 @@ import os
 
 import dash_ag_grid as dag
 import pandas as pd
-import dash_design_kit as ddk
 from dash import Dash, Input, Output, State, callback, ctx, dcc, html, no_update
 from dash.exceptions import PreventUpdate
-
-from dash_ai_analyst import AiAnalyst, DashEnterpriseConnector, register_data
 
 from data import (
     FIRST_YEAR,
@@ -29,14 +26,15 @@ from theme import NEGATIVE, PORTFOLIO_LINE
 
 
 from dotenv import load_dotenv
+from why_plotly import add_why_plotly, header_buttons
 
 load_dotenv()
 
 
 app = Dash(__name__, title="Asset Class Quilt")
 server = app.server
-# AI Analyst keys per-viewer data and secrets off the Flask session, so every
-# gunicorn worker must sign cookies with the same stable key.
+# Plotly Cloud's AI Analyst (enabled server-side) keys per-viewer data off the
+# Flask session, so every gunicorn worker must sign cookies with the same key.
 server.secret_key = os.environ.get("SECRET_KEY")
 cache.init_app(server)
 
@@ -80,8 +78,6 @@ def get_data() -> pd.DataFrame:
             "Is YTD",
         ]
     ].sort_values(["Year", "Rank"], ignore_index=True)
-
-    register_data(tidy_final, "data", "Asset class returns ranked by year")
 
     return tidy_final
 
@@ -256,23 +252,20 @@ stats_grid = dag.AgGrid(
     },
 )
 
-app.layout = ddk.App(
+def card_header(title: str, id: str | None = None) -> html.Div:
+    """Title row at the top of a card."""
+    kwargs = {"id": id} if id else {}
+    return html.Div(
+        html.H2(title, className="card-title", **kwargs), className="card-header"
+    )
+
+
+app.layout = html.Div(
     className="app-shell",
     children=[
-        ddk.Header(
+        html.Header(
             className="app-header",
             children=[
-                AiAnalyst(
-                    inline=False,
-                    skip_global_data=True,
-                    login_provider="dash_enterprise",
-                    connector=DashEnterpriseConnector(
-                        username=os.environ.get("DE_USERNAME"),
-                        password=os.environ.get("DE_PASSWORD"),
-                        de_url=os.environ.get("DE_URL"),
-                    ),
-                #     system_prompt_appendix
-                ),
                 html.Div(
                     [
                         html.Div(
@@ -295,6 +288,10 @@ app.layout = ddk.App(
                     ],
                     className="data-source-note",
                 ),
+                html.Div(
+                    header_buttons("callan_quilt", className="header-btn"),
+                    className="header-actions",
+                ),
             ],
         ),
         html.Div(
@@ -302,13 +299,13 @@ app.layout = ddk.App(
                 controls,
                 html.Main(
                     [
-                        ddk.Card(
-                            className="fill-card quilt-card",
+                        html.Div(
+                            className="card fill-card quilt-card",
                             children=[
-                                ddk.CardHeader(
-                                    title="Periodic table of returns · ranked best to worst each year"
+                                card_header(
+                                    "Periodic table of returns · ranked best to worst each year"
                                 ),
-                                ddk.Graph(
+                                dcc.Graph(
                                     id="quilt-chart",
                                     config=GRAPH_CONFIG,
                                     className="fill-graph",
@@ -317,21 +314,18 @@ app.layout = ddk.App(
                         ),
                         html.Div(
                             [
-                                ddk.Card(
-                                    className="fill-card",
+                                html.Div(
+                                    className="card fill-card",
                                     children=[
-                                        ddk.CardHeader(
-                                            title="Risk & return",
-                                            id="stats-title",
-                                        ),
+                                        card_header("Risk & return", id="stats-title"),
                                         stats_grid,
                                     ],
                                 ),
-                                ddk.Card(
-                                    className="fill-card",
+                                html.Div(
+                                    className="card fill-card",
                                     children=[
-                                        ddk.CardHeader(title="Growth of $10,000"),
-                                        ddk.Graph(
+                                        card_header("Growth of $10,000"),
+                                        dcc.Graph(
                                             id="growth-chart",
                                             config=GRAPH_CONFIG,
                                             className="fill-graph",
@@ -349,6 +343,7 @@ app.layout = ddk.App(
         ),
     ],
 )
+add_why_plotly(app, "callan_quilt", floating=False)
 
 
 DATA_ERROR = "Market data couldn't be loaded from Yahoo Finance. Try again in a minute."
@@ -391,7 +386,7 @@ def update_stats(assets, years, equity_pct):
 
 
 @callback(
-    Output("stats-title", "title"),
+    Output("stats-title", "children"),
     Input("year-slider", "value"),
 )
 def update_stats_title(years):

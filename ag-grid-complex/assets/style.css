@@ -132,6 +132,44 @@ body {
   animation: pulse 1.8s infinite;
 }
 
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.top-btn {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 7px;
+  border: 1px solid var(--line-2);
+  background: var(--panel-2);
+  color: var(--ink-2);
+  font: 500 12.5px var(--sans);
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+/* beat .wp-hbtn's color: inherit, injected after this sheet */
+a.top-btn {
+  color: var(--ink-2);
+}
+
+.top-btn:hover {
+  color: var(--ink);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+#wp-open.top-btn {
+  color: var(--accent);
+  border-color: rgba(56, 225, 176, 0.35);
+  background: var(--accent-soft);
+}
+
+#wp-open.top-btn:hover {
+  border-color: rgba(56, 225, 176, 0.6);
+}
+
 @keyframes pulse {
   70% { box-shadow: 0 0 0 7px rgba(56, 225, 176, 0); }
   100% { box-shadow: 0 0 0 0 rgba(56, 225, 176, 0); }
@@ -1005,6 +1043,18 @@ body {
   .top-right .mkt,
   .top-right .dim {
     display: none;
+  }
+
+  .brand,
+  .brand > div {
+    min-width: 0;
+  }
+
+  .brand span {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
 
   .grid-frame {

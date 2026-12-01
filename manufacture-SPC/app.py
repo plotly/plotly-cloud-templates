@@ -15,6 +15,7 @@ from dash import (
 from dash_iconify import DashIconify
 
 import spc
+from why_plotly import add_why_plotly, header_buttons
 
 app = Dash(
     __name__,
@@ -50,11 +51,22 @@ def icon(name, size=16):
     return DashIconify(icon=f"tabler:{name}", width=size)
 
 
-def stat_card(label, children):
+def stat_card(label, children, icon_name, color):
     return dmc.Paper(
-        [dmc.Text(label, size="xs", c="dimmed", fw=500), children],
+        [
+            dmc.Group(
+                [
+                    dmc.Text(label, size="xs", c="dimmed", fw=500),
+                    dmc.ThemeIcon(icon(icon_name, 16), color=color, variant="light", size="md"),
+                ],
+                justify="space-between",
+                wrap="nowrap",
+            ),
+            children,
+        ],
         className="stat-card",
         withBorder=True,
+        style={"--accent": f"var(--mantine-color-{color}-6)"},
     )
 
 
@@ -79,7 +91,7 @@ def metric_row(param):
             dmc.Progress(id={"type": "ooc-bar", "index": param}, value=0, size="sm"),
             dmc.Badge(
                 id={"type": "status", "index": param},
-                variant="dot",
+                variant="light",
                 size="sm",
                 className="status-badge",
             ),
@@ -90,7 +102,15 @@ def metric_row(param):
 header = dmc.AppShellHeader(
     dmc.Group(
         [
-            dmc.Stack(
+            dmc.Group(
+                [
+                    dmc.ThemeIcon(
+                        icon("chart-dots-3", 20),
+                        size="lg",
+                        variant="gradient",
+                        gradient={"from": "blue", "to": "cyan", "deg": 135},
+                    ),
+                    dmc.Stack(
                 [
                     dmc.Title("Manufacturing SPC Dashboard", order=4, className="app-title"),
                     dmc.Text(
@@ -102,6 +122,10 @@ header = dmc.AppShellHeader(
                 ],
                 gap=0,
             ),
+                ],
+                gap="sm",
+                wrap="nowrap",
+            ),
             dmc.Group(
                 [
                     dmc.Button(
@@ -112,11 +136,7 @@ header = dmc.AppShellHeader(
                         size="sm",
                         leftSection=icon("info-circle"),
                     ),
-                    html.A(
-                        html.Img(src=app.get_asset_url("dash-logo.png"), height=32, alt="Plotly"),
-                        href="https://dash.plotly.com/",
-                        className="dash-logo",
-                    ),
+                    *header_buttons("manufacture-SPC", className="header-btn"),
                 ],
                 gap="sm",
                 wrap="nowrap",
@@ -132,7 +152,12 @@ header = dmc.AppShellHeader(
 stats = html.Div(
     className="stat-row",
     children=[
-        stat_card("Operator ID", dmc.Text("1704", className="hero-number mono")),
+        stat_card(
+            "Operator ID",
+            dmc.Text("1704", className="hero-number mono"),
+            "user-circle",
+            "indigo",
+        ),
         stat_card(
             "Batch progress",
             dmc.Group(
@@ -145,6 +170,8 @@ stats = html.Div(
                 gap="xs",
                 wrap="nowrap",
             ),
+            "stack-2",
+            "blue",
         ),
         stat_card(
             "Parameters failing",
@@ -156,6 +183,8 @@ stats = html.Div(
                 gap=6,
                 align="baseline",
             ),
+            "alert-triangle",
+            "orange",
         ),
         dmc.Paper(
             dmc.Stack(
@@ -163,6 +192,8 @@ stats = html.Div(
                     dmc.Button(
                         "Start",
                         id="run-button",
+                        variant="gradient",
+                        gradient={"from": "blue", "to": "cyan", "deg": 90},
                         leftSection=icon("player-play"),
                         fullWidth=True,
                     ),
@@ -186,7 +217,13 @@ metrics_card = dmc.Paper(
     [
         html.Div(
             [
-                dmc.Text("Process control metrics", fw=600, size="sm"),
+                dmc.Group(
+                    [
+                        dmc.ThemeIcon(icon("list-check", 14), size="sm", variant="light"),
+                        dmc.Text("Process control metrics", fw=600, size="sm"),
+                    ],
+                    gap=8,
+                ),
                 dmc.Text("Click a row to chart it", size="xs", c="dimmed"),
             ],
             className="card-head",
@@ -205,7 +242,15 @@ chart_card = dmc.Paper(
     [
         html.Div(
             [
-                dmc.Text(id="chart-title", fw=600, size="sm"),
+                dmc.Group(
+                    [
+                        dmc.ThemeIcon(
+                            icon("activity", 14), size="sm", variant="light", color="cyan"
+                        ),
+                        dmc.Text(id="chart-title", fw=600, size="sm"),
+                    ],
+                    gap=8,
+                ),
                 dmc.Text("Individuals chart with distribution", size="xs", c="dimmed"),
             ],
             className="card-head",
@@ -319,6 +364,7 @@ app.layout = dmc.MantineProvider(
     theme=THEME,
     forceColorScheme="light",
 )
+add_why_plotly(app, "manufacture-SPC", floating=False)
 
 
 @callback(
@@ -373,7 +419,7 @@ def update_metrics(batch, specs):
         sparks.append(patch)
 
     return (
-        [{"value": 100 * n / spc.MAX_BATCH, "color": "blue"}],
+        [{"value": 100 * n / spc.MAX_BATCH, "color": "cyan"}],
         f"{n} / {spc.MAX_BATCH}",
         str(failing),
         "red" if failing else None,

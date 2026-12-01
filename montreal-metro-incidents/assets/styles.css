@@ -1,8 +1,9 @@
 /* Montreal Metro Underground - Cyberpunk Metro Theme */
 @import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap");
 
-/* Global Dark Theme */
-body:not(.cloud-button) {
+/* Global Dark Theme
+   The :not(.metro-unthemed) only raises specificity so these rules beat component-library styles. */
+body:not(.metro-unthemed) {
   background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
   color: #ffffff;
   font-family: "Rajdhani", sans-serif;
@@ -420,7 +421,7 @@ h4 {
 }
 
 p,
-div:not(.cloud-button) {
+div:not(.metro-unthemed) {
   font-family: "Rajdhani", sans-serif;
 }
 
@@ -564,14 +565,4 @@ div:not(.cloud-button) {
   flex: 1;
 }
 
-.cloud-button {
-  background-color: #6e56cf;
-  box-shadow: #00000070 0px 10px 50px;
-  font-family: sans-serif !important;
-  font-size: 1rem;
-  width: 170px;
-  height: 40px;
-}
-.cloud-button:hover {
-  background-color: #5a43b0;
-}
+

@@ -72,6 +72,28 @@ body {
   color: var(--muted);
 }
 
+.rail-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.rail-btn {
+  flex: 1;
+  justify-content: center;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.rail-btn:hover {
+  background: var(--raised);
+  color: var(--ink);
+}
+
 .nav-block {
   padding: 14px 0;
   border-top: 1px solid var(--line);

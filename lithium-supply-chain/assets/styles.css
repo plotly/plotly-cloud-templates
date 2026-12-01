@@ -1,100 +1,395 @@
 :root {
-  --brand: #3a92d4;
-  --brand-dark: #2778b8;
-  --navy: #155d90;
-  --page-bg: #fbfaf8;
-  --card-border: #e7e3dd;
-  --text-muted: #877869;
+  --brand: #257de0;
+  --brand-dark: #1b67bd;
+  --brand-soft: #eaf3fd;
+  --navy: #0b1b2e;
+  --ink: #0b1b2e;
+  --text: #0f1e33;
+  --text-muted: #5f6f84;
+  --page-bg: #f3f6fa;
+  --surface: #ffffff;
+  --card-border: #e1e7ef;
+  --up: #0a7d33;
+  --down: #c03535;
+  --spot: #3d4b5e;
+  --other: #a7b3c2;
+  --header-h: 68px;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(15, 30, 51, 0.04), 0 4px 16px rgba(15, 30, 51, 0.05);
 }
 
 * {
-  font-family: "Poppins", sans-serif;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  box-sizing: border-box;
 }
 
 body {
   background-color: var(--page-bg);
+  color: var(--text);
   margin: 0;
+  -webkit-font-smoothing: antialiased;
 }
 
+/* ---------- header ---------- */
 .app-header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: 68px;
-  padding: 0px 24px;
-  background-color: var(--navy);
+  height: var(--header-h);
+  padding: 0 24px;
+  background: linear-gradient(100deg, #0b1b2e 0%, #10294a 60%, #143563 100%);
   z-index: 100;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-.app-content {
-  margin-top: 68px;
-  min-height: calc(100vh - 68px);
-}
-
-/* layout utilities */
-.flex-row {
-  display: flex !important;
-  flex-direction: row !important;
-}
-
-.flex-column {
-  display: flex;
-  flex-direction: column;
-}
-
-.flex-wrap {
-  flex-wrap: wrap;
-}
-
-.flex-start {
-  justify-content: flex-start;
-}
-
-.flex-end {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.justify-center {
-  justify-content: center;
-  width: 100%;
-}
-
-.space-between {
-  justify-content: space-between;
-  width: 100%;
-}
-
-.space-evenly {
-  justify-content: space-evenly;
-  width: 100%;
-}
-
-.center-align {
+.brand {
   display: flex;
   align-items: center;
+  gap: 12px;
+  min-width: 0;
 }
 
-.left-align {
-  justify-content: left;
-  width: 100%;
+.brand-mark {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  color: #fff;
+  background: linear-gradient(135deg, #3a8be5, #00b894);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15) inset;
 }
 
-.flex-grow-1 {
+.app-title {
+  color: #fff;
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-subtitle {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12.5px;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-actions {
   display: flex;
-  flex-grow: 1;
+  align-items: center;
+  gap: 8px;
+  flex: none;
 }
 
-.page-div {
-  padding: 20px;
-  gap: 20px;
-  box-sizing: border-box;
+.header-btn {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 120ms ease, border-color 120ms ease;
 }
 
+a.header-btn,
+a.header-btn:visited {
+  color: #ffffff;
+}
+
+.header-btn:hover,
+a.header-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+}
+
+#wp-open.header-btn {
+  border-color: #ffffff;
+  background: #ffffff;
+  color: var(--ink);
+}
+
+#wp-open.header-btn:hover {
+  background: #e6effa;
+}
+
+/* ---------- page grid ---------- */
+.app-content {
+  margin-top: var(--header-h);
+  min-height: calc(100vh - var(--header-h));
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 16px 20px;
+  padding: 20px 24px 28px;
+  max-width: 1680px;
+  margin: 0 auto;
+}
+
+.sidebar-cell {
+  position: relative;
+  min-height: 0;
+}
+
+.bottom-col {
+  grid-column: 2;
+}
+
+.main-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* ---------- sidebar ---------- */
+.sidebar {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel-header {
+  padding: 16px 18px 14px;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.panel-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.panel-icon {
+  color: var(--brand);
+}
+
+.panel-title {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.panel-subtitle {
+  color: var(--text-muted);
+  font-size: 12.5px;
+  margin-top: 2px;
+}
+
+.sidebar-body {
+  padding: 4px 18px 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--card-border);
+}
+
+.section-label:first-child {
+  border-top: none;
+  padding-top: 4px;
+}
+
+.sidebar .mantine-InputWrapper-label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ---------- KPI row ---------- */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 10px 14px 10px;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.kpi-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--brand);
+  opacity: 0.85;
+}
+
+.kpi-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.kpi-label svg {
+  color: var(--brand);
+}
+
+.kpi-value {
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  margin-top: 2px;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-note {
+  color: var(--text-muted);
+  font-size: 12px;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kpi-note .unit {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.delta {
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.delta.up {
+  color: var(--up);
+  background: #e3f5ea;
+}
+
+.delta.down {
+  color: var(--down);
+  background: #fbe8e8;
+}
+
+/* ---------- cards ---------- */
+.card-head {
+  padding: 12px 18px 0;
+}
+
+.card-head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card-title {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.card-subtitle {
+  color: var(--text-muted);
+  font-size: 12.5px;
+  margin-top: 2px;
+}
+
+.sankey-card {
+  padding-bottom: 4px;
+  position: relative;
+  z-index: 2;
+}
+
+.sankey-card .dash-graph,
+.chart-card .dash-graph {
+  margin: 0 12px;
+}
+
+.sankey-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  padding: 2px 18px 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.legend-swatch.spot {
+  background: var(--spot);
+}
+
+.legend-swatch.other {
+  background: var(--other);
+  margin-left: 10px;
+}
+
+.legend-hint {
+  margin-left: auto;
+  font-style: italic;
+}
+
+/* ---------- node builder ---------- */
 .node-container {
+  display: flex;
+  gap: 28px;
+  /* Inset the scroll viewport itself (margin, not padding) so cards that
+     overflow are clipped well inside the panel edge, not against it. The
+     small padding leaves room for the focus ring. */
+  margin: 4px 14px 0;
+  padding: 4px 4px 6px;
   overflow-x: auto;
+  scrollbar-width: thin;
+  /* soft fade on the right edge hints that more stages scroll into view */
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
   /* overflow-y left unset (not "hidden"): with overflow-x:auto, browsers
      force overflow-y to compute as "auto" too (never truly "visible"),
      so it still clips an open dropdown's popup at the row's bottom edge.
@@ -106,28 +401,150 @@ body {
    works the rest of the time, which is the only time it's needed. */
 .node-container:focus-within {
   overflow: visible;
-}
-
-.filter-container {
-  overflow-x: auto;
-  white-space: nowrap;
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 
 .node-card {
-  min-width: 240px !important;
-  max-width: 280px !important;
-  margin: 8px !important;
-  flex-shrink: 0 !important;
+  flex: 0 0 auto;
+  width: 236px;
+  padding: 10px 14px 14px;
+  border-radius: 12px;
+  background: #f7f9fc;
+  border: 1px solid var(--card-border);
+  position: relative;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.node-card:hover {
+  border-color: #c7d3e2;
+}
+
+/* chevron connector between stages */
+.node-card + .node-card::before {
+  content: "";
+  position: absolute;
+  left: -14px; /* half the row gap: centered between cards */
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid #b9c5d4;
+  border-right: 2px solid #b9c5d4;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.node-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 22px;
+  margin-bottom: 6px;
+}
+
+.node-step {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.node-container {
+  counter-reset: stage;
+}
+
+.node-card {
+  counter-increment: stage;
+}
+
+.node-step::after {
+  content: " " counter(stage);
 }
 
 /* Without this, an open dropdown still loses to sibling node cards:
    z-index on the (unportaled) dropdown only wins within its own
    stacking context, and a plain position:relative card doesn't start
-   one. Bumping the whole card while it has focus does.
-   overflow only goes visible while focused (dropdown open) so the
-   card's rounded top corners are clipped/visible normally. */
+   one. Bumping the whole card while it has focus does. */
 .node-card:focus-within {
-  position: relative;
   z-index: 1000;
-  overflow: visible;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(37, 125, 224, 0.12);
+}
+
+/* ---------- small charts ---------- */
+.chart-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 20px;
+}
+
+.chart-card {
+  min-width: 0;
+  padding-bottom: 10px;
+}
+
+.footnote {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 0 4px;
+}
+
+.footnote svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1280px) {
+  .kpi-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .chart-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .chart-grid .span-2 {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 960px) {
+  .page-grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+  .sidebar {
+    position: static;
+  }
+  .bottom-col {
+    grid-column: auto;
+  }
+  .kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .chart-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .chart-grid .span-2 {
+    grid-column: auto;
+  }
+  .legend-hint {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-header {
+    padding: 0 16px;
+  }
+  .app-subtitle {
+    display: none;
+  }
+  .app-title {
+    font-size: 15px;
+  }
 }

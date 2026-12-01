@@ -160,6 +160,28 @@ def control_chart(param, n, spec):
         col=2,
     )
 
+    # Shade the in-control band so excursions stand out at a glance
+    fig.add_hrect(
+        y0=spec["lcl"],
+        y1=spec["ucl"],
+        fillcolor=GOOD,
+        opacity=0.06,
+        line_width=0,
+        layer="below",
+        row=1,
+        col=1,
+    )
+    fig.add_hrect(
+        y0=spec["lsl"],
+        y1=spec["usl"],
+        fillcolor=SERIES,
+        opacity=0.06,
+        line_width=0,
+        layer="below",
+        row=1,
+        col=1,
+    )
+
     lines = [
         ("ucl", "UCL", CRITICAL, "dash"),
         ("usl", "USL", SERIOUS, "dot"),

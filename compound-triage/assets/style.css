@@ -44,6 +44,56 @@ body {
   line-height: 1.15;
 }
 
+.brand-text {
+  min-width: 0;
+}
+
+.brand-text .brand-sub {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  margin-left: auto;
+}
+
+.header-btn {
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgba(11, 11, 11, 0.14);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+/* beat .wp-hbtn's color: inherit, injected after this sheet */
+a.header-btn {
+  color: var(--ink-2);
+}
+
+.header-btn:hover {
+  border-color: rgba(11, 11, 11, 0.28);
+  color: var(--ink);
+}
+
+#wp-open.header-btn {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+#wp-open.header-btn:hover {
+  filter: brightness(1.1);
+}
+
 .brand-sub,
 .side-hint,
 .card-hint {

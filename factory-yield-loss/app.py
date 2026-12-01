@@ -19,6 +19,7 @@ from dash_iconify import DashIconify
 from plotly.subplots import make_subplots
 
 import fab
+from why_plotly import add_why_plotly
 
 # Chart colors, kept in sync with assets/style.css (dark "fab control room" theme)
 SURFACE = "#121826"
@@ -561,6 +562,7 @@ app.layout = dmc.MantineProvider(
              className="page"),
     theme=THEME, forceColorScheme="dark",
 )
+add_why_plotly(app, "factory-yield-loss")
 
 
 # ---------- callbacks ----------

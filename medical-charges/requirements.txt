@@ -1,0 +1,6 @@
+dash==4.1.0
+dash-ag-grid>=35.3
+gunicorn==21.2.0
+pandas>=2.1.0
+plotly>=5.24.0
+setuptools<81

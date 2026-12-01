@@ -9,6 +9,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 from dash import ALL, Input, Output, State, callback, ctx, dcc, html
 from dash_iconify import DashIconify
+from why_plotly import add_why_plotly, header_buttons
 
 dash._dash_renderer._set_react_version("18.2.0")
 
@@ -252,9 +253,14 @@ app.layout = dmc.MantineProvider(
         dmc.Group(
             [
                 DashIconify(icon="fluent-emoji-flat:popcorn", width=45),
-                dmc.Text("Movie Genre Trends", ml=10, size="xl", fw=900),
+                dmc.Text("Movie Genre Trends", ml=10, size="xl", fw=900, className="header-title"),
+                html.Div(
+                    header_buttons("movie-genre-trends", className="header-btn"),
+                    className="header-actions",
+                ),
             ],
             align="center",
+            wrap="nowrap",
             className="header",
         ),
         dmc.Group(
@@ -319,18 +325,11 @@ app.layout = dmc.MantineProvider(
             gap=0,
             align="flex-start",
         ),
-        dmc.Affix(
-            dcc.Link(
-                dmc.Button("Try Plotly Cloud", className="cloud-button"),
-                href="https://cloud.plotly.com/",
-                target="_blank",
-            ),
-            position={"bottom": 20, "right": 20},
-        ),
     ],
     forceColorScheme="dark",
     theme={"colorScheme": "dark"},
 )
+add_why_plotly(app, "movie-genre-trends", floating=False)
 
 
 @callback(
