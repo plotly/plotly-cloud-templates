@@ -17,6 +17,7 @@ This repository contains a diverse collection of Dash applications that showcase
 - **[Montreal Metro Incidents](./montreal-metro-incidents/)** - Transit incident data analysis and visualization
 - **[Montreal Events](./montreal-events/)** - Event tracking and analytics dashboard
 - **[Coffee Flavours](./coffee-flavours/)** - Coffee data visualization and analysis
+- **[Wind Energy Demo](./wind-energy-demo/)** - Power flows between U.S. grid operators and hub-height wind during winter storms Uri and Elliott, on real EIA-930 and ERA5 data
 
 ### 📰 Content & News
 - **[Dash News](./dash-news/)** - Modern, responsive news dashboard template

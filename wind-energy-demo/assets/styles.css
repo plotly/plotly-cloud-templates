@@ -1,0 +1,228 @@
+/* Wind Energy Demo — navy chrome, warm light canvas, peach accent.
+   Palette: prussian-blue #001b2e · charcoal-blue #294c60 · pale-slate #adb6c4
+            papaya-whip #ffefd3 · peach-glow #ffc49b */
+
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --prussian: #001b2e;
+  --prussian-2: #062539;
+  --charcoal: #294c60;
+  --charcoal-2: #4b7389;
+  --slate: #adb6c4;
+  --slate-1: #eef0f4;
+  --slate-2: #e1e5eb;
+  --slate-6: #5f6d80;
+  --papaya: #ffefd3;
+  --papaya-0: #fffbf4;
+  --papaya-1: #fff7e9;
+  --peach: #ffc49b;
+  --peach-5: #d48552;
+  --peach-6: #a85a32;
+  --alert: #c2410c;
+  --canvas: #fffbf4;
+  --card: #ffffff;
+  --border: rgba(173, 182, 196, 0.55);
+  --shadow-xs: 0 1px 2px rgba(0, 27, 46, 0.06);
+  --shadow-md: 0 10px 30px rgba(0, 27, 46, 0.12), 0 2px 6px rgba(0, 27, 46, 0.06);
+  --header-h: 64px;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--prussian);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.app-header {
+  background: var(--prussian) !important;
+  border-bottom: 1px solid rgba(255, 239, 211, 0.08) !important;
+}
+.brand-logo { height: 26px; display: block; }
+.brand-divider { width: 1px; height: 28px; background: rgba(255, 239, 211, 0.22); }
+.brand-title { color: var(--papaya); font-weight: 650; font-size: 16px; letter-spacing: -0.01em; line-height: 1.15; }
+.brand-subtitle { color: var(--slate); font-size: 12px; line-height: 1.3; }
+
+.hdr-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 12px; border-radius: 999px;
+  background: rgba(255, 196, 155, 0.12); border: 1px solid rgba(255, 196, 155, 0.35);
+  color: var(--papaya); font-size: 12.5px; font-weight: 600; white-space: nowrap;
+}
+.hdr-meta { display: flex; flex-direction: column; line-height: 1.2; }
+.hdr-k { color: var(--slate); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.07em; }
+.hdr-v { color: var(--papaya); font-size: 12.5px; font-weight: 550; white-space: nowrap; }
+
+/* ── View tabs (in the header) ───────────────────────────────────────── */
+.hdr-tabs { display: flex; align-items: stretch; gap: 4px; height: 100%; }
+.hdr-tab {
+  display: flex; align-items: center; padding: 0 14px; height: 100%;
+  color: var(--slate); font-size: 13.5px; font-weight: 600; text-decoration: none;
+  border-bottom: 2px solid transparent; transition: color 0.15s ease, border-color 0.15s ease;
+}
+.hdr-tab:hover { color: var(--papaya); }
+.hdr-tab.active { color: var(--papaya); border-bottom-color: var(--peach); }
+
+/* "View source" + "Why Plotly" (why_plotly.header_buttons). Scoped under .hdr-actions so
+   these beat .wp-hbtn, whose stylesheet is injected after this one. */
+.hdr-actions { display: flex; align-items: center; gap: 8px; }
+.hdr-actions .hdr-btn {
+  height: 32px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid rgba(255, 239, 211, 0.22); background: transparent;
+  color: var(--slate); font-size: 12.5px; font-weight: 600;
+  transition: color 0.15s ease, border-color 0.15s ease, filter 0.15s ease;
+}
+.hdr-actions .hdr-btn:hover { color: var(--papaya); border-color: rgba(255, 239, 211, 0.5); }
+.hdr-actions #wp-open.hdr-btn { background: var(--peach); border-color: var(--peach); color: var(--prussian); }
+.hdr-actions #wp-open.hdr-btn:hover { filter: brightness(1.06); }
+
+/* ── Main area ──────────────────────────────────────────────────────────── */
+.main-inner { position: relative; height: calc(100vh - var(--header-h)); overflow: hidden; }
+.main-inner.on-wind { overflow-y: auto; }
+.page { position: relative; }
+.page-flows { position: absolute; inset: 0; }
+
+.glass {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+}
+
+/* Time bar — floats over the map on Grid Flows, sticks to the top on Wind Field */
+.time-bar {
+  position: absolute; z-index: 20; top: 16px; left: 16px; right: 432px;
+  display: flex; align-items: center; gap: 14px; padding: 10px 14px;
+  min-width: 0;
+}
+.on-wind .time-bar { position: sticky; top: 14px; margin: 14px 24px 0; right: auto; left: auto; }
+.tb-divider { width: 1px; align-self: stretch; background: var(--slate-2); }
+.tb-time { flex: 1; min-width: 180px; display: flex; flex-direction: column; gap: 6px; padding-bottom: 14px; }
+.hour-label { display: flex; gap: 8px; align-items: baseline; font-variant-numeric: tabular-nums; }
+.hl-day { font-size: 13px; font-weight: 650; color: var(--prussian); }
+.hl-time { font-size: 13px; font-weight: 650; color: var(--peach-6); }
+.hour-slider .mantine-Slider-markLabel { font-size: 10.5px; color: var(--slate-6); margin-top: 4px; }
+.hour-slider .mantine-Slider-mark { border-color: var(--slate-2); }
+.event-switch, .speed-switch { background: var(--slate-1) !important; }
+.event-switch .mantine-SegmentedControl-label { font-weight: 600; font-size: 12px; padding: 4px 10px; }
+.speed-switch .mantine-SegmentedControl-label { font-variant-numeric: tabular-nums; }
+
+/* ── Grid Flows ─────────────────────────────────────────────────────────── */
+.map-container { position: absolute; inset: 0; }
+.flow-map { width: 100%; height: 100%; }
+.flow-map .js-plotly-plot, .flow-map .plot-container, .flow-map .svg-container { height: 100% !important; }
+
+.page-kicker { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--peach-6); font-weight: 700; }
+.page-title { margin: 2px 0 4px; font-size: 19px; line-height: 1.2; letter-spacing: -0.015em; font-weight: 700; color: var(--prussian); }
+.page-lede { font-size: 13px; line-height: 1.5; color: var(--slate-6); margin-bottom: 8px; max-width: 860px; }
+
+.map-legend {
+  position: absolute; z-index: 15; left: 16px; bottom: 16px; right: 432px; max-width: 900px;
+  padding: 10px 14px; font-size: 11.5px;
+  display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 20px;
+}
+.lg-col { min-width: 0; }
+.lg-sub { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--slate-6); font-weight: 650; margin-bottom: 4px; display: block; }
+.lg-sub-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.lg-sub-row .lg-sub { margin: 0; }
+.lg-item { display: flex; align-items: center; gap: 7px; color: var(--prussian); line-height: 1.65; white-space: nowrap; }
+.lg-two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; }
+.sw { display: inline-block; flex: 0 0 auto; }
+.sw.dot { width: 9px; height: 9px; border-radius: 50%; }
+.sw.line { width: 18px; background: var(--charcoal); border-radius: 2px; }
+.sw.line.dotted { height: 0; border-top: 2px dotted; background: none; }
+.sw.ring { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--alert); }
+.sw.particle { width: 8px; height: 8px; border-radius: 50%; background: var(--peach-5); box-shadow: 0 0 0 3px rgba(212, 133, 82, 0.22); }
+.gauge { width: 18px; height: 18px; border-radius: 50%; background: rgba(173, 182, 196, 0.35); position: relative; flex: 0 0 auto; }
+.gauge::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--charcoal-2); }
+.lg-gauge { margin-bottom: 2px; white-space: normal; line-height: 1.3; }
+
+.ba-panel {
+  position: absolute; z-index: 20; top: 16px; right: 16px; bottom: 16px; width: 400px;
+  padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px;
+  animation: slidein 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes slidein { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.panel-head { padding-bottom: 12px; border-bottom: 1px solid var(--slate-2); }
+.ba-tags { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+.ba-code { font-family: var(--mono); font-size: 11.5px; font-weight: 600; background: var(--prussian); color: var(--papaya); padding: 2px 8px; border-radius: 6px; }
+.ba-region { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--slate-6); font-weight: 600; }
+.ba-name { font-size: 17px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+.ba-hint { font-size: 11.5px; color: var(--slate-6); margin-top: 4px; }
+.panel-section { display: flex; flex-direction: column; gap: 8px; }
+.mix-controls { display: flex; justify-content: flex-start; align-items: center; gap: 10px; }
+.mix-chart { height: 330px !important; }
+.wind-ts { height: 330px !important; }
+.mix-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11px; color: var(--prussian); }
+.ml-item { display: inline-flex; align-items: center; gap: 5px; }
+
+/* ── KPI tiles ──────────────────────────────────────────────────────────── */
+.kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+.kpi-accent { background: linear-gradient(180deg, var(--papaya-1), #ffffff 70%); border-color: rgba(255, 196, 155, 0.8); }
+.kpi-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--slate-6); font-weight: 600; }
+.kpi-value { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; color: var(--prussian); font-variant-numeric: tabular-nums; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi-sub { font-size: 11.5px; color: var(--slate-6); line-height: 1.35; margin-top: 2px; }
+.kpi-alert { color: var(--alert); font-weight: 600; }
+
+/* ── Cards, chips, tips ─────────────────────────────────────────────────── */
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; box-shadow: var(--shadow-xs); }
+.card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.card-title { font-size: 14.5px; font-weight: 650; color: var(--prussian); letter-spacing: -0.005em; }
+.card-sub { font-size: 12px; color: var(--slate-6); line-height: 1.45; margin-top: 2px; max-width: 640px; }
+.card-tools { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.stamp-row { display: flex; justify-content: flex-end; margin: 8px 0 2px; }
+.ctl-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--slate-6); font-weight: 600; }
+.tip-paper { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; line-height: 1.45; color: var(--charcoal); background: var(--slate-1); border-radius: 12px; padding: 10px 12px; }
+
+/* ── Wind Field ─────────────────────────────────────────────────────────── */
+.page-wind { padding: 0 24px 24px; }
+.page-heading { padding: 18px 0 14px; }
+.page-heading .page-title { font-size: 24px; }
+.wind-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(360px, 1fr); gap: 18px; align-items: start; }
+.quiver-card { padding-bottom: 8px; }
+/* dcc.Graph sets an inline height:100%, so fixed chart heights need !important */
+.quiver-graph { height: max(540px, calc(100vh - var(--header-h) - 340px)) !important; }
+.quiver-graph .js-plotly-plot, .quiver-graph .plot-container, .quiver-graph .svg-container { height: 100% !important; }
+.attribution { font-size: 11px; color: var(--slate-6); padding: 4px 4px 2px; }
+.attribution a { color: var(--charcoal); }
+.quiver-stamp { font-size: 12.5px; font-weight: 650; color: var(--prussian); font-variant-numeric: tabular-nums; }
+.wind-side { display: flex; flex-direction: column; gap: 14px; }
+
+/* Mantine tweaks */
+.mantine-Switch-label { font-size: 12.5px; color: var(--prussian); }
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 1500px) {
+  .on-flows .hour-slider .mantine-Slider-markWrapper:nth-child(even) .mantine-Slider-markLabel { display: none; }
+  .on-flows .speed-switch { display: none; }
+}
+@media (max-width: 1280px) {
+  .ba-panel { width: 360px; }
+  .time-bar { right: 392px; }
+  .map-legend { grid-template-columns: 1fr 1fr; } .map-legend .lg-col:last-child { display: none; }
+  .hide-md { display: none; }
+}
+@media (max-width: 1100px) {
+  .wind-grid { grid-template-columns: 1fr; }
+  .hide-sm { display: none; }
+}
+@media (max-width: 860px) {
+  .ba-panel { top: auto; height: 46%; left: 16px; right: 16px; width: auto; }
+  .time-bar { right: 16px; flex-wrap: wrap; }
+  .map-legend { display: none; }
+}
