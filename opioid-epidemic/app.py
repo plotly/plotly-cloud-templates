@@ -189,8 +189,8 @@ map_card = card(
                 dmc.Stack(
                     [
                         dmc.Text(id="map-title", fw=600),
-                        dmc.Text("Click a county to add or remove it. Use the box or lasso tool to "
-                                 "grab a region.", size="xs", c="dimmed"),
+                        dmc.Text("Draw around counties to compare them, or click one to add or remove it. "
+                                 "Scroll to zoom; switch to pan in the toolbar.", size="xs", c="dimmed"),
                     ],
                     gap=0,
                 ),

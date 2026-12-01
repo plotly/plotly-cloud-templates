@@ -104,7 +104,7 @@ def map_figure(year, state, scheme, selected, geojson_url):
             margin=dict(l=0, r=0, t=0, b=0),
             uirevision=f"{state or 'US'}",
             clickmode="event",
-            dragmode="pan",
+            dragmode="lasso",
         ),
     )
     return fig
