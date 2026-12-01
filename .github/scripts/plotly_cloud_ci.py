@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -102,6 +103,27 @@ def app_link(app: dict | None) -> str:
     return "(url unavailable)"
 
 
+def url_slug(name: str) -> str:
+    """App name -> subdomain: lowercase, anything not [a-z0-9] becomes '-'."""
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def ensure_url(c, app: dict | None, name: str) -> dict | None:
+    """Point the app at <slug-of-name>.plotly.app. Warns (doesn't fail) if the
+    URL is taken, since subdomains are unique across all of Plotly Cloud."""
+    if not app:
+        return app
+    slug = url_slug(name)
+    if app.get("app_url") == slug:
+        return app
+    r = c.put(f"/app/{app['id']}", json={"appUrl": slug})
+    if r.is_success:
+        log(f"Set URL of {name} to {slug}.plotly.app")
+        return {**app, "app_url": slug}
+    log(f"warning: could not set URL of {name} to '{slug}': {r.status_code} {r.text}")
+    return app
+
+
 def publish(project: Path, tid: str, *, app_id: str | None = None, name: str | None = None) -> None:
     cmd = [
         "plotly", "app", "publish",
@@ -150,7 +172,7 @@ def cmd_staging(apps: list[str]) -> None:
                 else:
                     log(f"Creating {name}")
                     publish(project, tid, name=name)
-            deployed = find_by_name(team_apps(c, tid), name)
+            deployed = ensure_url(c, find_by_name(team_apps(c, tid), name), name)
             summary(f"- **{app}** → {app_link(deployed)}")
 
 
@@ -202,7 +224,7 @@ def cmd_production(apps: list[str]) -> None:
                 log(f"Creating {name}")
                 publish(project, tid, name=name)
 
-            deployed = find_by_name(team_apps(c, tid), name) or target
+            deployed = ensure_url(c, find_by_name(team_apps(c, tid), name) or target, name)
             summary(f"- **{app}** → {app_link(deployed)}")
 
 
