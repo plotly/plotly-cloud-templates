@@ -145,7 +145,7 @@ app.layout = dmc.MantineProvider(
                     ),
                     html.Div(
                         [
-                            html.Label("Select Category:", className="dropdown-label"),
+                            html.Label("Choose a Category:", className="dropdown-label"),
                             dcc.Dropdown(
                                 id="category-dropdown",
                                 options=CATEGORIES,
