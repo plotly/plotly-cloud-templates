@@ -73,7 +73,8 @@ def team_id(c) -> str:
         sys.exit("PLOTLY_TEAM is not set")
     r = c.get("/teams")
     r.raise_for_status()
-    teams = r.json()
+    # Shape: {"teams": [{"team": {"id", "name", ...}, "role": ...}, ...]}
+    teams = [m["team"] for m in r.json()["teams"]]
     for t in teams:
         if wanted.lower() in (t.get("name", "").lower(), t.get("id", "").lower()):
             return t["id"]
