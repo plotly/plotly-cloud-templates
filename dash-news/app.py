@@ -169,11 +169,11 @@ app.layout = dmc.MantineProvider(
                     html.Div(
                         [
                             html.Button(
-                                "Previous", id="prev-button", className="pagination-btn"
+                                "← Previous", id="prev-button", className="pagination-btn"
                             ),
                             html.Span(id="page-info", className="page-info"),
                             html.Button(
-                                "Next", id="next-button", className="pagination-btn"
+                                "Next →", id="next-button", className="pagination-btn"
                             ),
                         ],
                         className="pagination-container",

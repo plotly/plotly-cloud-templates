@@ -124,6 +124,19 @@ def ensure_url(c, app: dict | None, name: str) -> dict | None:
     return app
 
 
+def ensure_visibility(c, app: dict | None, name: str, *, private: bool) -> dict | None:
+    """Set "Anyone with the link" access: private = No access, public = Can view.
+    Team-member edit rights aren't exposed by the API; set those in the app's
+    Sharing settings."""
+    if not app or app.get("is_view_private") is private:
+        return app
+    r = c.put(f"/app/{app['id']}", json={"isViewPrivate": "private" if private else "public"})
+    if r.is_success:
+        log(f"Set {name} to {'private' if private else 'public'}")
+        return {**app, "is_view_private": private}
+    sys.exit(f"Setting visibility of {name} failed: {r.status_code} {r.text}")
+
+
 def publish(project: Path, tid: str, *, app_id: str | None = None, name: str | None = None) -> None:
     cmd = [
         "plotly", "app", "publish",
@@ -172,7 +185,9 @@ def cmd_staging(apps: list[str]) -> None:
                 else:
                     log(f"Creating {name}")
                     publish(project, tid, name=name)
-            deployed = ensure_url(c, find_by_name(team_apps(c, tid), name), name)
+            deployed = find_by_name(team_apps(c, tid), name)
+            deployed = ensure_visibility(c, deployed, name, private=True)
+            deployed = ensure_url(c, deployed, name)
             summary(f"- **{app}** → {app_link(deployed)}")
 
 
@@ -224,7 +239,9 @@ def cmd_production(apps: list[str]) -> None:
                 log(f"Creating {name}")
                 publish(project, tid, name=name)
 
-            deployed = ensure_url(c, find_by_name(team_apps(c, tid), name) or target, name)
+            deployed = find_by_name(team_apps(c, tid), name) or target
+            deployed = ensure_visibility(c, deployed, name, private=False)
+            deployed = ensure_url(c, deployed, name)
             summary(f"- **{app}** → {app_link(deployed)}")
 
 
