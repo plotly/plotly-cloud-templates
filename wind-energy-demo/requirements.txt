@@ -1,0 +1,7 @@
+dash==4.5.1
+plotly==7.2.0
+dash-mantine-components==3.0.0
+dash-iconify==0.1.2
+pandas==3.1.1
+numpy==2.5.5
+gunicorn==27.0.1

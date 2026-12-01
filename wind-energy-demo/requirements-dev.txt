@@ -1,0 +1,4 @@
+# Only needed to rebuild data/ with the scripts in scripts/. The app itself doesn't use them.
+-r requirements.txt
+requests==2.34.2
+pyarrow==26.0.1

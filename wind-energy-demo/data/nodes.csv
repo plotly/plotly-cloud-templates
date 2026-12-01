@@ -1,0 +1,212 @@
+event,ba,name,region,kind,lon,lat,cap_mw,placed_by
+uri-2021,AEC,PowerSouth Energy Cooperative,Southeast,us,-87.255,31.325,1343.0,plants
+uri-2021,AECI,"Associated Electric Cooperative, Inc.",Midwest,us,-92.374,37.723,6475.299999999999,plants
+uri-2021,AESO,Alberta (AESO),Canada,foreign,-114.07,51.05,0.0,load centre
+uri-2021,AVA,Avista Corporation,Northwest,us,-116.967,47.739,2208.8,plants
+uri-2021,AVRN,"Avangrid Renewables, LLC",Northwest,gen_only,-120.803,44.083,2125.5,plants
+uri-2021,AZPS,Arizona Public Service Company,Southwest,us,-111.221,34.407,5867.2,plants
+uri-2021,BANC,Balancing Authority of Northern California,California,us,-121.16,38.607,2918.0,plants
+uri-2021,BCHA,British Columbia Hydro,Canada,foreign,-123.12,49.28,0.0,load centre
+uri-2021,BPAT,Bonneville Power Administration,Northwest,us,-119.466,46.603,30154.899999999998,plants
+uri-2021,CEN-E,CENACE (Northeast Mexico),Mexico,foreign,-100.31,25.67,0.0,load centre
+uri-2021,CEN-W,CENACE (Baja California),Mexico,foreign,-115.286,32.095,0.0,load centre
+uri-2021,CHPD,Public Utility District No. 1 of Chelan County,Northwest,us,-120.651,47.916,1988.2,plants
+uri-2021,CISO,California Independent System Operator,California,us,-119.133,35.739,68925.8,plants
+uri-2021,CPLE,Duke Energy Progress East,Carolinas,us,-79.053,35.101,16226.7,plants
+uri-2021,CPLW,Duke Energy Progress West,Carolinas,us,-78.75,36.452,30.3,plants
+uri-2021,DEAA,"Arlington Valley, LLC",Southwest,gen_only,-113.143,32.635,713.0,plants
+uri-2021,DOPD,PUD No. 1 of Douglas County,Northwest,us,-119.191,47.927,774.0,plants
+uri-2021,DUK,Duke Energy Carolinas,Carolinas,us,-81.256,35.291,31249.899999999998,plants
+uri-2021,EPE,El Paso Electric Company,Southwest,us,-106.455,31.931,2103.8,plants
+uri-2021,ERCO,"Electric Reliability Council of Texas, Inc.",Texas,us,-97.734,30.877,117513.6,plants
+uri-2021,FMPP,Florida Municipal Power Pool,Florida,us,-80.907,28.242,4541.200000000001,plants
+uri-2021,FPC,"Duke Energy Florida, Inc.",Florida,us,-82.436,28.542,14752.500000000002,plants
+uri-2021,FPL,Florida Power & Light Co.,Florida,us,-80.856,27.093,30767.5,plants
+uri-2021,GCPD,"Public Utility District No. 2 of Grant County, Washington",Northwest,us,-120.907,46.784,1236.0,plants
+uri-2021,GRIF,"Griffith Energy, LLC",Southwest,gen_only,-114.133,35.054,655.0,plants
+uri-2021,GVL,Gainesville Regional Utilities,Florida,us,-82.765,29.749,747.5000000000001,plants
+uri-2021,GWA,"NaturEner Power Watch, LLC",Northwest,gen_only,-112.207,48.105,210.0,plants
+uri-2021,HGMA,"New Harquahala Generating Company, LLC",Southwest,gen_only,-113.522,33.752,1325.1000000000001,plants
+uri-2021,HQT,Hydro-Québec,Canada,foreign,-73.57,45.5,0.0,load centre
+uri-2021,HST,City of Homestead,Florida,us,-80.47,25.476,35.7,plants
+uri-2021,IESO,Ontario IESO,Canada,foreign,-79.38,43.65,0.0,load centre
+uri-2021,IID,Imperial Irrigation District,California,us,-115.635,33.212,2013.7,plants
+uri-2021,IPCO,Idaho Power Company,Northwest,us,-115.961,43.818,3920.5,plants
+uri-2021,ISNE,ISO New England,New England,us,-71.603,42.428,38930.6,plants
+uri-2021,JEA,JEA,Florida,us,-81.588,30.469,3198.9,plants
+uri-2021,LDWP,Los Angeles Department of Water and Power,California,us,-117.152,35.291,10138.100000000002,plants
+uri-2021,LGEE,Louisville Gas and Electric Company and Kentucky Utilities Company,Midwest,us,-85.396,38.334,9983.1,plants
+uri-2021,MHEB,Manitoba Hydro,Canada,foreign,-97.14,49.9,0.0,load centre
+uri-2021,MISO,"Midcontinent Independent System Operator, Inc.",Midwest,us,-90.449,39.294,196850.50000000003,plants
+uri-2021,NBSO,New Brunswick Power,Canada,foreign,-66.64,45.96,0.0,load centre
+uri-2021,NEVP,Nevada Power Company,Northwest,us,-116.09,37.43,11217.5,plants
+uri-2021,NWMT,NorthWestern Corporation,Northwest,us,-108.975,46.334,3305.6000000000004,plants
+uri-2021,NYIS,New York Independent System Operator,New York,us,-74.903,42.033,45111.600000000006,plants
+uri-2021,PACE,PacifiCorp East,Northwest,us,-109.848,40.912,15681.899999999998,plants
+uri-2021,PACW,PacifiCorp West,Northwest,us,-120.485,45.205,2901.9,plants
+uri-2021,PGE,Portland General Electric Company,Northwest,us,-121.714,45.826,3631.6,plants
+uri-2021,PJM,"PJM Interconnection, LLC",Mid-Atlantic,us,-80.477,39.851,216210.9,plants
+uri-2021,PNM,Public Service Company of New Mexico,Southwest,us,-106.902,34.449,4260.7,plants
+uri-2021,PSCO,Public Service Company of Colorado,Northwest,us,-104.267,39.753,13252.099999999999,plants
+uri-2021,PSEI,"Puget Sound Energy, Inc.",Northwest,us,-122.074,47.663,2796.6000000000004,plants
+uri-2021,SC,South Carolina Public Service Authority,Carolinas,us,-79.948,33.61,5530.4,plants
+uri-2021,SCEG,"Dominion Energy South Carolina, Inc.",Carolinas,us,-81.396,33.467,7985.0,plants
+uri-2021,SCL,Seattle City Light,Northwest,us,-118.927,49.058,2027.0,plants
+uri-2021,SEC,Seminole Electric Cooperative,Florida,us,-81.375,29.331,2284.1,plants
+uri-2021,SEPA,Southeastern Power Administration,Southeast,gen_only,-82.65,34.056,1437.0,plants
+uri-2021,SOCO,"Southern Company Services, Inc. - Trans",Southeast,us,-85.106,32.726,67362.0,plants
+uri-2021,SPA,Southwestern Power Administration,Central,us,-93.772,36.405,2498.3,plants
+uri-2021,SPC,SaskPower,Canada,foreign,-104.61,50.45,0.0,load centre
+uri-2021,SRP,Salt River Project Agricultural Improvement and Power District,Southwest,us,-112.082,33.425,13886.400000000001,plants
+uri-2021,SWPP,Southwest Power Pool,Central,us,-97.653,37.587,90245.20000000001,plants
+uri-2021,TAL,City of Tallahassee,Florida,us,-84.337,30.366,1023.8,plants
+uri-2021,TEC,Tampa Electric Company,Florida,us,-82.262,27.4,7802.4,plants
+uri-2021,TEPC,Tucson Electric Power,Southwest,us,-110.481,33.416,3725.5000000000005,plants
+uri-2021,TIDC,Turlock Irrigation District,California,us,-120.786,37.495,760.7,plants
+uri-2021,TPWR,"City of Tacoma, Department of Public Utilities, Light Division",Northwest,us,-122.743,46.641,780.5999999999999,plants
+uri-2021,TVA,Tennessee Valley Authority,Tennessee,us,-87.041,35.432,41938.00000000001,plants
+uri-2021,WACM,Western Area Power Administration - Rocky Mountain Region,Northwest,us,-105.34,40.533,9929.500000000002,plants
+uri-2021,WALC,Western Area Power Administration - Desert Southwest Region,Southwest,us,-115.52,36.371,8783.699999999999,plants
+uri-2021,WAUW,Western Area Power Administration - Upper Great Plains West,Northwest,us,-107.631,44.133,1046.6999999999998,plants
+uri-2021,WWA,"NaturEner Wind Watch, LLC",Northwest,gen_only,-112.041,49.247,189.0,plants
+uri-2021,YAD,"Alcoa Power Generating, Inc. - Yadkin Division",Carolinas,gen_only,-80.068,35.959,215.2,plants
+elliott-2022,AECI,"Associated Electric Cooperative, Inc.",Midwest,us,-92.375,37.719,6462.9,plants
+elliott-2022,AESO,Alberta (AESO),Canada,foreign,-114.07,51.05,0.0,load centre
+elliott-2022,AVA,Avista Corporation,Northwest,us,-116.967,47.739,2208.8,plants
+elliott-2022,AVRN,"Avangrid Renewables, LLC",Northwest,gen_only,-120.676,43.985,2125.5,plants
+elliott-2022,AZPS,Arizona Public Service Company,Southwest,us,-111.201,34.371,5882.2,plants
+elliott-2022,BANC,Balancing Authority of Northern California,California,us,-121.468,39.098,4899.0,plants
+elliott-2022,BCHA,British Columbia Hydro,Canada,foreign,-123.12,49.28,0.0,load centre
+elliott-2022,BPAT,Bonneville Power Administration,Northwest,us,-119.477,46.638,30326.1,plants
+elliott-2022,CEN-E,CENACE (Northeast Mexico),Mexico,foreign,-100.31,25.67,0.0,load centre
+elliott-2022,CEN-W,CENACE (Baja California),Mexico,foreign,-115.286,32.095,0.0,load centre
+elliott-2022,CHPD,Public Utility District No. 1 of Chelan County,Northwest,us,-120.65,47.93,1988.2,plants
+elliott-2022,CISO,California Independent System Operator,California,us,-119.077,35.702,72018.5,plants
+elliott-2022,CPLE,Duke Energy Progress East,Carolinas,us,-79.044,35.103,16313.3,plants
+elliott-2022,CPLW,Duke Energy Progress West,Carolinas,us,-78.756,36.46,30.3,plants
+elliott-2022,DEAA,"Arlington Valley, LLC",Southwest,gen_only,-113.138,32.619,713.0,plants
+elliott-2022,DOPD,PUD No. 1 of Douglas County,Northwest,us,-119.191,47.927,774.0,plants
+elliott-2022,DUK,Duke Energy Carolinas,Carolinas,us,-81.267,35.297,30893.0,plants
+elliott-2022,EPE,El Paso Electric Company,Southwest,us,-106.455,31.932,2106.3,plants
+elliott-2022,ERCO,"Electric Reliability Council of Texas, Inc.",Texas,us,-97.87,30.879,127425.50000000001,plants
+elliott-2022,FMPP,Florida Municipal Power Pool,Florida,us,-80.868,28.264,4192.4,plants
+elliott-2022,FPC,"Duke Energy Florida, Inc.",Florida,us,-82.429,28.551,14881.3,plants
+elliott-2022,FPL,Florida Power & Light Co.,Florida,us,-80.87,27.114,31955.0,plants
+elliott-2022,GCPD,"Public Utility District No. 2 of Grant County, Washington",Northwest,us,-120.922,46.8,1236.0,plants
+elliott-2022,GRID,"Gridforce Energy Management, LLC",Northwest,gen_only,-119.218,45.507,689.4,plants
+elliott-2022,GRIF,"Griffith Energy, LLC",Southwest,gen_only,-114.366,34.654,655.0,plants
+elliott-2022,GVL,Gainesville Regional Utilities,Florida,us,-82.768,29.75,743.0000000000001,plants
+elliott-2022,GWA,"NaturEner Power Watch, LLC",Northwest,gen_only,-112.207,48.105,210.0,plants
+elliott-2022,HGMA,"New Harquahala Generating Company, LLC",Southwest,gen_only,-113.489,33.735,1277.1000000000001,plants
+elliott-2022,HQT,Hydro-Québec,Canada,foreign,-73.57,45.5,0.0,load centre
+elliott-2022,HST,City of Homestead,Florida,us,-80.47,25.476,35.7,plants
+elliott-2022,IESO,Ontario IESO,Canada,foreign,-79.38,43.65,0.0,load centre
+elliott-2022,IID,Imperial Irrigation District,California,us,-115.635,33.211,2016.7,plants
+elliott-2022,IPCO,Idaho Power Company,Northwest,us,-115.961,43.818,3922.8,plants
+elliott-2022,ISNE,ISO New England,New England,us,-71.593,42.451,38350.5,plants
+elliott-2022,JEA,JEA,Florida,us,-81.59,30.48,3198.9,plants
+elliott-2022,LDWP,Los Angeles Department of Water and Power,California,us,-117.152,35.29,10138.7,plants
+elliott-2022,LGEE,Louisville Gas and Electric Company and Kentucky Utilities Company,Midwest,us,-85.394,38.334,9950.800000000001,plants
+elliott-2022,MHEB,Manitoba Hydro,Canada,foreign,-97.14,49.9,0.0,load centre
+elliott-2022,MISO,"Midcontinent Independent System Operator, Inc.",Midwest,us,-90.508,39.313,198710.9,plants
+elliott-2022,NBSO,New Brunswick Power,Canada,foreign,-66.64,45.96,0.0,load centre
+elliott-2022,NEVP,Nevada Power Company,Northwest,us,-116.005,37.311,11714.5,plants
+elliott-2022,NWMT,NorthWestern Corporation,Northwest,us,-108.979,46.333,3310.5000000000005,plants
+elliott-2022,NYIS,New York Independent System Operator,New York,us,-74.926,42.052,44438.9,plants
+elliott-2022,PACE,PacifiCorp East,Northwest,us,-109.744,40.987,16695.1,plants
+elliott-2022,PACW,PacifiCorp West,Northwest,us,-120.599,45.133,2806.6,plants
+elliott-2022,PGE,Portland General Electric Company,Northwest,us,-121.741,45.849,3666.3,plants
+elliott-2022,PJM,"PJM Interconnection, LLC",Mid-Atlantic,us,-80.55,39.842,221933.1,plants
+elliott-2022,PNM,Public Service Company of New Mexico,Southwest,us,-106.565,34.447,5618.5,plants
+elliott-2022,PSCO,Public Service Company of Colorado,Northwest,us,-104.278,39.71,13614.3,plants
+elliott-2022,PSEI,"Puget Sound Energy, Inc.",Northwest,us,-122.071,47.665,2796.6000000000004,plants
+elliott-2022,SC,South Carolina Public Service Authority,Carolinas,us,-79.948,33.61,5530.4,plants
+elliott-2022,SCEG,"Dominion Energy South Carolina, Inc.",Carolinas,us,-81.396,33.467,7985.0,plants
+elliott-2022,SCL,Seattle City Light,Northwest,us,-118.927,49.058,2027.0,plants
+elliott-2022,SEC,Seminole Electric Cooperative,Florida,us,-81.371,29.343,2284.1,plants
+elliott-2022,SEPA,Southeastern Power Administration,Southeast,gen_only,-82.649,34.056,1436.0000000000002,plants
+elliott-2022,SOCO,"Southern Company Services, Inc. - Trans",Southeast,us,-85.124,32.677,69379.6,plants
+elliott-2022,SPA,Southwestern Power Administration,Central,us,-93.772,36.405,2498.3,plants
+elliott-2022,SPC,SaskPower,Canada,foreign,-104.61,50.45,0.0,load centre
+elliott-2022,SRP,Salt River Project Agricultural Improvement and Power District,Southwest,us,-112.08,33.419,14011.400000000001,plants
+elliott-2022,SWPP,Southwest Power Pool,Central,us,-97.661,37.661,93903.20000000001,plants
+elliott-2022,TAL,City of Tallahassee,Florida,us,-84.337,30.366,1023.8,plants
+elliott-2022,TEC,Tampa Electric Company,Florida,us,-82.282,27.407,8286.599999999999,plants
+elliott-2022,TEPC,Tucson Electric Power,Southwest,us,-110.085,33.388,4239.200000000001,plants
+elliott-2022,TIDC,Turlock Irrigation District,California,us,-120.809,37.564,760.7,plants
+elliott-2022,TPWR,"City of Tacoma, Department of Public Utilities, Light Division",Northwest,us,-122.777,46.659,780.5999999999999,plants
+elliott-2022,TVA,Tennessee Valley Authority,Tennessee,us,-87.045,35.427,42247.30000000001,plants
+elliott-2022,WACM,Western Area Power Administration - Rocky Mountain Region,Northwest,us,-105.259,40.561,10392.300000000001,plants
+elliott-2022,WALC,Western Area Power Administration - Desert Southwest Region,Southwest,us,-113.872,35.735,7204.5,plants
+elliott-2022,WAUW,Western Area Power Administration - Upper Great Plains West,Northwest,us,-107.631,44.133,1046.6999999999998,plants
+elliott-2022,WWA,"NaturEner Wind Watch, LLC",Northwest,gen_only,-112.041,49.247,189.0,plants
+elliott-2022,YAD,"Alcoa Power Generating, Inc. - Yadkin Division",Carolinas,gen_only,-80.061,35.944,215.2,plants
+peak-2026,AECI,"Associated Electric Cooperative, Inc.",Midwest,us,-92.381,37.723,6469.1,plants
+peak-2026,AESO,Alberta (AESO),Canada,foreign,-114.07,51.05,0.0,load centre
+peak-2026,AVA,Avista Corporation,Northwest,us,-116.501,47.699,2309.0,plants
+peak-2026,AVRN,"Avangrid Renewables, LLC",Northwest,gen_only,-120.433,44.204,2848.7,plants
+peak-2026,AZPS,Arizona Public Service Company,Southwest,us,-111.612,34.17,9866.8,plants
+peak-2026,BANC,Balancing Authority of Northern California,California,us,-121.483,39.067,5718.799999999999,plants
+peak-2026,BCHA,British Columbia Hydro,Canada,foreign,-123.12,49.28,0.0,load centre
+peak-2026,BHBA,Black Hills Energy,Northwest,us,-104.869,44.241,0.0,alias
+peak-2026,BPAT,Bonneville Power Administration,Northwest,us,-119.433,46.515,30513.9,plants
+peak-2026,CEN-E,CENACE (Northeast Mexico),Mexico,foreign,-100.31,25.67,0.0,load centre
+peak-2026,CEN-W,CENACE (Baja California),Mexico,foreign,-115.328,32.041,0.0,load centre
+peak-2026,CHPD,Public Utility District No. 1 of Chelan County,Northwest,us,-120.778,48.535,2037.8,plants
+peak-2026,CISO,California Independent System Operator,California,us,-118.737,35.51,94087.09999999999,plants
+peak-2026,CPLE,Duke Energy Progress East,Carolinas,us,-78.697,35.079,17659.0,plants
+peak-2026,CPLW,Duke Energy Progress West,Carolinas,us,-79.522,36.509,41.6,plants
+peak-2026,DEAA,"Arlington Valley, LLC",Southwest,gen_only,-113.66,33.417,713.0,plants
+peak-2026,DOPD,PUD No. 1 of Douglas County,Northwest,us,-110.913,42.516,1366.8,plants
+peak-2026,DUK,Duke Energy Carolinas,Carolinas,us,-81.532,35.36,30974.1,plants
+peak-2026,EPE,El Paso Electric Company,Southwest,us,-106.435,31.917,2856.3999999999996,plants
+peak-2026,ERCO,"Electric Reliability Council of Texas, Inc.",Texas,us,-97.917,30.916,171675.7,plants
+peak-2026,FMPP,Florida Municipal Power Pool,Florida,us,-80.639,28.379,4443.799999999999,plants
+peak-2026,FPC,"Duke Energy Florida, Inc.",Florida,us,-82.452,28.655,16330.7,plants
+peak-2026,FPL,Florida Power & Light Co.,Florida,us,-81.432,27.414,41815.59999999999,plants
+peak-2026,GCPD,"Public Utility District No. 2 of Grant County, Washington",Northwest,us,-120.899,46.67,1220.0,plants
+peak-2026,GRID,"Gridforce Energy Management, LLC",Northwest,gen_only,-119.164,45.384,689.4,plants
+peak-2026,GVL,Gainesville Regional Utilities,Florida,us,-82.772,29.778,745.0,plants
+peak-2026,GWA,"NaturEner Power Watch, LLC",Northwest,gen_only,-112.147,48.521,210.0,plants
+peak-2026,HQT,Hydro-Québec,Canada,foreign,-73.57,45.5,0.0,load centre
+peak-2026,HST,City of Homestead,Florida,us,-80.47,25.476,35.7,plants
+peak-2026,IESO,Ontario IESO,Canada,foreign,-79.38,43.65,0.0,load centre
+peak-2026,IID,Imperial Irrigation District,California,us,-115.567,33.175,2324.0,plants
+peak-2026,IPCO,Idaho Power Company,Northwest,us,-115.915,43.667,4871.8,plants
+peak-2026,ISNE,ISO New England,New England,us,-71.581,42.493,38076.3,plants
+peak-2026,JEA,JEA,Florida,us,-81.606,30.521,3214.5,plants
+peak-2026,LDWP,Los Angeles Department of Water and Power,California,us,-117.382,35.084,10155.899999999998,plants
+peak-2026,LGEE,Louisville Gas and Electric Company and Kentucky Utilities Company,Midwest,us,-85.361,38.34,9073.800000000001,plants
+peak-2026,MHEB,Manitoba Hydro,Canada,foreign,-97.14,49.9,0.0,load centre
+peak-2026,MISO,"Midcontinent Independent System Operator, Inc.",Midwest,us,-90.446,39.301,212591.19999999998,plants
+peak-2026,NBSO,New Brunswick Power,Canada,foreign,-66.64,45.96,0.0,load centre
+peak-2026,NEVP,Nevada Power Company,Northwest,us,-115.88,37.275,15656.900000000001,plants
+peak-2026,NWMT,NorthWestern Corporation,Northwest,us,-108.879,46.285,4265.1,plants
+peak-2026,NYIS,New York Independent System Operator,New York,us,-74.971,42.122,45565.399999999994,plants
+peak-2026,PACE,PacifiCorp East,Northwest,us,-109.751,40.922,18689.399999999998,plants
+peak-2026,PACW,PacifiCorp West,Northwest,us,-120.623,45.344,2741.4,plants
+peak-2026,PGE,Portland General Electric Company,Northwest,us,-121.936,45.845,4214.500000000001,plants
+peak-2026,PJM,"PJM Interconnection, LLC",Mid-Atlantic,us,-80.703,39.828,226764.2,plants
+peak-2026,PNM,Public Service Company of New Mexico,Southwest,us,-106.568,34.602,7538.0,plants
+peak-2026,PSCO,Public Service Company of Colorado,Northwest,us,-104.446,39.624,16388.4,plants
+peak-2026,PSEI,"Puget Sound Energy, Inc.",Northwest,us,-119.942,47.592,3164.8,plants
+peak-2026,SC,South Carolina Public Service Authority,Carolinas,us,-79.965,33.691,5978.5,plants
+peak-2026,SCEG,"Dominion Energy South Carolina, Inc.",Carolinas,us,-81.388,33.434,8134.7,plants
+peak-2026,SCL,Seattle City Light,Northwest,us,-119.03,48.832,2068.1,plants
+peak-2026,SEC,Seminole Electric Cooperative,Florida,us,-81.33,29.392,2825.6000000000004,plants
+peak-2026,SEPA,Southeastern Power Administration,Southeast,gen_only,-82.759,33.827,1826.0,plants
+peak-2026,SIKE,Sikeston Board Of Municipal Utilities,Midwest,gen_only,-89.621,36.879,0.0,alias
+peak-2026,SOCO,"Southern Company Services, Inc. - Trans",Southeast,us,-85.032,32.689,70262.4,plants
+peak-2026,SPA,Southwestern Power Administration,Central,us,-93.97,36.338,2600.8,plants
+peak-2026,SPC,SaskPower,Canada,foreign,-104.61,50.45,0.0,load centre
+peak-2026,SRP,Salt River Project Agricultural Improvement and Power District,Southwest,us,-112.246,33.134,18362.600000000002,plants
+peak-2026,SWPP,Southwest Power Pool,Central,us,-97.774,37.818,102240.0,plants
+peak-2026,SWPW,Southwest Power Pool West Balancing Authority Area,Northwest,us,-105.421,41.029,0.0,alias
+peak-2026,TAL,City of Tallahassee,Florida,us,-84.337,30.366,1023.8,plants
+peak-2026,TEC,Tampa Electric Company,Florida,us,-82.88,27.556,8684.5,plants
+peak-2026,TEPC,Tucson Electric Power,Southwest,us,-110.119,33.308,4499.200000000001,plants
+peak-2026,TIDC,Turlock Irrigation District,California,us,-120.828,37.557,807.5,plants
+peak-2026,TPWR,"City of Tacoma, Department of Public Utilities, Light Division",Northwest,us,-122.678,46.836,724.8,plants
+peak-2026,TVA,Tennessee Valley Authority,Tennessee,us,-87.121,35.425,44023.200000000004,plants
+peak-2026,WALC,Western Area Power Administration - Desert Southwest Region,Southwest,us,-113.002,35.063,7136.5,plants
+peak-2026,YAD,"Alcoa Power Generating, Inc. - Yadkin Division",Carolinas,gen_only,-80.078,35.447,215.2,plants
