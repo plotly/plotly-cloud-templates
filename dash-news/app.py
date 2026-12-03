@@ -145,7 +145,7 @@ app.layout = dmc.MantineProvider(
                     ),
                     html.Div(
                         [
-                            html.Label("Select Category:", className="dropdown-label"),
+                            html.Label("Choose a Category:", className="dropdown-label"),
                             dcc.Dropdown(
                                 id="category-dropdown",
                                 options=CATEGORIES,
@@ -169,11 +169,11 @@ app.layout = dmc.MantineProvider(
                     html.Div(
                         [
                             html.Button(
-                                "Previous", id="prev-button", className="pagination-btn"
+                                "← Previous", id="prev-button", className="pagination-btn"
                             ),
                             html.Span(id="page-info", className="page-info"),
                             html.Button(
-                                "Next", id="next-button", className="pagination-btn"
+                                "Next →", id="next-button", className="pagination-btn"
                             ),
                         ],
                         className="pagination-container",
