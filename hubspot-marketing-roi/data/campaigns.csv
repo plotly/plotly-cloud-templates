@@ -1,0 +1,18 @@
+hs_object_id,hs_name,campaign_type,primary_source,hs_start_date,hs_end_date,hs_campaign_status,hs_budget_items_sum_amount,hs_spend_items_sum_amount,hs_currency_code
+436fe333-d678-4543-aeb7-104a6457df7b,Data Leaders Webinar Series,Webinar,OFFLINE,2025-02-01,2026-12-15,in_progress,42000,38800,USD
+3d00bb66-f177-43dc-a889-80845a0d4f5c,Product Demo Webinars,Webinar,OFFLINE,2025-03-01,2026-12-15,in_progress,30000,28300,USD
+37fd3d61-e53c-42a0-8114-ed00e428e2a7,LinkedIn Lead Gen – H1 2025,Paid social,PAID_SOCIAL,2025-01-15,2025-06-30,completed,95000,91900,USD
+64a5ec6b-4625-4357-9a5b-d6f402f31189,Meta Retargeting Always-On,Paid social,PAID_SOCIAL,2025-04-01,2026-12-31,in_progress,88000,80000,USD
+5c601a3d-54e5-4a15-8176-98cfd2c7bdd0,LinkedIn Thought Leadership 2026,Paid social,PAID_SOCIAL,2026-01-10,2026-12-31,in_progress,82000,72600,USD
+6948a2a8-95da-4c59-9742-6dc0bcc4621c,Google Ads – Brand,Paid search,PAID_SEARCH,2025-01-01,2026-12-31,in_progress,36000,34400,USD
+08bab4d7-4b11-4d8d-8254-d41c65c71913,Google Ads – Competitor Terms,Paid search,PAID_SEARCH,2025-05-01,2026-12-31,in_progress,58000,53000,USD
+736ff56a-8be7-472d-9c4e-84e6b3fec90e,Analytics Guides Hub (SEO),Content,ORGANIC_SEARCH,2025-01-01,2026-12-31,in_progress,16000,14400,USD
+258fd4e4-271a-4361-bc24-2044d959c31b,State of Analytics Report 2025,Content,ORGANIC_SEARCH,2025-03-10,2025-09-30,completed,21000,21500,USD
+46440294-d883-45d1-ae95-9d204a0ec69b,State of Analytics Report 2026,Content,ORGANIC_SEARCH,2026-03-09,2026-10-31,completed,23000,21300,USD
+61a589d5-9299-481d-b59c-49ef9e0eec31,Customer Summit 2025,Event,OFFLINE,2025-08-15,2025-10-15,completed,125000,120600,USD
+41e542da-2e90-45bd-865c-1870d53ed241,Data Expo 2026 Booth,Event,OFFLINE,2026-04-01,2026-05-31,completed,64000,60900,USD
+6c5697f4-5523-4eb9-82b5-8b9686cd89fc,Spring Product Launch 2025,Product launch,EMAIL_MARKETING,2025-04-07,2025-06-30,completed,24000,23000,USD
+3d7b05d6-880b-4d75-8ec3-950fc0e26313,Fall Product Launch 2026,Product launch,EMAIL_MARKETING,2026-09-08,2026-12-15,in_progress,26000,15300,USD
+424bf347-fdbc-4481-ac19-bcd593b86734,Free Trial Nurture,Email,EMAIL_MARKETING,2025-01-01,2026-12-31,in_progress,7000,6300,USD
+6906cade-9eb2-4715-953a-0a9573926e11,Monthly Newsletter,Email,EMAIL_MARKETING,2025-01-01,2026-12-31,in_progress,4500,3900,USD
+6a4daa7a-8e4c-4ae8-ab0f-42eb3ab67cd0,Partner Co-marketing,Partner,REFERRALS,2025-06-01,2026-12-31,in_progress,15000,13000,USD

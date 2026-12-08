@@ -1,0 +1,124 @@
+/* SAP Fiori Horizon "Object Page" look */
+:root {
+  --sap-brand: #0070F2;
+  --sap-shell: #1D2D3E;
+  --sap-bg: #F5F6F7;
+  --sap-text: #1D2D3E;
+  --sap-label: #556B82;
+  --sap-border: #D9D9D9;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--sap-bg); margin: 0; color: var(--sap-text);
+  font-family: "Noto Sans", Arial, sans-serif; font-size: 14px; }
+* { font-family: "Noto Sans", Arial, sans-serif; }
+
+/* Shell bar: 44px, logo | centered title | actions */
+.sap-shell {
+  height: 44px; background: var(--sap-shell); color: #fff;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 16px;
+  position: sticky; top: 0; z-index: 200;
+}
+.sap-shell-left { display: flex; align-items: center; }
+.sap-logo { display: block; height: 24px; }
+.sap-shell-title { font-size: 14px; font-weight: 600; letter-spacing: .1px; text-align: center; }
+.sap-shell-right { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+.wp-hbtn.sap-ghost-btn {
+  background: transparent; border: 1px solid transparent; color: #fff; font-size: 13px; font-weight: 400;
+  height: 28px; padding: 0 10px; border-radius: 4px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+}
+.wp-hbtn.sap-ghost-btn:hover { background: rgba(255,255,255,0.14); }
+.sap-emph-btn.mantine-Button-root { background: var(--sap-brand); border: 1px solid var(--sap-brand); font-weight: 600;
+  font-size: 13px; height: 28px; }
+.sap-emph-btn.mantine-Button-root:hover { background: #0064D9; }
+.sap-avatar { background: #5B738B !important; color: #fff !important; font-size: 12px; font-weight: 600; }
+
+/* Object page header */
+.op-page { min-height: 60vh; }
+.op-header { background: #fff; padding: 12px 32px 12px; border-bottom: 1px solid var(--sap-border); }
+.op-crumb { font-size: 12px; color: var(--sap-label); margin-bottom: 6px; }
+.op-titlerow { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap; }
+.op-titleline { display: flex; align-items: center; gap: 12px; }
+.op-title { margin: 0; font-size: 28px; font-weight: 400; line-height: 1.2; color: var(--sap-text); }
+.op-status { font-size: 12px; padding: 1px 8px; border: 1px solid #0070F2; color: #0057D2; background: #EBF8FF;
+  border-radius: 4px; }
+.op-sub { font-size: 13px; color: var(--sap-label); margin-top: 4px; }
+.op-seg-label { font-size: 12px; color: var(--sap-label); margin-bottom: 4px; }
+.fiori-seg.mantine-SegmentedControl-root { background: #fff; border: 1px solid #0070F2; padding: 0; border-radius: 4px; }
+.fiori-seg .mantine-SegmentedControl-indicator { background: #D1EFFF; box-shadow: none; border-radius: 3px; }
+.fiori-seg .mantine-SegmentedControl-label { color: #0057D2; font-weight: 400; font-size: 13px; padding: 4px 14px; }
+.fiori-seg .mantine-SegmentedControl-label[data-active] { color: #00144A; font-weight: 600; }
+
+.op-attrs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 16px;
+  padding-top: 12px; border-top: 1px solid #EDEDED; }
+.fiori-attr-label { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--sap-label); font-weight: 600; }
+.fiori-attr-sub { font-size: 11px; color: #8396A8; margin-bottom: 4px; }
+.fiori-attr-valueline { display: flex; align-items: baseline; gap: 6px; }
+.fiori-attr-foot { font-size: 12px; color: var(--sap-label); margin-top: 4px; min-height: 32px; }
+.fiori-attr-extra { margin-top: 2px; min-height: 28px; max-width: 220px; }
+
+.op-filterbar { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding-top: 8px; border-top: 1px solid #EDEDED;
+  font-size: 12px; color: var(--sap-label); }
+.op-filter-label { font-weight: 600; }
+.op-filterbar .mantine-Badge-root { border-radius: 4px; text-transform: none; font-weight: 400; }
+
+/* Sticky anchor bar */
+.op-anchors { position: sticky; top: 44px; z-index: 150; background: #fff; border-bottom: 1px solid var(--sap-border);
+  padding: 0 32px; display: flex; gap: 4px; height: 40px; }
+.op-anchors a { display: inline-flex; align-items: center; padding: 0 14px; font-size: 14px; color: var(--sap-text);
+  text-decoration: none; border-bottom: 3px solid transparent; margin-top: 3px; }
+.op-anchors a:hover { background: #EBF8FF; color: #0057D2; border-bottom-color: #0070F2; }
+
+/* Sections and panels */
+.op-content { padding: 8px 32px 24px; }
+.fiori-section { scroll-margin-top: 96px; padding-top: 16px; }
+.fiori-section-title { margin: 0 0 12px; font-size: 18px; font-weight: 400; color: var(--sap-text);
+  padding-bottom: 8px; border-bottom: 1px solid var(--sap-border); }
+.panel-row { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 8px; }
+.col-6 { flex: 1 1 calc(50% - 16px); min-width: 420px; }
+.col-12 { flex: 1 1 100%; min-width: 0; }
+.col-6 > .fiori-panel { height: 100%; }
+.fiori-panel { background: #fff; border: 1px solid var(--sap-border); border-radius: 4px; box-shadow: none; min-width: 0; }
+.fiori-panel-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px;
+  padding: 6px 16px; border-bottom: 1px solid #EDEDED; }
+.fiori-panel-titleline { display: flex; align-items: center; gap: 6px; }
+.fiori-panel-title { font-size: 14px; font-weight: 600; }
+.fiori-panel-sub { font-size: 12px; color: var(--sap-label); display: block; }
+.fiori-panel-actions { display: flex; align-items: center; gap: 8px; }
+.fiori-panel-body { padding: 8px 12px 8px; }
+.fiori-panel .mantine-Button-root[data-variant="default"] { color: #0057D2; border-color: #0070F2; font-weight: 400; }
+
+/* Footer toolbar */
+.fiori-footer { height: 40px; background: #EDEFF0; border-top: 1px solid var(--sap-border);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 32px; font-size: 12px; color: var(--sap-label); }
+
+/* AG Grid: balham, Fiori-flavoured */
+.ag-theme-balham {
+  --ag-font-family: "Noto Sans", Arial, sans-serif;
+  --ag-font-size: 13px;
+  --ag-header-background-color: #EDEFF0;
+  --ag-header-foreground-color: #1D2D3E;
+  --ag-odd-row-background-color: #FFFFFF;
+  --ag-row-hover-color: #EBF8FF;
+  --ag-selected-row-background-color: #D1EFFF;
+  --ag-border-color: #E5E5E5;
+  --ag-row-border-color: #E5E5E5;
+  --ag-active-color: var(--sap-brand);
+  --ag-row-height: 32px;
+  --ag-header-height: 34px;
+}
+.ag-theme-balham .ag-header-cell-label, .ag-theme-balham .ag-header-group-cell-label { font-weight: 600; }
+.ag-theme-balham .fiori-link { color: #0064D9; }
+.ag-theme-balham .od-med { color: #E76500; font-weight: 600; }
+.ag-theme-balham .od-high { color: #D24500; font-weight: 700; }
+.ag-theme-balham .od-crit { color: #FFFFFF; background: #AA0808; font-weight: 700; }
+.ag-theme-balham .row-story { background: #FFEAF4; }
+.ag-theme-balham .ag-row { cursor: pointer; }
+
+/* Detail modal */
+.mini-tile { background: #fff; border: 1px solid var(--sap-border); border-radius: 4px; padding: 10px 14px; }
+
+/* badges inside small detail tables: never truncate the label */
+.mantine-Table-td .mantine-Badge-root,
+.mantine-Table-td .mantine-Badge-label { overflow: visible; max-width: none; min-width: max-content; }
+
+@media (max-width: 1100px) { .op-attrs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

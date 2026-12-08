@@ -1,0 +1,7 @@
+id,name,description,created_at
+360001184211,Tier 1 Support,"Front line, all channels",2023-02-14T09:12:00Z
+360001184231,Billing & Accounts,"Invoices, refunds and plans",2023-02-14T09:12:00Z
+360001184251,Technical Support,Product bugs and outages,2023-02-14T09:12:00Z
+360001184271,Integrations,"API, webhooks and connected apps",2023-02-14T09:12:00Z
+360001184291,Enterprise Success,Named-account escalations,2023-02-14T09:12:00Z
+360001184311,Onboarding,New customer setup,2023-02-14T09:12:00Z

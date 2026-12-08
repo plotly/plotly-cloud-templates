@@ -21,6 +21,15 @@ This repository contains a diverse collection of Dash applications that showcase
 ### 📰 Content & News
 - **[Dash News](./dash-news/)** - Modern, responsive news dashboard template
 
+### 🏢 Enterprise System Demos
+Each one is built on synthetic data that uses the source system's real API field names. Every grid row opens a record detail view and links back to the record in the source system. A "Connect to …" drawer shows how to wire up the live data.
+- **[Salesforce Pipeline Analytics](./salesforce-pipeline-analytics/)** - Pipeline health and bookings vs quota, styled like Salesforce Lightning
+- **[Gainsight Renewal Risk Radar](./gainsight-renewal-risk-radar/)** - Which renewals are at risk in the next two quarters, and why
+- **[SAP Working Capital](./sap-working-capital/)** - Where working capital is tied up across receivables and inventory, styled like an SAP Fiori object page
+- **[Bloomberg Portfolio Risk Monitor](./bloomberg-portfolio-risk-monitor/)** - Portfolio vs benchmark performance and risk concentration, styled like the Bloomberg Terminal
+- **[Zendesk SLA & Backlog Monitor](./zendesk-sla-backlog-monitor/)** - Are we keeping our SLAs, and where the backlog comes from, laid out as a weekly report
+- **[HubSpot Marketing ROI](./hubspot-marketing-roi/)** - Which campaigns pay off, and the health of the email program
+
 ## 🛠️ Technology Stack
 
 All templates are built using 100% open-source technologies:
