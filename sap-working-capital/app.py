@@ -486,8 +486,9 @@ _HB = header_buttons("sap-working-capital", className="sap-ghost-btn")
 
 HEADER = html.Header(className="sap-shell", children=[
     html.Div(className="sap-shell-left", children=[
-        html.Img(src="/assets/sap-logo.svg", alt="SAP", height=24, className="sap-logo")]),
-    html.Div("Working Capital Overview", className="sap-shell-title"),
+        html.Img(src="/assets/sap-logo.svg", alt="SAP", height=24, className="sap-logo"),
+        html.Span(className="sap-shell-sep"),
+        html.Div("Working Capital Overview", className="sap-shell-title")]),
     html.Div(className="sap-shell-right", children=[
         _HB[0],
         _HB[1],

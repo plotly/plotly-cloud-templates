@@ -1032,8 +1032,9 @@ def roi_figure(st, sel):
     diag = min(1.08 * xmax, 1.12 * ymax)
     fig.add_shape(type="line", x0=0, y0=0, x1=diag, y1=diag, line=dict(color=BRAND["error"], width=1, dash="dot"),
                   layer="below")
-    fig.add_annotation(x=diag * 0.93, y=diag * 0.93, text="pipeline = spend", showarrow=False, textangle=-25,
-                       yshift=-10, font=dict(size=10, color=BRAND["error"]))
+    fig.add_annotation(x=diag, y=diag, xanchor="right", yanchor="bottom", yshift=4, showarrow=False,
+                       text="Break-even: $1 pipeline per $1 spent", bgcolor="rgba(255,255,255,0.85)",
+                       font=dict(size=10, color=BRAND["error"]))
     fig.add_vline(x=mx, line=dict(color=BRAND["border"], width=1, dash="dash"))
     fig.add_hline(y=my, line=dict(color=BRAND["border"], width=1, dash="dash"))
     corner = dict(xref="paper", yref="paper", showarrow=False, font=dict(size=11, color=BRAND["text_weak"]))

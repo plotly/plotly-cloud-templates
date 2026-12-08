@@ -12,15 +12,16 @@ body { background: var(--sap-bg); margin: 0; color: var(--sap-text);
   font-family: "Noto Sans", Arial, sans-serif; font-size: 14px; }
 * { font-family: "Noto Sans", Arial, sans-serif; }
 
-/* Shell bar: 44px, logo | centered title | actions */
+/* Shell bar: 44px, logo + title | actions */
 .sap-shell {
   height: 44px; background: var(--sap-shell); color: #fff;
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 16px;
+  display: flex; justify-content: space-between; align-items: center; padding: 0 16px;
   position: sticky; top: 0; z-index: 200;
 }
-.sap-shell-left { display: flex; align-items: center; }
+.sap-shell-left { display: flex; align-items: center; gap: 12px; }
+.sap-shell-sep { width: 1px; height: 20px; background: rgba(255,255,255,.3); }
 .sap-logo { display: block; height: 24px; }
-.sap-shell-title { font-size: 14px; font-weight: 600; letter-spacing: .1px; text-align: center; }
+.sap-shell-title { font-size: 14px; font-weight: 600; letter-spacing: .1px; }
 .sap-shell-right { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
 .wp-hbtn.sap-ghost-btn {
   background: transparent; border: 1px solid transparent; color: #fff; font-size: 13px; font-weight: 400;

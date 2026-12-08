@@ -8,7 +8,7 @@ body { background: var(--hs-cream); margin: 0; font-family: var(--bf); color: #4
 .hero {
   background: radial-gradient(circle at 85% 10%, rgba(255,214,190,.9), transparent 45%),
               linear-gradient(120deg, #FF5C35 0%, #FF7A59 40%, #FF8FAB 80%, #FFC9B0 100%);
-  color: white; padding: 22px 0 0; position: relative; overflow: visible;
+  color: white; padding: 22px 0 28px; position: relative; overflow: visible;
 }
 .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.12); pointer-events: none; }
 .hero::before { width: 380px; height: 380px; right: -80px; top: -120px; }
@@ -38,8 +38,8 @@ body { background: var(--hs-cream); margin: 0; font-family: var(--bf); color: #4
 .pill-seg .mantine-SegmentedControl-label { font-family: var(--hf); font-weight: 500; color: #8F4A38; }
 .pill-select .mantine-MultiSelect-input, .pill-select .mantine-Input-input { background: #FFF1EC; border: 0; font-family: var(--bf); }
 
-/* KPI glass cards overlap hero bottom */
-.kpi-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: -64px; position: relative; z-index: 3; }
+/* KPI glass cards sit at the hero bottom, with padding below */
+.kpi-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 0; position: relative; z-index: 3; }
 .kpi-glass { background: rgba(255,255,255,.94); backdrop-filter: blur(14px); border-radius: 22px; padding: 16px 18px 8px; color: #2D3E50;
   box-shadow: 0 18px 36px rgba(180,60,20,.22); min-width: 0; }
 .kpi-top { display: flex; align-items: center; gap: 6px; }
@@ -52,7 +52,7 @@ body { background: var(--hs-cream); margin: 0; font-family: var(--bf); color: #4
 .kpi-value { font: 700 32px/1.1 var(--hf); margin: 4px 0 2px; letter-spacing: -.01em; }
 
 /* ---------- bento ---------- */
-.bento { max-width: 1320px; margin: 0 auto; padding: 100px 32px 40px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; align-items: stretch; }
+.bento { max-width: 1320px; margin: 0 auto; padding: 32px 32px 40px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; align-items: stretch; }
 .bento > div { min-width: 0; display: flex; }
 .bento > div > .tile { flex: 1; min-width: 0; }
 .span-4 { grid-column: span 4; } .span-5 { grid-column: span 5; } .span-7 { grid-column: span 7; }
