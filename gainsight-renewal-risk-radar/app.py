@@ -714,8 +714,8 @@ def calendar_fig(scope, win, month=None):
                     hovertemplate=f"{b}<br>%{{y:$,.0f}} · %{{customdata[0]}} accounts<extra></extra>")
     totals = piv.sum(axis=1)
     fig.add_scatter(x=labels, y=totals, mode="text", showlegend=False, hoverinfo="skip",
-                    text=[f"{money(r)} at risk" if r else "" for r in risk], textposition="top center",
-                    textfont=dict(size=11, color=BRAND["error"]))
+                    text=[money(r) if r else "" for r in risk], textposition="top center",
+                    textfont=dict(size=10, color=BRAND["error"]))  # red = ARR at risk (see legend)
     n_in = sum(in_win)
     if n_in:
         fig.add_vrect(x0=-0.5, x1=n_in - 0.5, fillcolor=BRAND["blue"], opacity=0.06, line_width=0, layer="below",
@@ -724,13 +724,24 @@ def calendar_fig(scope, win, month=None):
     # call out the three biggest at-risk renewals in the window
     top = (future[future["AtRisk"] & (future["RenewalDate"] <= end)].nlargest(3, "Arr")
            .sort_values("RenewalDate"))  # left→right, staggered heights so callouts never collide
+    # Numbered markers above the bars + one tidy key, instead of three overlapping callout boxes.
+    marks = ["①", "②", "③"]
+    stacked = {}
+    key = []
     for i, (_, r) in enumerate(top.iterrows()):
-        fig.add_annotation(
-            x=r["RenewalMonth"].strftime("%b '%y"), y=totals[r["RenewalMonth"]], xref="x", yref="y",
-            text=f"<b>{r['Name']}</b> · {money(r['Arr'])}<br>{r['Driver']} · {r['RenewalDate']:%b %d}",
-            showarrow=True, arrowhead=2, arrowsize=1, arrowwidth=1.2, arrowcolor=BRAND["error"],
-            ax=0, ay=-(36 + 60 * i), font=dict(size=10, color=BRAND["text"]),
-            bgcolor="rgba(255,255,255,0.92)", bordercolor=BRAND["error"], borderwidth=1, borderpad=3)
+        m = r["RenewalMonth"]
+        k = stacked.get(m, 0)
+        stacked[m] = k + 1
+        fig.add_annotation(x=m.strftime("%b '%y"), y=totals[m], xref="x", yref="y", text=marks[i],
+                           showarrow=False, yshift=30 + 16 * k, font=dict(size=14, color=BRAND["error"]),
+                           hovertext=f"{r['Name']} · {money(r['Arr'])} · {r['Driver']}")
+        key.append(f"<span style='color:{BRAND['error']}'>{marks[i]}</span> <b>{r['Name']}</b> · "
+                   f"{money(r['Arr'])} · {r['RenewalDate']:%b %d} · {r['Driver']}")
+    if key:
+        fig.add_annotation(x=0.99, y=0.97, xref="paper", yref="paper", xanchor="right", yanchor="top",
+                           align="left", showarrow=False, text="<br>".join(["<b>Largest at-risk renewals</b>"] + key),
+                           font=dict(size=10.5, color=BRAND["text"]), bgcolor="rgba(255,255,255,0.94)",
+                           bordercolor="#F1D4D4", borderwidth=1, borderpad=8)
     fig.update_layout(barmode="stack", hovermode="x unified", legend=dict(traceorder="reversed"),
                       margin=dict(t=30), bargap=0.22, uirevision="calendar",
                       hoverlabel=dict(namelength=-1))
