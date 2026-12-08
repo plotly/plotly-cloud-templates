@@ -364,11 +364,10 @@ HEADER = html.Div(className="sf-shell", children=[
         html.Div(className="sf-ph-left", children=[
             html.Img(src="/assets/salesforce-logo.svg", alt="Salesforce", height=40),
             html.Span(className="sf-ph-divider"),
-            html.Span(DashIconify(icon="tabler:chart-line", width=22), className="sf-icon-tile"),
             html.Div([
                 html.Div("Analytics", className="sf-eyebrow"),
                 html.H1("Pipeline Analytics", className="sf-title"),
-                html.Div(f"Sales Cloud · powered by Plotly Dash · as of {TODAY:%b %d, %Y}", className="sf-meta"),
+                html.Div("Sales Cloud · powered by Plotly Dash", className="sf-meta"),
             ]),
         ]),
         html.Div(className="sf-ph-actions", children=[

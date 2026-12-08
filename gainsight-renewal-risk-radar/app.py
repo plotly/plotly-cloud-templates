@@ -491,7 +491,7 @@ SIDEBAR = html.Aside(className="gs-sidebar", children=[
                        data=[{"value": n, "label": f"{n} \u00b7 {s}"} for n, s in CSMS.items()],
                        leftSection=DashIconify(icon="tabler:user", width=16)),
         ]),
-        html.Div(f"As of {TODAY:%b %d, %Y}. Health = weighted scorecard: Usage 30%, Engagement 20%, "
+        html.Div("Health = weighted scorecard: Usage 30%, Engagement 20%, "
                  "Sponsor 20%, Support 15%, NPS 15%.", className="gs-sb-note"),
     ]),
     html.Div(className="gs-sb-bottom", children=[

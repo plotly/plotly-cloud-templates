@@ -436,7 +436,6 @@ def tape():
     items = [("PORT", p1), (BENCH, b1)] + [
         (r.short, r.CHG_PCT_1D / 100) for r in pd.concat([held.head(3), held.tail(2)]).itertuples()]
     return html.Div(className="bb-tape", children=[
-        html.Span(f"AS OF {TODAY:%d %b %Y}".upper(), className="bb-tape-date"),
         *[html.Span([html.Span(k, className="bb-tape-k"),
                      html.Span(pct(v), style={"color": up_down(v)})], className="bb-tape-item")
           for k, v in items],

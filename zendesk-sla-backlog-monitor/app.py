@@ -476,16 +476,16 @@ HERO = html.Div(className="ed-col", children=[
         f" \u00b7 Last synced {TODAY:%d %b %Y} 18:00 UTC"]),
     html.Div(className="ed-sentence", children=[
         "Showing ",
-        dmc.Select(id="f-group", value="all", allowDeselect=False, variant="unstyled", w=190,
+        dmc.Select(id="f-group", value="all", allowDeselect=False, variant="unstyled", w=275,
                    data=[{"value": "all", "label": "All groups"}]
                    + [{"value": str(i), "label": n} for i, n in zip(GROUPS["id"], GROUPS["name"])]),
         " measured on ",
-        dmc.Select(id="f-metric", value="reply", allowDeselect=False, variant="unstyled", w=190,
+        dmc.Select(id="f-metric", value="reply", allowDeselect=False, variant="unstyled", w=215,
                    data=[{"value": "reply", "label": "First reply"}, {"value": "full", "label": "Full resolution"}]),
         ".",
     ]),
     html.P(id="targets-text", className="ed-note"),
-    html.P(f"Business hours Mon\u2013Fri 08:00\u201318:00 \u00b7 as of {TODAY:%d %b %Y}", className="ed-note"),
+    html.P("Business hours Mon\u2013Fri 08:00\u201318:00", className="ed-note"),
     html.Div(className="ed-xf", children=[
         html.Div(id="xf-chip", children=html.Em("Click any chart mark to filter the table in chapter 5.")),
         dmc.Button("clear filter", id="xf-clear", size="compact-xs", variant="subtle", color="kale", disabled=True,
