@@ -359,27 +359,11 @@ SF_INSTANCE_URL=https://yourco.my.salesforce.com
 
 _src = header_buttons("salesforce-pipeline-analytics", className="sf-btn sf-btn-neutral")[0]  # View source (GitHub)
 _why = header_buttons("salesforce-pipeline-analytics", className="sf-btn sf-btn-brand")[1]
-_NAV_TABS = ["Pipeline", "Forecasts", "Opportunities", "Accounts", "Reports", "Dashboards"]
 HEADER = html.Div(className="sf-shell", children=[
-    html.Div(className="sf-global", children=[
-        html.Img(src="/assets/salesforce-logo.svg", alt="Salesforce", height=30),
-        html.Div(className="sf-gsearch", children=[
-            DashIconify(icon="tabler:search", width=14), html.Span("Search Opportunities and more..."),
-        ]),
-        html.Div(className="sf-gutil", children=[
-            html.Span("Synthetic data", className="sf-synth"),
-            *[html.Span(DashIconify(icon=i, width=16), className="sf-gutil-icon")
-              for i in ["tabler:star", "tabler:plus", "tabler:help-circle", "tabler:settings", "tabler:bell"]],
-            html.Span("PA", className="sf-avatar"),
-        ]),
-    ]),
-    html.Div(className="sf-nav", children=[
-        html.Span([DashIconify(icon="tabler:grid-dots", width=16)], className="sf-nav-launcher"),
-        html.Span("Sales", className="sf-nav-app"),
-        *[html.Span(t, className="sf-nav-tab" + (" is-active" if i == 0 else "")) for i, t in enumerate(_NAV_TABS)],
-    ]),
     html.Div(className="sf-page-header", children=[
         html.Div(className="sf-ph-left", children=[
+            html.Img(src="/assets/salesforce-logo.svg", alt="Salesforce", height=40),
+            html.Span(className="sf-ph-divider"),
             html.Span(DashIconify(icon="tabler:chart-line", width=22), className="sf-icon-tile"),
             html.Div([
                 html.Div("Analytics", className="sf-eyebrow"),
@@ -388,6 +372,7 @@ HEADER = html.Div(className="sf-shell", children=[
             ]),
         ]),
         html.Div(className="sf-ph-actions", children=[
+            html.Span("Synthetic data", className="sf-synth"),
             html.Button([DashIconify(icon="tabler:plug-connected", width=14), "Connect to Salesforce"],
                         id="open-drawer", n_clicks=0, className="sf-btn sf-btn-neutral"),
             _src,

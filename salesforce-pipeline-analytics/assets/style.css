@@ -49,7 +49,7 @@ html, body { background: var(--sf-bg); margin: 0; font-family: Inter, -apple-sys
 .sf-body { display: grid; grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr); gap: 12px; padding: 12px;
   align-items: start; }
 .sf-main, .sf-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.sf-side { position: sticky; top: 164px; }
+.sf-side { position: sticky; top: 92px; }
 .sf-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media (max-width: 1100px) { .sf-body, .sf-two { grid-template-columns: 1fr; } .sf-side { position: static; order: -1; } }
 
@@ -125,3 +125,8 @@ html, body { background: var(--sf-bg); margin: 0; font-family: Inter, -apple-sys
 /* badges inside small detail tables: never truncate the label */
 .mantine-Table-td .mantine-Badge-root,
 .mantine-Table-td .mantine-Badge-label { overflow: visible; max-width: none; min-width: max-content; }
+
+/* page header is now the only header: logo + divider, actions vertically centred */
+.sf-ph-divider { width: 1px; height: 36px; background: var(--sf-border); margin: 0 4px; }
+.sf-ph-actions { align-items: center; gap: 8px; }
+.sf-ph-actions .sf-synth { margin-right: 4px; }

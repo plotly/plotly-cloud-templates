@@ -186,7 +186,6 @@ def card(title, children, subtitle=None, fn=None, tip=None):
     return html.Div(className="bb-panel", children=[
         html.Div(className="bb-ptab", children=[
             html.Span(f"{_PANEL_N[0]}) {title.upper()}", className="bb-ptitle", title=tip),
-            html.Span(fn, className="bb-pfn") if fn else None,
             html.Div(sub, className="bb-ptab-r"),
         ]),
         html.Div(children, className="bb-pbody"),
@@ -411,30 +410,21 @@ BLP_PORT=8194
     ],
 )
 
-_WP_BTN = header_buttons("bloomberg-portfolio-risk-monitor", className="bb-fkey bb-fkey-btn")[1]
+_SRC_BTN, _WP_BTN = header_buttons("bloomberg-portfolio-risk-monitor", className="bb-btn")
 
+# One header row: every control in it is a working button.
 HEADER = html.Div(className="bb-top", children=[
     html.Div(className="bb-cmdbar", children=[
         WORDMARK(18),
-        html.Span("BLOOMBERG PROFESSIONAL", className="bb-cmd-tag"),
-        html.Div(className="bb-cmd-input", children=[
-            html.Span("PORT", className="bb-cmd-text"),
-            html.Span(" <GO>", className="bb-cmd-go"),
-            html.Span(className="bb-cursor"),
+        html.Span(className="bb-cmd-sep"),
+        html.Span("Portfolio Risk Monitor", className="bb-cmd-title"),
+        html.Span(f"Last sync {TODAY:%d %b %Y} 07:42 ET", className="bb-cmd-sync"),
+        html.Div(className="bb-cmd-actions", children=[
+            html.Button([DashIconify(icon="tabler:plug-connected", width=14), "Connect"], id="open-drawer",
+                        n_clicks=0, className="bb-btn", title="Connect Dash to Bloomberg"),
+            _SRC_BTN,
+            _WP_BTN,
         ]),
-        html.Span("PORTFOLIO RISK MONITOR · powered by Plotly Dash", className="bb-cmd-title"),
-        html.Span(f"LAST SYNC {TODAY:%d %b %Y} 07:42 ET".upper(), className="bb-cmd-sync"),
-    ]),
-    html.Div(className="bb-fkeys", children=[
-        html.Span([html.B("F1"), " HELP"], className="bb-fkey"),
-        html.Span([html.B("F2"), " RISK"], className="bb-fkey"),
-        html.Span([html.B("F3"), " PERF"], className="bb-fkey"),
-        html.Button([html.B("F8"), " CONNECT"], id="open-drawer", n_clicks=0, className="bb-fkey bb-fkey-btn",
-                    title="Connect Dash to Bloomberg"),
-        html.Span(className="bb-fkey-sp"),
-        html.Span([html.B("F7"), header_buttons("bloomberg-portfolio-risk-monitor", className="bb-fkey bb-fkey-btn")[0]],
-                  className="bb-fkey-wp"),
-        html.Span([html.B("F9"), _WP_BTN], className="bb-fkey-wp"),
     ]),
 ])
 
@@ -551,7 +541,7 @@ CONTROLS = html.Div(className="bb-toolbar", children=[
     dmc.SegmentedControl(id="f-range", value="YTD", data=list(RANGES), radius=0, size="xs",
                          color="bbamber", className="bb-seg"),
     html.Span("SECTOR", className="bb-tb-k"),
-    dmc.Badge(id="sector-badge", children="ALL SECTORS", radius=0, variant="outline", color="bbamber", size="md"),
+    dmc.Text(id="sector-badge", children="ALL SECTORS", c="#FB8B1E", fw=600, size="xs", ff="IBM Plex Mono, monospace"),
     dmc.Button("CLEAR", id="clear-sector", variant="subtle", color="gray", size="compact-xs", radius=0),
     html.Span("CLICK A SECTOR BAR / WATERFALL STEP / TREEMAP SECTOR / HEATMAP ROW TO FILTER · CLICK A SECURITY FOR DETAIL",
               className="bb-tb-hint"),
@@ -814,18 +804,18 @@ def update(range_key, sector):
         parents = [""] * len(secs) + list(rs["GICS_SECTOR_NAME"])
         labels = list(secs.index) + list(rs["short"])
         values = list(secs["v"]) + list(rs["te_share"].abs())
-        color = list(secs["aw"]) + list(rs["active_weight"])
+        color = [0.0] * len(secs) + list(rs["active_weight"])  # sector frames stay neutral
         cd = ([[s, "", a, t, ""] for s, a, t in zip(secs.index, secs["aw"], secs["ts"])] +
               [[r.NAME, r.asset_class, r.active_weight, r.te_share, r.vol] for r in rs.itertuples()])
         cd = [[c[0], c[1], c[2], c[3], (None if pd.isna(c[4]) or c[4] == "" else c[4])] for c in cd]
-        cmax = max(np.nanmax(np.abs(color)), 0.5)
+        cmax = max(np.nanmax(np.abs(rs["active_weight"])), 0.5)
         f_risk = go.Figure(go.Treemap(
             ids=ids, parents=parents, labels=labels, values=values, branchvalues="total", customdata=cd,
-            marker=dict(colors=color, cmid=0, cmin=-cmax, cmax=cmax, line=dict(color=BRAND["black"], width=1.5),
-                        colorscale=[[0, "#2F6FCC"], [0.5, "#1A1A1A"], [1, "#FB8B1E"]],
+            marker=dict(colors=color, cmid=0, cmin=-cmax, cmax=cmax, line=dict(color="#000", width=1),
+                        colorscale=[[0, "#285A9E"], [0.5, "#1A1A1A"], [1, "#A85E14"]],
                         colorbar=dict(title=dict(text="Active wt, pts", side="top"), thickness=8, len=0.6,
                                       outlinewidth=0, tickfont=dict(family=MONO, size=10))),
-            texttemplate="<b>%{label}</b><br>%{value:.1%}", textfont=dict(family=MONO, size=12),
+            texttemplate="<b>%{label}</b><br>%{value:.1%}", textfont=dict(family=MONO, size=12, color="#F2F2F2"),
             textposition="middle center", pathbar=dict(visible=False), tiling=dict(pad=3),
             hovertemplate="<b>%{label}</b><br>%{customdata[0]} %{customdata[1]}<br>|TE share| %{value:.1%} "
                           "(signed %{customdata[3]:+.1%})<br>Active weight %{customdata[2]:+.2f} pts<extra></extra>",

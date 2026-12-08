@@ -126,3 +126,22 @@ body { background: var(--bb-black); color: var(--bb-text); margin: 0; font-famil
 .bb-cmd { border: 1px solid var(--bb-border); padding: 2px 6px; background: #141414; }
 .mantine-Table-td .mantine-Badge-root,
 .mantine-Table-td .mantine-Badge-label { overflow: visible; max-width: none; min-width: max-content; }
+
+/* ---- lighter pass: amber as an accent, not as fills; no decorative controls ---- */
+.bb-cmdbar { height: 44px; gap: 12px; padding: 0 14px; border-bottom: 1px solid var(--bb-border); }
+.bb-cmd-sep { width: 1px; height: 18px; background: #333; }
+.bb-cmd-title { margin-left: 0; color: #E6E6E6; font-size: 14px; font-weight: 600; letter-spacing: .3px; }
+.bb-cmd-sync { color: var(--bb-weak); font-size: 10px; }
+.bb-cmd-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.bb-btn, .wp-hbtn.bb-btn { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; margin: 0;
+  background: transparent; color: #E6E6E6; border: 1px solid #3A3A3A; font-family: var(--bb-mono); font-size: 11px;
+  font-weight: 500; letter-spacing: .3px; cursor: pointer; text-decoration: none; line-height: 1; }
+.bb-btn:hover, .wp-hbtn.bb-btn:hover { border-color: var(--bb-amber); color: var(--bb-amber); }
+#wp-open.bb-btn { color: var(--bb-amber); border-color: var(--bb-amber); }
+#wp-open.bb-btn:hover { background: var(--bb-amber); color: #000; }
+.bb-ptab { height: 26px; padding: 0 8px; background: transparent; border-bottom: 1px solid var(--bb-border); }
+.bb-ptitle { font-size: 11.5px; font-weight: 600; letter-spacing: .6px; }
+.bb-panel { border-color: #1E1E1E; }
+.bb-grid { gap: 6px !important; }
+.bb-status { border-top: 1px solid var(--bb-border); }
+.bb-stat-k { color: #B98A52; }
