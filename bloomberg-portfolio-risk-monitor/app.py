@@ -57,7 +57,7 @@ BRAND = {
 FONT = '"IBM Plex Sans Condensed", "Arial Narrow", Helvetica, Arial, sans-serif'
 MONO = '"IBM Plex Mono", Menlo, Consolas, monospace'
 GOOGLE_FONTS = ("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600"
-                "&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&display=swap")
+                "&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap")
 
 pio.templates["bloomberg"] = go.layout.Template(
     layout=dict(
@@ -178,14 +178,17 @@ def info(text):
 _PANEL_N = [0]
 
 
-def card(title, children, subtitle=None, fn=None, tip=None):
+def card(title, children, subtitle=None, fn=None, tip=None, action=None):
     """Terminal-style tiled panel: amber-on-black tab strip with a numeric panel code."""
     _PANEL_N[0] += 1
     sub = (subtitle if (subtitle is not None and not isinstance(subtitle, str))
            else (html.Span(subtitle, className="bb-ptitle-sub") if subtitle else None))
-    return html.Div(className="bb-panel", children=[
+    chip = (html.Span([DashIconify(icon="tabler:hand-click", width=13), action], className="bb-action")
+            if action else None)
+    return html.Div(className="bb-panel" + (" bb-clickable" if action else ""), children=[
         html.Div(className="bb-ptab", children=[
-            html.Span(f"{_PANEL_N[0]}) {title.upper()}", className="bb-ptitle", title=tip),
+            html.Span(title, className="bb-ptitle", title=tip),
+            chip,
             html.Div(sub, className="bb-ptab-r"),
         ]),
         html.Div(children, className="bb-pbody"),
@@ -530,19 +533,24 @@ GRID = dag.AgGrid(
 
 GRID_TOOLS = dmc.Group(gap=4, wrap="nowrap", children=[
     dmc.Text(id="grid-sub", size="xs", c="dimmed", ff=MONO),
-    dmc.TextInput(id="grid-q", placeholder="FILTER>", size="xs", radius=0, w=150, className="bb-q",
+    dmc.TextInput(id="grid-q", placeholder="Search holdings…", size="xs", radius=0, w=150, className="bb-q",
                   leftSection=DashIconify(icon="tabler:search", width=12)),
-    dmc.Button("CSV", id="grid-csv", size="compact-xs", variant="outline", color="bbamber", radius=0),
+    html.Button([DashIconify(icon="tabler:download", width=12), "Export CSV"], id="grid-csv", n_clicks=0,
+                className="bb-btn bb-btn-sm"),
 ])
 
 CONTROLS = html.Div(className="bb-toolbar", children=[
-    html.Span("RANGE", className="bb-tb-k"),
+    html.Span("Range", className="bb-tb-k"),
     dmc.SegmentedControl(id="f-range", value="YTD", data=list(RANGES), radius=0, size="xs",
                          color="bbamber", className="bb-seg"),
-    html.Span("SECTOR", className="bb-tb-k"),
-    dmc.Text(id="sector-badge", children="ALL SECTORS", c="#FB8B1E", fw=600, size="xs", ff="IBM Plex Mono, monospace"),
-    dmc.Button("CLEAR", id="clear-sector", variant="subtle", color="gray", size="compact-xs", radius=0),
-    html.Span("CLICK A SECTOR BAR / WATERFALL STEP / TREEMAP SECTOR / HEATMAP ROW TO FILTER · CLICK A SECURITY FOR DETAIL",
+    html.Span("Sector", className="bb-tb-k"),
+    dmc.Select(id="f-sector", data=SECTORS_ALL, placeholder="All sectors", clearable=True, size="xs",
+               radius=0, w=230, className="bb-select", comboboxProps={"zIndex": 300}),
+    html.Button([DashIconify(icon="tabler:x", width=12), "Clear filter"], id="clear-sector", n_clicks=0,
+                className="bb-btn bb-btn-sm"),
+    dmc.Text(id="sector-badge", style={"display": "none"}),
+    html.Span([DashIconify(icon="tabler:hand-click", width=13),
+               "Charts marked with this icon are clickable · click any holding for its detail"],
               className="bb-tb-hint"),
 ])
 
@@ -589,39 +597,40 @@ app.layout = dmc.MantineProvider(theme=THEME, forceColorScheme="dark", children=
         html.Div(className="bb-grid", children=[
             html.Div(className="bb-c8", children=card(
                 "Cumulative return vs benchmark", graph("g-cum", 420),
-                "Slider / 1M-All · drawdown below · shaded = Europe sell-off", fn="COMP",
+                "Drawdown below · shaded = Europe sell-off", fn="COMP",
                 tip="Portfolio and benchmark cumulative return; the lower panel is drawdown from the running peak.")),
             html.Div(className="bb-c4", children=card(
                 "Risk: where active risk sits", graph("g-risk", 420),
-                "size = TE share · colour = active wt", fn="MARS",
+                "Size = TE share · colour = active weight", fn="MARS",
+                action="Click to filter or open",
                 tip="Treemap of tracking-error contribution by sector then security. Amber tiles are overweights, "
                     "blue tiles underweights. Size uses the absolute contribution.")),
             html.Div(className="bb-c5", children=card(
-                "Active weight by sector", graph("g-active", 360), "port - bench, pts · click to filter",
-                fn="PORT", tip="Sum of (port_weight − bench_weight) by GICS_SECTOR_NAME.")),
+                "Active weight by sector", graph("g-active", 360), "Portfolio minus benchmark, pts",
+                fn="PORT", action="Click a bar to filter", tip="Sum of (port_weight − bench_weight) by GICS_SECTOR_NAME.")),
             html.Div(className="bb-c7", children=card(
                 "Return attribution bridge", graph("g-water", 360),
-                "bench → port, by sector · click a step", fn="PORT",
+                "Benchmark → portfolio, by sector", fn="PORT", action="Click a step to filter",
                 tip="Active weight x security return per sector. 'Other' is the residual from daily "
                     "rebalancing and the index not equalling its constituents.")),
             html.Div(className="bb-c6", children=card(
                 "Risk vs return", graph("g-scatter", 340),
-                "vol vs return · size = weight · click a bubble", fn="HRA",
+                "Volatility vs return · size = weight", fn="HRA", action="Click a bubble for detail",
                 tip="Realised annualised volatility against window return for held securities. Dashed "
                     "lines: median volatility and the benchmark return.")),
             html.Div(className="bb-c6", children=card(
                 "Correlation, largest positions", graph("g-corr", 340),
-                "daily returns · click a cell to open", fn="CORR",
+                "Daily returns", fn="CORR", action="Click a cell for detail",
                 tip="Pearson correlation of daily returns for the ten largest positions, over the window "
                     "(at least 3 months).")),
             html.Div(className="bb-c7", children=card(
-                "Contribution to return", graph("g-heat", 320), "sector x region · bps", fn="PORT",
+                "Contribution to return", graph("g-heat", 320), "Sector × region, bps", fn="PORT", action="Click a row to filter",
                 tip="Port weight x security return, summed by sector and region.")),
             html.Div(className="bb-c5", children=card(
                 "Rolling 3M vol & tracking error", graph("g-roll", 320), "63d window, annualised", fn="HVT",
                 tip="Rolling realised volatility of the portfolio, the benchmark and their "
                     "active return. The dotted line is an illustrative 4% tracking-error budget.")),
-            html.Div(className="bb-c12", children=card("Holdings", GRID, GRID_TOOLS, fn="MON",
+            html.Div(className="bb-c12", children=card("Holdings", GRID, GRID_TOOLS, fn="MON", action="Click a row for detail",
                 tip="Click any row to open the security detail. Collapse column groups with the arrows in the "
                     "group headers. Amber = position ≥ 5% or ≥ 10% of TE.")),
         ]),
@@ -650,14 +659,23 @@ def _click_label(click, key="y"):
     return click["points"][0].get(key)
 
 
-@callback(Output("sel-sector", "data"),
+@callback(Output("sel-sector", "data"), Output("f-sector", "value"),
           Input("g-active", "clickData"), Input("g-heat", "clickData"), Input("g-water", "clickData"),
-          Input("g-risk", "clickData"), Input("clear-sector", "n_clicks"),
+          Input("g-risk", "clickData"), Input("clear-sector", "n_clicks"), Input("f-sector", "value"),
           State("sel-sector", "data"), prevent_initial_call=True)
-def pick_sector(active_click, heat_click, water_click, risk_click, _, current):
+def pick_sector(active_click, heat_click, water_click, risk_click, _, dropdown, current):
+    s = _pick_sector(active_click, heat_click, water_click, risk_click, dropdown, current)
+    if s is no_update:
+        return no_update, no_update
+    return s, s
+
+
+def _pick_sector(active_click, heat_click, water_click, risk_click, dropdown, current):
     trig = ctx.triggered_id
     if trig == "clear-sector":
         return None
+    if trig == "f-sector":
+        return dropdown if dropdown in SECTORS_ALL else None
     if trig == "g-risk":
         pid = _click_label(risk_click, "id")
         s = pid if pid in SECTORS_ALL else None   # leaf ids are 'sector||security' (those open the detail)
