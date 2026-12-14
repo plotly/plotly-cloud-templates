@@ -1,0 +1,111 @@
+/* Soft rounded SaaS look: fixed navy sidebar, lavender canvas, borderless 16px cards */
+:root {
+  --gs-blue: #2468ED;
+  --gs-navy: #0B1E3F;
+  --gs-canvas: #F3F5FB;
+  --gs-text: #2F3338;
+  --gs-muted: #6B7A99;
+  --gs-shadow: 0 10px 30px -8px rgba(36, 56, 120, 0.12), 0 2px 8px rgba(36, 56, 120, 0.04);
+  --gs-head: "Plus Jakarta Sans", Inter, -apple-system, "Segoe UI", sans-serif;
+  --gs-body: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+html, body { margin: 0; background: var(--gs-canvas); font-family: var(--gs-body); color: var(--gs-text); }
+
+/* ---------- sidebar ---------- */
+.gs-sidebar {
+  position: fixed; top: 0; left: 0; bottom: 0; width: 260px; box-sizing: border-box;
+  background: linear-gradient(180deg, #0B1E3F 0%, #0E2750 100%);
+  color: #fff; padding: 26px 20px 20px; display: flex; flex-direction: column; z-index: 100; overflow-y: auto;
+}
+.gs-sb-brand { padding-bottom: 22px; border-bottom: 1px solid rgba(255,255,255,0.10); }
+.gs-sb-title { font-family: var(--gs-head); font-weight: 800; font-size: 20px; margin-top: 18px; letter-spacing: -0.2px; }
+.gs-sb-tag { font-size: 12px; color: #8FA9D6; margin-top: 2px; }
+.gs-sb-filters { padding-top: 22px; flex: 1; }
+.gs-sb-label { font-size: 12px; font-weight: 600; color: #A9BCE0; margin-bottom: 7px; }
+.gs-sb-section { letter-spacing: 1.2px; font-size: 10.5px; color: #6F89B8; margin-bottom: 14px; }
+.gs-sb-field { margin-bottom: 18px; }
+.gs-sb-note { font-size: 11px; line-height: 1.5; color: #7F97C2; margin-top: 8px; }
+.gs-sb-bottom { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; }
+.gs-sb-synth { text-align: center; font-size: 11px; color: #8FA9D6; margin-top: 2px; }
+.gs-sb-btn {
+  justify-content: center; width: 100%; box-sizing: border-box; padding: 9px 14px; border-radius: 999px;
+  border: 1.5px solid rgba(255,255,255,0.28); color: #fff; font-size: 14px; font-weight: 600;
+  font-family: var(--gs-body); transition: background .15s;
+}
+.gs-sb-btn:hover { background: rgba(255,255,255,0.12); }
+.gs-sidebar .mantine-SegmentedControl-root { background: rgba(255,255,255,0.07); padding: 4px; }
+.gs-sidebar .mantine-SegmentedControl-label { color: #C5D3EE; font-size: 13px; padding: 8px 12px; }
+.gs-sidebar .mantine-SegmentedControl-label[data-active] { color: #0B1E3F; font-weight: 600; }
+.gs-sidebar .mantine-SegmentedControl-indicator { background: #fff; box-shadow: none; }
+.gs-sidebar .mantine-Select-input {
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); color: #fff; font-size: 13px;
+}
+.gs-sidebar .mantine-Select-input::placeholder { color: #A9BCE0; opacity: 1; }
+.gs-sidebar .mantine-Select-section, .gs-sidebar .mantine-Select-section svg { color: #A9BCE0; }
+
+/* ---------- main canvas ---------- */
+.gs-main { margin-left: 260px; padding: 36px 40px 28px; box-sizing: border-box; }
+.gs-hero { max-width: 1100px; margin-bottom: 28px; }
+.gs-eyebrow { font-size: 11px; letter-spacing: 1.4px; font-weight: 700; color: var(--gs-muted); margin-bottom: 10px; }
+.gs-headline {
+  font-family: var(--gs-head); font-weight: 700; font-size: 36px; line-height: 1.22; letter-spacing: -0.8px;
+  color: #1B2A4A; margin: 0;
+}
+.gs-headline span { font-weight: 800; }
+.gs-headline-sub { margin-top: 12px; font-size: 14px; line-height: 1.55; color: var(--gs-muted); max-width: 820px; }
+#xf-chip { margin-top: 14px; }
+
+/* ---------- bento ---------- */
+.gs-bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
+.span-4 { grid-column: span 4; } .span-5 { grid-column: span 5; } .span-7 { grid-column: span 7; }
+.span-8 { grid-column: span 8; } .span-12 { grid-column: span 12; }
+.gs-card { background: #fff; border-radius: 16px; box-shadow: var(--gs-shadow); padding: 26px 28px 20px; min-width: 0; }
+.gs-card-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 12px; }
+.gs-card-titlerow { display: flex; align-items: center; gap: 8px; }
+.gs-card-title { font-family: var(--gs-head); font-weight: 700; font-size: 18px; letter-spacing: -0.3px; color: #1B2A4A; }
+.gs-card-sub { font-size: 12.5px; color: var(--gs-muted); margin-top: 4px; }
+.gs-grid-tools { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+.gs-grid-tools .gs-card-sub { margin-top: 0; }
+.gs-footer { text-align: center; font-size: 12px; color: var(--gs-muted); padding: 28px 0 4px; }
+@media (max-width: 1100px) {
+  .gs-bento > * { grid-column: span 12 !important; }
+}
+@media (max-width: 860px) {
+  .gs-sidebar { position: static; width: auto; }
+  .gs-main { margin-left: 0; padding: 20px 16px; }
+  .gs-headline { font-size: 26px; }
+}
+
+/* ---------- AG Grid: roomy, borderless, rounded, pills ---------- */
+.ag-theme-quartz.gs-grid {
+  --ag-font-family: var(--gs-body);
+  --ag-font-size: 13.5px;
+  --ag-foreground-color: #2F3B57;
+  --ag-header-foreground-color: #6B7A99;
+  --ag-header-background-color: #F6F8FD;
+  --ag-header-column-separator-display: none;
+  --ag-header-column-resize-handle-display: none;
+  --ag-borders: none;
+  --ag-border-color: transparent;
+  --ag-row-border-color: #EEF1F8;
+  --ag-row-hover-color: #F5F8FF;
+  --ag-selected-row-background-color: #EAF1FE;
+  --ag-active-color: var(--gs-blue);
+  --ag-cell-horizontal-padding: 16px;
+  --ag-wrapper-border-radius: 14px;
+  --ag-border-radius: 14px;
+  border-radius: 14px; overflow: hidden;
+}
+.ag-theme-quartz.gs-grid .ag-header-cell, .ag-theme-quartz.gs-grid .ag-header-group-cell {
+  font-weight: 600; font-size: 12px; border: none; }
+.ag-theme-quartz.gs-grid .ag-cell { border: none; display: flex; align-items: center; }
+.ag-theme-quartz.gs-grid .ag-cell.ag-cell-last-left-pinned, .ag-theme-quartz.gs-grid .ag-pinned-left-header { border-right: none; }
+.ag-theme-quartz.gs-grid .ag-row.gs-row-risk { box-shadow: inset 4px 0 0 var(--gs-risk, #E5484D); }
+.gs-pill { display: inline-block; min-width: 40px; text-align: center; padding: 3px 12px; border-radius: 999px;
+  font-weight: 700; font-size: 12px; line-height: 18px; }
+.gs-link { color: #2468ED; font-size: 16px; font-weight: 700; text-decoration: none; }
+.gs-link:hover { color: #0B1E3F; }
+
+/* badges inside small detail tables: never truncate the label */
+.mantine-Table-td .mantine-Badge-root,
+.mantine-Table-td .mantine-Badge-label { overflow: visible; max-width: none; min-width: max-content; }

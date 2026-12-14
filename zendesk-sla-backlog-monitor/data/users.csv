@@ -1,0 +1,27 @@
+id,name,email,role,default_group_id
+381000004101,Maren Mensah,maren.mensah@support.example.com,agent,360001184211
+381000004134,Jordan Fischer,jordan.fischer@support.example.com,agent,360001184211
+381000004160,Ines Ibarra,ines.ibarra@support.example.com,agent,360001184211
+381000004191,Sofia Moreau,sofia.moreau@support.example.com,agent,360001184211
+381000004225,Felix Mensah,felix.mensah@support.example.com,agent,360001184211
+381000004252,Zoe Mensah,zoe.mensah@support.example.com,agent,360001184211
+381000004262,Leah Brooks,leah.brooks@support.example.com,agent,360001184211
+381000004295,Arjun Tanaka,arjun.tanaka@support.example.com,agent,360001184211
+381000004314,Talia Moreau,talia.moreau@support.example.com,agent,360001184231
+381000004332,Kenji Nyberg,kenji.nyberg@support.example.com,agent,360001184231
+381000004345,Caleb Mensah,caleb.mensah@support.example.com,agent,360001184231
+381000004354,Amara Costa,amara.costa@support.example.com,agent,360001184231
+381000004366,Avery Lindqvist,avery.lindqvist@support.example.com,agent,360001184251
+381000004402,Nadia Fischer,nadia.fischer@support.example.com,agent,360001184251
+381000004409,Hugo Fischer,hugo.fischer@support.example.com,agent,360001184251
+381000004444,Chloe Duarte,chloe.duarte@support.example.com,agent,360001184251
+381000004483,Elena Costa,elena.costa@support.example.com,agent,360001184251
+381000004520,Mateo Costa,mateo.costa@support.example.com,agent,360001184271
+381000004530,Tomas Duarte,tomas.duarte@support.example.com,agent,360001184271
+381000004564,Emil Kim,emil.kim@support.example.com,agent,360001184271
+381000004601,Owen Novak,owen.novak@support.example.com,agent,360001184291
+381000004628,Yara Okafor,yara.okafor@support.example.com,agent,360001184291
+381000004649,Liam Lindqvist,liam.lindqvist@support.example.com,agent,360001184291
+381000004670,Ravi Mensah,ravi.mensah@support.example.com,agent,360001184311
+381000004700,Marcus Tanaka,marcus.tanaka@support.example.com,agent,360001184311
+381000004739,Diego Nyberg,diego.nyberg@support.example.com,agent,360001184311

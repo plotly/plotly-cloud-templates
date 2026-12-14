@@ -1,0 +1,374 @@
+id,name,subject,campaign,publishDate,contact_list,sent,delivered,open,click,bounce,unsubscribed,spamreport
+160000039619,Monthly Newsletter – 2025-01-07,January 2025: what's new in data teams,6906cade-9eb2-4715-953a-0a9573926e11,2025-01-07T08:00:00Z,Monthly Newsletter,9032,8985,3040,371,47,18,0
+160000097591,Product Updates – 2025-01-09,New in the platform: AI summaries,6c5697f4-5523-4eb9-82b5-8b9686cd89fc,2025-01-09T13:00:00Z,Product Updates,6177,6144,2177,276,33,2,1
+160000182729,Webinar Invitations – 2025-01-09,Live session: Forecasting 101,3d00bb66-f177-43dc-a889-80845a0d4f5c,2025-01-09T13:00:00Z,Webinar Invitations,5019,4993,2189,434,26,3,1
+160000232719,Trial Nurture – 2025-01-09,Tip #8: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2025-01-09T13:00:00Z,Trial Nurture,1356,1346,687,104,10,3,0
+160000238441,Promotions – All Subscribers – 2025-01-07,Upgrade today and save 25%,,2025-01-07T08:00:00Z,Promotions – All Subscribers,15290,15127,4116,453,163,30,0
+160000271152,Trial Nurture – 2025-01-15,Day 10: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2025-01-15T12:00:00Z,Trial Nurture,1397,1396,708,149,1,2,0
+160000324142,Promotions – All Subscribers – 2025-01-15,Flash offer – 30% off this week,,2025-01-15T08:00:00Z,Promotions – All Subscribers,15360,15263,4236,428,97,26,1
+160000404957,Product Updates – 2025-01-21,New in the platform: new connectors,6c5697f4-5523-4eb9-82b5-8b9686cd89fc,2025-01-21T10:00:00Z,Product Updates,6409,6352,2373,293,57,9,0
+160000463013,Webinar Invitations – 2025-01-22,Live session: Data quality,3d00bb66-f177-43dc-a889-80845a0d4f5c,2025-01-22T09:00:00Z,Webinar Invitations,5457,5407,2223,513,50,6,0
+160000538946,Trial Nurture – 2025-01-22,Tip #6: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2025-01-22T08:00:00Z,Trial Nurture,1431,1422,681,155,9,2,0
+160000590685,Promotions – All Subscribers – 2025-01-23,Don't miss 15% off,,2025-01-23T09:00:00Z,Promotions – All Subscribers,15006,14939,4314,431,67,37,2
+160000602393,Trial Nurture – 2025-01-28,Tip #8: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2025-01-28T11:00:00Z,Trial Nurture,1412,1399,647,117,13,5,0
+160000640513,Promotions – All Subscribers – 2025-01-30,Flash offer – 20% off this week,,2025-01-30T08:00:00Z,Promotions – All Subscribers,15249,15148,4055,439,101,35,1
+160000693530,Monthly Newsletter – 2025-02-06,The Analytics Digest – February 2025,6906cade-9eb2-4715-953a-0a9573926e11,2025-02-06T09:00:00Z,Monthly Newsletter,9043,8997,2912,367,46,14,0
+160000699045,Product Updates – 2025-02-05,New in the platform: scheduled exports,6c5697f4-5523-4eb9-82b5-8b9686cd89fc,2025-02-05T10:00:00Z,Product Updates,6810,6738,2542,302,72,5,0
+160000703493,Webinar Invitations – 2025-02-04,Live session: Metrics layers,3d00bb66-f177-43dc-a889-80845a0d4f5c,2025-02-04T09:00:00Z,Webinar Invitations,5297,5248,2264,410,49,4,1
+160000775210,Trial Nurture – 2025-02-05,Tip #5: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2025-02-05T09:00:00Z,Trial Nurture,1436,1431,777,125,5,2,0
+160000832696,Promotions – All Subscribers – 2025-02-06,Last chance: 30% off annual plans,,2025-02-06T12:00:00Z,Promotions – All Subscribers,14726,14651,4100,353,75,29,0
+160000897916,Trial Nurture – 2025-02-11,Day 4: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2025-02-11T09:00:00Z,Trial Nurture,1406,1389,620,120,17,3,0
+160000950373,Promotions – All Subscribers – 2025-02-13,Don't miss 20% off,,2025-02-13T08:00:00Z,Promotions – All Subscribers,15410,15265,4089,454,145,45,3
+160001029781,Product Updates – 2025-02-18,Release notes: AI summaries,6c5697f4-5523-4eb9-82b5-8b9686cd89fc,2025-02-18T09:00:00Z,Product Updates,6913,6824,2521,321,89,12,0
+160001075200,Webinar Invitations – 2025-02-20,Save your seat – Modern data stacks,3d00bb66-f177-43dc-a889-80845a0d4f5c,2025-02-20T08:00:00Z,Webinar Invitations,5664,5603,2592,591,61,8,0
+160001127000,Trial Nurture – 2025-02-19,Day 11: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2025-02-19T14:00:00Z,Trial Nurture,1416,1406,666,120,10,4,0
+160001163804,Promotions – All Subscribers – 2025-02-20,Upgrade today and save 20%,,2025-02-20T14:00:00Z,Promotions – All Subscribers,14878,14776,3832,468,102,40,0
+160001167737,Trial Nurture – 2025-02-26,Day 8: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2025-02-26T15:00:00Z,Trial Nurture,1458,1453,728,185,5,4,2
+160001215472,Promotions – All Subscribers – 2025-02-27,Last chance: 25% off annual plans,,2025-02-27T14:00:00Z,Promotions – All Subscribers,14289,14148,3891,404,141,42,0
+160001273262,Monthly Newsletter – 2025-03-06,March 2025: what's new in data teams,6906cade-9eb2-4715-953a-0a9573926e11,2025-03-06T08:00:00Z,Monthly Newsletter,9443,9368,3327,274,75,16,0
+160001354831,Product Updates – 2025-03-05,New in the platform: new connectors,6c5697f4-5523-4eb9-82b5-8b9686cd89fc,2025-03-05T08:00:00Z,Product Updates,6948,6887,2553,313,61,8,2
+160001399622,Webinar Invitations – 2025-03-05,Save your seat – Self-serve BI,3d00bb66-f177-43dc-a889-80845a0d4f5c,2025-03-05T15:00:00Z,Webinar Invitations,5682,5642,2344,591,40,12,1
+160001481511,Trial Nurture – 2025-03-06,Tip #12: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2025-03-06T08:00:00Z,Trial Nurture,1494,1477,712,128,17,2,0
+160001534746,Promotions – All Subscribers – 2025-03-06,Upgrade today and save 30%,,2025-03-06T09:00:00Z,Promotions – All Subscribers,15127,15031,3986,465,96,33,0
+160001580198,Trial Nurture – 2025-03-12,Day 4: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2025-03-12T14:00:00Z,Trial Nurture,1487,1480,729,135,7,4,1
+160001628073,Promotions – All Subscribers – 2025-03-11,Don't miss 20% off,,2025-03-11T12:00:00Z,Promotions – All Subscribers,14451,14378,3705,433,73,34,1
+160001675405,Product Updates – 2025-03-18,New in the platform: AI summaries,6c5697f4-5523-4eb9-82b5-8b9686cd89fc,2025-03-18T13:00:00Z,Product Updates,7091,7029,2898,308,62,4,1
+160001683517,Webinar Invitations – 2025-03-20,Save your seat – Metrics layers,3d00bb66-f177-43dc-a889-80845a0d4f5c,2025-03-20T08:00:00Z,Webinar Invitations,5969,5924,2302,557,45,4,1
+160001769405,Trial Nurture – 2025-03-18,Tip #10: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2025-03-18T11:00:00Z,Trial Nurture,1473,1464,719,121,9,5,0
+160001856003,Promotions – All Subscribers – 2025-03-19,Don't miss 30% off,,2025-03-19T11:00:00Z,Promotions – All Subscribers,14453,14331,4220,377,122,28,1
+160001901947,Trial Nurture – 2025-03-26,Tip #6: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2025-03-26T08:00:00Z,Trial Nurture,1548,1540,698,125,8,3,0
+160001964839,Promotions – All Subscribers – 2025-03-27,Flash offer – 20% off this week,,2025-03-27T08:00:00Z,Promotions – All Subscribers,14021,13858,3487,369,163,37,1
+160002037936,Product Updates – 2025-04-02,Release notes: new connectors,6c5697f4-5523-4eb9-82b5-8b9686cd89fc,2025-04-02T10:00:00Z,Product Updates,6873,6808,2573,334,65,10,1
+160002048371,Webinar Invitations – 2025-04-02,Live session: Modern data stacks,3d00bb66-f177-43dc-a889-80845a0d4f5c,2025-04-02T13:00:00Z,Webinar Invitations,5987,5927,2484,573,60,7,1
+160002129275,Trial Nurture – 2025-04-01,Tip #3: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2025-04-01T15:00:00Z,Trial Nurture,1489,1478,747,143,11,4,0
+160002139500,Promotions – All Subscribers – 2025-04-03,Upgrade today and save 15%,,2025-04-03T15:00:00Z,Promotions – All Subscribers,14162,14054,3790,415,108,40,3
+160002187149,Monthly Newsletter – 2025-04-10,April 2025: what's new in data teams,6906cade-9eb2-4715-953a-0a9573926e11,2025-04-10T10:00:00Z,Monthly Newsletter,9327,9258,3482,441,69,15,1
+160002217692,Trial Nurture – 2025-04-08,Tip #9: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2025-04-08T15:00:00Z,Trial Nurture,1474,1467,702,134,7,6,1
+160002286946,Promotions – All Subscribers – 2025-04-10,Don't miss 15% off,,2025-04-10T08:00:00Z,Promotions – All Subscribers,14880,14744,3521,424,136,42,0
+160002315124,Product Updates – 2025-04-16,Release notes: scheduled exports,6c5697f4-5523-4eb9-82b5-8b9686cd89fc,2025-04-16T12:00:00Z,Product Updates,7241,7176,2676,380,65,7,0
+160002379769,Webinar Invitations – 2025-04-17,Live session: Forecasting 101,3d00bb66-f177-43dc-a889-80845a0d4f5c,2025-04-17T09:00:00Z,Webinar Invitations,5908,5893,2447,430,15,7,0
+160002386506,Trial Nurture – 2025-04-15,Day 9: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2025-04-15T14:00:00Z,Trial Nurture,1580,1553,757,160,27,5,0
+160002431241,Promotions – All Subscribers – 2025-04-17,Last chance: 30% off annual plans,,2025-04-17T13:00:00Z,Promotions – All Subscribers,14807,14683,4341,449,124,28,5
+160002434322,Trial Nurture – 2025-04-24,Tip #4: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2025-04-24T09:00:00Z,Trial Nurture,1500,1497,713,140,3,3,1
+160002504145,Promotions – All Subscribers – 2025-04-24,Last chance: 20% off annual plans,,2025-04-24T10:00:00Z,Promotions – All Subscribers,14240,14135,4265,342,105,35,2
+160002544095,Product Updates – 2025-04-29,New in the platform: AI summaries,6c5697f4-5523-4eb9-82b5-8b9686cd89fc,2025-04-29T13:00:00Z,Product Updates,6971,6905,2557,360,66,6,2
+160002548857,Webinar Invitations – 2025-04-30,Save your seat – Modern data stacks,3d00bb66-f177-43dc-a889-80845a0d4f5c,2025-04-30T11:00:00Z,Webinar Invitations,6296,6253,2571,531,43,6,1
+160002621287,Trial Nurture – 2025-04-29,Tip #7: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2025-04-29T15:00:00Z,Trial Nurture,1567,1557,750,155,10,4,0
+160002644545,Promotions – All Subscribers – 2025-05-01,Don't miss 20% off,,2025-05-01T09:00:00Z,Promotions – All Subscribers,13908,13853,3750,395,55,45,0
+160002708684,Monthly Newsletter – 2025-05-08,The Analytics Digest – May 2025,6906cade-9eb2-4715-953a-0a9573926e11,2025-05-08T15:00:00Z,Monthly Newsletter,9816,9769,2969,439,47,19,0
+160002791826,Trial Nurture – 2025-05-06,Tip #3: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2025-05-06T08:00:00Z,Trial Nurture,1527,1513,688,136,14,6,1
+160002861727,Promotions – All Subscribers – 2025-05-08,Don't miss 15% off,,2025-05-08T11:00:00Z,Promotions – All Subscribers,14440,14334,3571,364,106,26,0
+160002888354,Product Updates – 2025-05-14,New in the platform: row-level security,6c5697f4-5523-4eb9-82b5-8b9686cd89fc,2025-05-14T08:00:00Z,Product Updates,7245,7219,2711,343,26,14,0
+160002953086,Webinar Invitations – 2025-05-14,Live session: Modern data stacks,3d00bb66-f177-43dc-a889-80845a0d4f5c,2025-05-14T15:00:00Z,Webinar Invitations,6497,6462,2651,596,35,6,3
+160002973034,Trial Nurture – 2025-05-13,Day 6: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2025-05-13T14:00:00Z,Trial Nurture,1598,1581,764,129,17,4,0
+160003010285,Promotions – All Subscribers – 2025-05-14,Upgrade today and save 30%,,2025-05-14T14:00:00Z,Promotions – All Subscribers,13974,13890,4120,419,84,42,0
+160003093388,Trial Nurture – 2025-05-22,Tip #13: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2025-05-22T11:00:00Z,Trial Nurture,1610,1592,763,136,18,5,0
+160003162434,Promotions – All Subscribers – 2025-05-20,Upgrade today and save 25%,,2025-05-20T10:00:00Z,Promotions – All Subscribers,13917,13827,3978,457,90,32,1
+160003178393,Product Updates – 2025-05-29,New in the platform: row-level security,6c5697f4-5523-4eb9-82b5-8b9686cd89fc,2025-05-29T10:00:00Z,Product Updates,7367,7297,2507,381,70,4,0
+160003239551,Webinar Invitations – 2025-05-28,Save your seat – Data quality,3d00bb66-f177-43dc-a889-80845a0d4f5c,2025-05-28T15:00:00Z,Webinar Invitations,6300,6229,2619,421,71,4,0
+160003254290,Trial Nurture – 2025-05-27,Day 11: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2025-05-27T14:00:00Z,Trial Nurture,1538,1530,734,156,8,3,0
+160003267335,Promotions – All Subscribers – 2025-05-27,Flash offer – 25% off this week,,2025-05-27T08:00:00Z,Promotions – All Subscribers,13782,13663,3800,487,119,23,3
+160003293906,Monthly Newsletter – 2025-06-03,June 2025: what's new in data teams,6906cade-9eb2-4715-953a-0a9573926e11,2025-06-03T08:00:00Z,Monthly Newsletter,10229,10132,3737,410,97,20,1
+160003312512,Trial Nurture – 2025-06-05,Tip #13: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2025-06-05T14:00:00Z,Trial Nurture,1612,1609,780,167,3,4,0
+160003359105,Promotions – All Subscribers – 2025-06-05,Flash offer – 25% off this week,,2025-06-05T12:00:00Z,Promotions – All Subscribers,14180,14047,4143,475,133,26,3
+160003434824,Product Updates – 2025-06-10,New in the platform: new connectors,6c5697f4-5523-4eb9-82b5-8b9686cd89fc,2025-06-10T10:00:00Z,Product Updates,7118,7089,2846,397,29,16,0
+160003491730,Webinar Invitations – 2025-06-12,Live session: Modern data stacks,3d00bb66-f177-43dc-a889-80845a0d4f5c,2025-06-12T12:00:00Z,Webinar Invitations,6609,6561,2778,518,48,7,1
+160003537497,Trial Nurture – 2025-06-10,Day 2: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2025-06-10T11:00:00Z,Trial Nurture,1607,1588,761,156,19,3,0
+160003611584,Promotions – All Subscribers – 2025-06-10,Upgrade today and save 15%,,2025-06-10T11:00:00Z,Promotions – All Subscribers,13665,13557,3789,372,108,34,0
+160003651213,Trial Nurture – 2025-06-18,Tip #6: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2025-06-18T12:00:00Z,Trial Nurture,1646,1629,779,156,17,5,0
+160003676953,Promotions – All Subscribers – 2025-06-17,Don't miss 20% off,,2025-06-17T15:00:00Z,Promotions – All Subscribers,14162,14056,3260,405,106,35,2
+160003686546,Product Updates – 2025-06-26,New in the platform: scheduled exports,6c5697f4-5523-4eb9-82b5-8b9686cd89fc,2025-06-26T10:00:00Z,Product Updates,7776,7726,2864,376,50,13,2
+160003749196,Webinar Invitations – 2025-06-24,Save your seat – Forecasting 101,3d00bb66-f177-43dc-a889-80845a0d4f5c,2025-06-24T15:00:00Z,Webinar Invitations,7069,7028,3207,543,41,6,0
+160003792958,Trial Nurture – 2025-06-26,Day 7: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2025-06-26T09:00:00Z,Trial Nurture,1659,1645,797,154,14,5,0
+160003847267,Promotions – All Subscribers – 2025-06-24,Last chance: 30% off annual plans,,2025-06-24T13:00:00Z,Promotions – All Subscribers,13820,13751,3799,365,69,39,0
+160003929896,Trial Nurture – 2025-07-01,Day 4: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2025-07-01T08:00:00Z,Trial Nurture,1643,1636,746,122,7,1,0
+160003938341,Promotions – All Subscribers – 2025-07-03,Upgrade today and save 25%,,2025-07-03T08:00:00Z,Promotions – All Subscribers,13353,13246,3606,386,107,22,1
+160003996391,Monthly Newsletter – 2025-07-08,The Analytics Digest – July 2025,6906cade-9eb2-4715-953a-0a9573926e11,2025-07-08T11:00:00Z,Monthly Newsletter,10800,10757,3666,417,43,20,0
+160004057680,Product Updates – 2025-07-08,New in the platform: new connectors,6c5697f4-5523-4eb9-82b5-8b9686cd89fc,2025-07-08T15:00:00Z,Product Updates,7340,7278,2991,435,62,8,0
+160004119495,Webinar Invitations – 2025-07-10,Live session: Forecasting 101,3d00bb66-f177-43dc-a889-80845a0d4f5c,2025-07-10T14:00:00Z,Webinar Invitations,6824,6758,2828,496,66,5,1
+160004127731,Trial Nurture – 2025-07-08,Day 2: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2025-07-08T12:00:00Z,Trial Nurture,1660,1643,783,148,17,8,0
+160004148362,Promotions – All Subscribers – 2025-07-10,Don't miss 15% off,,2025-07-10T15:00:00Z,Promotions – All Subscribers,13795,13707,3852,432,88,26,2
+160004222870,Trial Nurture – 2025-07-16,Tip #4: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2025-07-16T08:00:00Z,Trial Nurture,1621,1605,737,143,16,7,0
+160004289323,Promotions – All Subscribers – 2025-07-15,Flash offer – 20% off this week,,2025-07-15T14:00:00Z,Promotions – All Subscribers,13647,13536,3411,426,111,37,0
+160004348576,Product Updates – 2025-07-23,Release notes: dashboard themes,6c5697f4-5523-4eb9-82b5-8b9686cd89fc,2025-07-23T13:00:00Z,Product Updates,7533,7445,3129,402,88,8,0
+160004373177,Webinar Invitations – 2025-07-23,Save your seat – Data quality,3d00bb66-f177-43dc-a889-80845a0d4f5c,2025-07-23T13:00:00Z,Webinar Invitations,7221,7192,3088,539,29,3,1
+160004442862,Trial Nurture – 2025-07-24,Day 9: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2025-07-24T11:00:00Z,Trial Nurture,1694,1682,887,198,12,7,0
+160004469498,Promotions – All Subscribers – 2025-07-24,Upgrade today and save 20%,,2025-07-24T12:00:00Z,Promotions – All Subscribers,13105,13019,2815,465,86,20,0
+160004531684,Trial Nurture – 2025-07-29,Day 8: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2025-07-29T09:00:00Z,Trial Nurture,1731,1715,786,176,16,3,0
+160004568822,Promotions – All Subscribers – 2025-07-29,Flash offer – 30% off this week,,2025-07-29T09:00:00Z,Promotions – All Subscribers,12859,12728,3481,417,131,28,1
+160004609854,Monthly Newsletter – 2025-08-06,August 2025: what's new in data teams,6906cade-9eb2-4715-953a-0a9573926e11,2025-08-06T09:00:00Z,Monthly Newsletter,10890,10794,3896,429,96,37,1
+160004674395,Product Updates – 2025-08-07,New in the platform: dashboard themes,6c5697f4-5523-4eb9-82b5-8b9686cd89fc,2025-08-07T15:00:00Z,Product Updates,7848,7763,2913,330,85,1,0
+160004690516,Webinar Invitations – 2025-08-07,Save your seat – Metrics layers,3d00bb66-f177-43dc-a889-80845a0d4f5c,2025-08-07T11:00:00Z,Webinar Invitations,6984,6939,2762,528,45,4,0
+160004743405,Trial Nurture – 2025-08-05,Day 4: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2025-08-05T12:00:00Z,Trial Nurture,1629,1618,721,120,11,0,0
+160004756408,Promotions – All Subscribers – 2025-08-07,Last chance: 25% off annual plans,,2025-08-07T08:00:00Z,Promotions – All Subscribers,12831,12757,3219,342,74,28,2
+160004836592,Trial Nurture – 2025-08-12,Day 3: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2025-08-12T10:00:00Z,Trial Nurture,1632,1606,800,178,26,2,0
+160004893218,Promotions – All Subscribers – 2025-08-14,Upgrade today and save 30%,,2025-08-14T12:00:00Z,Promotions – All Subscribers,12866,12719,3489,342,147,30,0
+160004907377,Product Updates – 2025-08-21,New in the platform: row-level security,6c5697f4-5523-4eb9-82b5-8b9686cd89fc,2025-08-21T11:00:00Z,Product Updates,7622,7557,2647,357,65,5,1
+160004947634,Webinar Invitations – 2025-08-20,Save your seat – Metrics layers,3d00bb66-f177-43dc-a889-80845a0d4f5c,2025-08-20T14:00:00Z,Webinar Invitations,7571,7496,2663,514,75,14,0
+160004977800,Trial Nurture – 2025-08-20,Day 9: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2025-08-20T12:00:00Z,Trial Nurture,1664,1651,871,135,13,6,0
+160005045876,Promotions – All Subscribers – 2025-08-21,Don't miss 30% off,,2025-08-21T13:00:00Z,Promotions – All Subscribers,13352,13273,3562,434,79,34,1
+160005065352,Trial Nurture – 2025-08-28,Day 5: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2025-08-28T09:00:00Z,Trial Nurture,1773,1762,742,191,11,6,0
+160005091233,Promotions – All Subscribers – 2025-08-28,Flash offer – 15% off this week,,2025-08-28T11:00:00Z,Promotions – All Subscribers,13024,12944,3660,354,80,21,1
+160005114255,Monthly Newsletter – 2025-09-02,The Analytics Digest – September 2025,6906cade-9eb2-4715-953a-0a9573926e11,2025-09-02T08:00:00Z,Monthly Newsletter,10507,10454,3518,462,53,18,2
+160005135524,Product Updates – 2025-09-02,New in the platform: row-level security,6c5697f4-5523-4eb9-82b5-8b9686cd89fc,2025-09-02T09:00:00Z,Product Updates,7637,7560,2994,389,77,8,0
+160005201796,Webinar Invitations – 2025-09-03,Live session: Forecasting 101,3d00bb66-f177-43dc-a889-80845a0d4f5c,2025-09-03T10:00:00Z,Webinar Invitations,7640,7561,3671,528,79,5,1
+160005230025,Trial Nurture – 2025-09-04,Tip #8: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2025-09-04T11:00:00Z,Trial Nurture,1660,1651,830,167,9,3,0
+160005249100,Promotions – All Subscribers – 2025-09-04,Last chance: 20% off annual plans,,2025-09-04T11:00:00Z,Promotions – All Subscribers,13474,13350,3205,513,124,26,1
+160005277582,Trial Nurture – 2025-09-09,Tip #13: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2025-09-09T13:00:00Z,Trial Nurture,1759,1749,915,168,10,4,0
+160005346724,Promotions – All Subscribers – 2025-09-10,Last chance: 30% off annual plans,,2025-09-10T14:00:00Z,Promotions – All Subscribers,12387,12267,3434,352,120,37,0
+160005397553,Product Updates – 2025-09-18,Release notes: dashboard themes,6c5697f4-5523-4eb9-82b5-8b9686cd89fc,2025-09-18T12:00:00Z,Product Updates,8315,8223,3250,424,92,7,1
+160005416890,Webinar Invitations – 2025-09-16,Save your seat – Modern data stacks,3d00bb66-f177-43dc-a889-80845a0d4f5c,2025-09-16T15:00:00Z,Webinar Invitations,7388,7330,3181,546,58,6,0
+160005490115,Trial Nurture – 2025-09-18,Day 5: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2025-09-18T10:00:00Z,Trial Nurture,1804,1801,960,170,3,3,0
+160005553381,Promotions – All Subscribers – 2025-09-17,Upgrade today and save 30%,,2025-09-17T12:00:00Z,Promotions – All Subscribers,12346,12220,3183,386,126,32,1
+160005625151,Trial Nurture – 2025-09-25,Day 4: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2025-09-25T11:00:00Z,Trial Nurture,1771,1757,883,139,14,5,0
+160005670079,Promotions – All Subscribers – 2025-09-24,Upgrade today and save 25%,,2025-09-24T11:00:00Z,Promotions – All Subscribers,12725,12614,3212,423,111,37,2
+160005673439,Product Updates – 2025-09-30,Release notes: new connectors,6c5697f4-5523-4eb9-82b5-8b9686cd89fc,2025-09-30T12:00:00Z,Product Updates,8353,8283,3035,480,70,11,0
+160005722704,Webinar Invitations – 2025-09-30,Live session: Metrics layers,3d00bb66-f177-43dc-a889-80845a0d4f5c,2025-09-30T09:00:00Z,Webinar Invitations,7670,7597,2974,647,73,8,0
+160005762642,Trial Nurture – 2025-09-30,Day 9: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2025-09-30T13:00:00Z,Trial Nurture,1703,1689,685,182,14,2,0
+160005787329,Promotions – All Subscribers – 2025-10-02,Flash offer – 20% off this week,,2025-10-02T09:00:00Z,Promotions – All Subscribers,12239,12139,3452,389,100,28,0
+160005843958,Monthly Newsletter – 2025-10-09,The Analytics Digest – October 2025,6906cade-9eb2-4715-953a-0a9573926e11,2025-10-09T15:00:00Z,Monthly Newsletter,11660,11608,4186,433,52,13,3
+160005886579,Trial Nurture – 2025-10-07,Tip #7: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2025-10-07T14:00:00Z,Trial Nurture,1822,1813,868,174,9,2,0
+160005976123,Promotions – All Subscribers – 2025-10-09,Don't miss 30% off,,2025-10-09T10:00:00Z,Promotions – All Subscribers,12633,12542,3064,343,91,22,1
+160005996658,Product Updates – 2025-10-15,New in the platform: AI summaries,6c5697f4-5523-4eb9-82b5-8b9686cd89fc,2025-10-15T10:00:00Z,Product Updates,8317,8263,2743,369,54,7,0
+160006038012,Webinar Invitations – 2025-10-14,Save your seat – Data quality,3d00bb66-f177-43dc-a889-80845a0d4f5c,2025-10-14T14:00:00Z,Webinar Invitations,7833,7782,3150,593,51,6,0
+160006085764,Trial Nurture – 2025-10-15,Day 7: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2025-10-15T13:00:00Z,Trial Nurture,1738,1728,827,191,10,3,1
+160006115676,Promotions – All Subscribers – 2025-10-15,Flash offer – 15% off this week,,2025-10-15T08:00:00Z,Promotions – All Subscribers,12564,12438,3091,394,126,22,1
+160006196020,Trial Nurture – 2025-10-22,Day 3: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2025-10-22T09:00:00Z,Trial Nurture,1794,1785,906,180,9,4,0
+160006223988,Promotions – All Subscribers – 2025-10-22,Last chance: 15% off annual plans,,2025-10-22T10:00:00Z,Promotions – All Subscribers,12234,12180,3105,403,54,23,2
+160006231500,Product Updates – 2025-10-30,Release notes: new connectors,6c5697f4-5523-4eb9-82b5-8b9686cd89fc,2025-10-30T12:00:00Z,Product Updates,8331,8255,2839,370,76,16,2
+160006267059,Webinar Invitations – 2025-10-30,Save your seat – Modern data stacks,3d00bb66-f177-43dc-a889-80845a0d4f5c,2025-10-30T09:00:00Z,Webinar Invitations,8162,8082,3390,670,80,3,0
+160006345140,Trial Nurture – 2025-10-29,Tip #13: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2025-10-29T12:00:00Z,Trial Nurture,1737,1725,895,141,12,2,2
+160006347647,Promotions – All Subscribers – 2025-10-29,Don't miss 25% off,,2025-10-29T09:00:00Z,Promotions – All Subscribers,12648,12546,3501,406,102,26,0
+160006420139,Monthly Newsletter – 2025-11-05,November 2025: what's new in data teams,6906cade-9eb2-4715-953a-0a9573926e11,2025-11-05T13:00:00Z,Monthly Newsletter,11749,11678,3941,527,71,24,1
+160006432659,Trial Nurture – 2025-11-05,Tip #2: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2025-11-05T13:00:00Z,Trial Nurture,1760,1743,743,166,17,5,1
+160006469177,Promotions – All Subscribers – 2025-11-05,Don't miss 30% off,,2025-11-05T08:00:00Z,Promotions – All Subscribers,12302,12151,3519,375,151,32,1
+160006516902,Product Updates – 2025-11-12,New in the platform: row-level security,6c5697f4-5523-4eb9-82b5-8b9686cd89fc,2025-11-12T08:00:00Z,Product Updates,8451,8412,3224,397,39,11,0
+160006590478,Webinar Invitations – 2025-11-11,Live session: Metrics layers,3d00bb66-f177-43dc-a889-80845a0d4f5c,2025-11-11T14:00:00Z,Webinar Invitations,8170,8098,3670,770,72,11,0
+160006641631,Trial Nurture – 2025-11-13,Day 12: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2025-11-13T15:00:00Z,Trial Nurture,1762,1755,848,185,7,5,0
+160006696871,Promotions – All Subscribers – 2025-11-12,Last chance: 25% off annual plans,,2025-11-12T08:00:00Z,Promotions – All Subscribers,12465,12372,3218,378,93,35,1
+160006759898,Trial Nurture – 2025-11-18,Day 7: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2025-11-18T09:00:00Z,Trial Nurture,1870,1856,829,154,14,4,0
+160006787228,Promotions – All Subscribers – 2025-11-20,Flash offer – 25% off this week,,2025-11-20T09:00:00Z,Promotions – All Subscribers,12610,12553,3385,400,57,46,0
+160006824897,Product Updates – 2025-11-25,Release notes: scheduled exports,6c5697f4-5523-4eb9-82b5-8b9686cd89fc,2025-11-25T14:00:00Z,Product Updates,8198,8166,3167,467,32,13,2
+160006856519,Webinar Invitations – 2025-11-26,Live session: Data quality,3d00bb66-f177-43dc-a889-80845a0d4f5c,2025-11-26T08:00:00Z,Webinar Invitations,8051,7971,3347,655,80,11,0
+160006938689,Trial Nurture – 2025-11-25,Tip #13: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2025-11-25T10:00:00Z,Trial Nurture,1800,1783,843,137,17,3,0
+160006987586,Promotions – All Subscribers – 2025-11-27,Upgrade today and save 15%,,2025-11-27T14:00:00Z,Promotions – All Subscribers,12331,12243,3078,400,88,27,0
+160007062960,Monthly Newsletter – 2025-12-03,December 2025: what's new in data teams,6906cade-9eb2-4715-953a-0a9573926e11,2025-12-03T08:00:00Z,Monthly Newsletter,12101,11990,3846,523,111,22,0
+160007115009,Trial Nurture – 2025-12-02,Tip #12: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2025-12-02T12:00:00Z,Trial Nurture,1825,1807,776,142,18,3,0
+160007155981,Promotions – All Subscribers – 2025-12-04,Upgrade today and save 20%,,2025-12-04T11:00:00Z,Promotions – All Subscribers,12232,12160,3302,483,72,29,1
+160007237123,Product Updates – 2025-12-10,Release notes: dashboard themes,6c5697f4-5523-4eb9-82b5-8b9686cd89fc,2025-12-10T11:00:00Z,Product Updates,8905,8823,3133,438,82,17,1
+160007283227,Webinar Invitations – 2025-12-10,Save your seat – Data quality,3d00bb66-f177-43dc-a889-80845a0d4f5c,2025-12-10T09:00:00Z,Webinar Invitations,8543,8495,3724,746,48,16,2
+160007331565,Trial Nurture – 2025-12-09,Day 12: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2025-12-09T09:00:00Z,Trial Nurture,1892,1881,870,139,11,3,0
+160007355082,Promotions – All Subscribers – 2025-12-11,Don't miss 15% off,,2025-12-11T09:00:00Z,Promotions – All Subscribers,12116,12012,3589,305,104,26,1
+160007397453,Trial Nurture – 2025-12-17,Tip #8: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2025-12-17T10:00:00Z,Trial Nurture,1875,1867,845,181,8,7,0
+160007457132,Promotions – All Subscribers – 2025-12-18,Upgrade today and save 30%,,2025-12-18T14:00:00Z,Promotions – All Subscribers,11650,11580,3394,362,70,24,2
+160007538370,Product Updates – 2025-12-24,Release notes: new connectors,6c5697f4-5523-4eb9-82b5-8b9686cd89fc,2025-12-24T14:00:00Z,Product Updates,8680,8581,3253,377,99,15,0
+160007555017,Webinar Invitations – 2025-12-23,Save your seat – Modern data stacks,3d00bb66-f177-43dc-a889-80845a0d4f5c,2025-12-23T08:00:00Z,Webinar Invitations,8597,8559,3116,603,38,8,1
+160007602892,Trial Nurture – 2025-12-25,Day 7: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2025-12-25T12:00:00Z,Trial Nurture,1814,1802,909,185,12,5,0
+160007620680,Promotions – All Subscribers – 2025-12-23,Don't miss 25% off,,2025-12-23T12:00:00Z,Promotions – All Subscribers,12028,11915,3525,326,113,24,1
+160007642798,Trial Nurture – 2025-12-30,Tip #10: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2025-12-30T11:00:00Z,Trial Nurture,1957,1940,879,175,17,7,0
+160007709465,Promotions – All Subscribers – 2025-12-31,Flash offer – 15% off this week,,2025-12-31T09:00:00Z,Promotions – All Subscribers,12216,12109,3127,403,107,25,0
+160007724521,Monthly Newsletter – 2026-01-06,January 2026: what's new in data teams,6906cade-9eb2-4715-953a-0a9573926e11,2026-01-06T08:00:00Z,Monthly Newsletter,12370,12331,3900,560,39,20,1
+160007730309,Product Updates – 2026-01-06,Release notes: row-level security,3d7b05d6-880b-4d75-8ec3-950fc0e26313,2026-01-06T10:00:00Z,Product Updates,8483,8446,3194,362,37,8,1
+160007815100,Webinar Invitations – 2026-01-07,Save your seat – Self-serve BI,3d00bb66-f177-43dc-a889-80845a0d4f5c,2026-01-07T11:00:00Z,Webinar Invitations,8775,8674,3738,738,101,11,1
+160007896507,Trial Nurture – 2026-01-08,Tip #10: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2026-01-08T11:00:00Z,Trial Nurture,1898,1889,820,146,9,5,0
+160007917097,Promotions – All Subscribers – 2026-01-06,Don't miss 20% off,,2026-01-06T12:00:00Z,Promotions – All Subscribers,11950,11888,2543,260,62,58,5
+160007942531,Promotions – All Subscribers – 2026-01-08,Don't miss 30% off,,2026-01-08T12:00:00Z,Promotions – All Subscribers,11642,11586,2480,222,56,53,1
+160007976686,Trial Nurture – 2026-01-14,Day 6: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2026-01-14T11:00:00Z,Trial Nurture,1921,1901,879,196,20,2,0
+160008024412,Promotions – All Subscribers – 2026-01-13,Last chance: 25% off annual plans,,2026-01-13T10:00:00Z,Promotions – All Subscribers,11630,11509,2317,234,121,71,3
+160008092122,Promotions – All Subscribers – 2026-01-15,Flash offer – 25% off this week,,2026-01-15T09:00:00Z,Promotions – All Subscribers,11268,11183,2581,242,85,73,1
+160008143168,Product Updates – 2026-01-20,New in the platform: new connectors,3d7b05d6-880b-4d75-8ec3-950fc0e26313,2026-01-20T10:00:00Z,Product Updates,9032,8944,3177,494,88,9,0
+160008147190,Webinar Invitations – 2026-01-22,Live session: Self-serve BI,3d00bb66-f177-43dc-a889-80845a0d4f5c,2026-01-22T09:00:00Z,Webinar Invitations,8735,8646,3814,755,89,9,1
+160008236035,Trial Nurture – 2026-01-21,Day 8: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2026-01-21T13:00:00Z,Trial Nurture,1845,1838,888,149,7,1,1
+160008259794,Promotions – All Subscribers – 2026-01-20,Upgrade today and save 25%,,2026-01-20T14:00:00Z,Promotions – All Subscribers,11650,11597,2514,214,53,52,2
+160008304427,Promotions – All Subscribers – 2026-01-22,Don't miss 25% off,,2026-01-22T14:00:00Z,Promotions – All Subscribers,11173,11104,2514,221,69,58,3
+160008348399,Trial Nurture – 2026-01-29,Tip #11: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2026-01-29T15:00:00Z,Trial Nurture,1966,1958,1085,194,8,8,2
+160008383978,Promotions – All Subscribers – 2026-01-27,Upgrade today and save 25%,,2026-01-27T10:00:00Z,Promotions – All Subscribers,11499,11357,2387,210,142,74,4
+160008399180,Promotions – All Subscribers – 2026-01-29,Don't miss 20% off,,2026-01-29T08:00:00Z,Promotions – All Subscribers,10929,10832,2456,216,97,49,1
+160008476489,Monthly Newsletter – 2026-02-03,The Analytics Digest – February 2026,6906cade-9eb2-4715-953a-0a9573926e11,2026-02-03T12:00:00Z,Monthly Newsletter,12134,12078,4019,407,56,30,0
+160008510872,Product Updates – 2026-02-05,New in the platform: dashboard themes,3d7b05d6-880b-4d75-8ec3-950fc0e26313,2026-02-05T15:00:00Z,Product Updates,8780,8728,3629,465,52,10,0
+160008574092,Webinar Invitations – 2026-02-04,Live session: Data quality,3d00bb66-f177-43dc-a889-80845a0d4f5c,2026-02-04T15:00:00Z,Webinar Invitations,8708,8648,3150,745,60,9,0
+160008625955,Trial Nurture – 2026-02-05,Tip #10: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2026-02-05T15:00:00Z,Trial Nurture,1909,1886,868,135,23,4,0
+160008691179,Promotions – All Subscribers – 2026-02-03,Flash offer – 15% off this week,,2026-02-03T09:00:00Z,Promotions – All Subscribers,10874,10821,2281,218,53,58,3
+160008711615,Promotions – All Subscribers – 2026-02-05,Don't miss 15% off,,2026-02-05T09:00:00Z,Promotions – All Subscribers,11258,11201,2862,238,57,65,4
+160008770960,Trial Nurture – 2026-02-12,Day 5: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2026-02-12T13:00:00Z,Trial Nurture,1890,1865,926,177,25,6,0
+160008791712,Promotions – All Subscribers – 2026-02-10,Last chance: 30% off annual plans,,2026-02-10T11:00:00Z,Promotions – All Subscribers,11131,11038,2326,250,93,61,2
+160008870124,Promotions – All Subscribers – 2026-02-12,Flash offer – 15% off this week,,2026-02-12T15:00:00Z,Promotions – All Subscribers,11275,11197,2469,255,78,53,1
+160008902454,Product Updates – 2026-02-18,Release notes: new connectors,3d7b05d6-880b-4d75-8ec3-950fc0e26313,2026-02-18T13:00:00Z,Product Updates,9021,8981,3550,507,40,8,2
+160008982458,Webinar Invitations – 2026-02-18,Live session: Modern data stacks,3d00bb66-f177-43dc-a889-80845a0d4f5c,2026-02-18T12:00:00Z,Webinar Invitations,9202,9156,3783,661,46,3,0
+160009058903,Trial Nurture – 2026-02-18,Day 8: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2026-02-18T08:00:00Z,Trial Nurture,2028,2013,973,187,15,5,0
+160009123573,Promotions – All Subscribers – 2026-02-17,Last chance: 30% off annual plans,,2026-02-17T08:00:00Z,Promotions – All Subscribers,10389,10297,2006,203,92,66,4
+160009167709,Promotions – All Subscribers – 2026-02-19,Flash offer – 30% off this week,,2026-02-19T12:00:00Z,Promotions – All Subscribers,10834,10775,2151,207,59,57,4
+160009238935,Trial Nurture – 2026-02-24,Day 8: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2026-02-24T08:00:00Z,Trial Nurture,2044,2028,988,214,16,4,0
+160009247430,Promotions – All Subscribers – 2026-02-24,Flash offer – 25% off this week,,2026-02-24T09:00:00Z,Promotions – All Subscribers,10399,10280,2346,177,119,52,5
+160009336113,Promotions – All Subscribers – 2026-02-26,Don't miss 20% off,,2026-02-26T10:00:00Z,Promotions – All Subscribers,10301,10242,2207,232,59,58,3
+160009358872,Monthly Newsletter – 2026-03-04,The Analytics Digest – March 2026,6906cade-9eb2-4715-953a-0a9573926e11,2026-03-04T13:00:00Z,Monthly Newsletter,12679,12573,3892,486,106,23,2
+160009402179,Product Updates – 2026-03-05,Release notes: scheduled exports,3d7b05d6-880b-4d75-8ec3-950fc0e26313,2026-03-05T11:00:00Z,Product Updates,9221,9140,3700,498,81,12,0
+160009457369,Webinar Invitations – 2026-03-04,Live session: Data quality,3d00bb66-f177-43dc-a889-80845a0d4f5c,2026-03-04T11:00:00Z,Webinar Invitations,9051,8995,3286,560,56,11,0
+160009527583,Trial Nurture – 2026-03-04,Tip #11: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2026-03-04T09:00:00Z,Trial Nurture,2032,2009,912,179,23,2,0
+160009614779,Promotions – All Subscribers – 2026-03-03,Last chance: 30% off annual plans,,2026-03-03T13:00:00Z,Promotions – All Subscribers,10351,10291,2125,188,60,74,3
+160009692797,Promotions – All Subscribers – 2026-03-05,Flash offer – 20% off this week,,2026-03-05T08:00:00Z,Promotions – All Subscribers,10177,10114,2321,207,63,59,3
+160009744200,Trial Nurture – 2026-03-12,Tip #6: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2026-03-12T14:00:00Z,Trial Nurture,2028,2015,970,183,13,2,0
+160009763595,Promotions – All Subscribers – 2026-03-10,Flash offer – 20% off this week,,2026-03-10T08:00:00Z,Promotions – All Subscribers,9950,9895,2449,182,55,71,1
+160009809848,Promotions – All Subscribers – 2026-03-12,Don't miss 25% off,,2026-03-12T09:00:00Z,Promotions – All Subscribers,10204,10113,2297,197,91,71,4
+160009895414,Product Updates – 2026-03-19,Release notes: new connectors,3d7b05d6-880b-4d75-8ec3-950fc0e26313,2026-03-19T10:00:00Z,Product Updates,9451,9346,3433,398,105,11,0
+160009966977,Webinar Invitations – 2026-03-19,Live session: Forecasting 101,3d00bb66-f177-43dc-a889-80845a0d4f5c,2026-03-19T13:00:00Z,Webinar Invitations,9347,9278,3949,649,69,5,1
+160009974847,Trial Nurture – 2026-03-17,Tip #10: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2026-03-17T09:00:00Z,Trial Nurture,2065,2040,991,177,25,3,1
+160009976642,Promotions – All Subscribers – 2026-03-17,Flash offer – 20% off this week,,2026-03-17T09:00:00Z,Promotions – All Subscribers,9756,9692,1874,204,64,61,6
+160010008526,Promotions – All Subscribers – 2026-03-19,Don't miss 20% off,,2026-03-19T08:00:00Z,Promotions – All Subscribers,9636,9566,1821,150,70,58,1
+160010049618,Trial Nurture – 2026-03-25,Day 11: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2026-03-25T08:00:00Z,Trial Nurture,1953,1939,903,185,14,7,0
+160010102073,Promotions – All Subscribers – 2026-03-24,Flash offer – 20% off this week,,2026-03-24T11:00:00Z,Promotions – All Subscribers,10119,10054,2135,164,65,56,1
+160010127890,Promotions – All Subscribers – 2026-03-26,Upgrade today and save 15%,,2026-03-26T12:00:00Z,Promotions – All Subscribers,9754,9721,1920,198,33,53,4
+160010141231,Product Updates – 2026-04-01,Release notes: scheduled exports,3d7b05d6-880b-4d75-8ec3-950fc0e26313,2026-04-01T13:00:00Z,Product Updates,9051,8976,3565,362,75,13,1
+160010153508,Webinar Invitations – 2026-04-02,Live session: Data quality,3d00bb66-f177-43dc-a889-80845a0d4f5c,2026-04-02T09:00:00Z,Webinar Invitations,9527,9487,3833,566,40,7,1
+160010166556,Trial Nurture – 2026-04-02,Tip #12: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2026-04-02T08:00:00Z,Trial Nurture,2030,2008,947,186,22,3,1
+160010221138,Promotions – All Subscribers – 2026-03-31,Upgrade today and save 30%,,2026-03-31T13:00:00Z,Promotions – All Subscribers,9932,9852,2256,160,80,56,3
+160010263540,Promotions – All Subscribers – 2026-04-02,Flash offer – 15% off this week,,2026-04-02T10:00:00Z,Promotions – All Subscribers,9692,9660,1960,164,32,64,3
+160010301107,Monthly Newsletter – 2026-04-08,The Analytics Digest – April 2026,6906cade-9eb2-4715-953a-0a9573926e11,2026-04-08T11:00:00Z,Monthly Newsletter,12730,12670,4184,530,60,18,1
+160010380365,Trial Nurture – 2026-04-07,Day 3: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2026-04-07T10:00:00Z,Trial Nurture,2036,2018,1108,184,18,4,0
+160010463439,Promotions – All Subscribers – 2026-04-07,Upgrade today and save 20%,,2026-04-07T15:00:00Z,Promotions – All Subscribers,9744,9650,1856,177,94,64,2
+160010542916,Promotions – All Subscribers – 2026-04-09,Last chance: 15% off annual plans,,2026-04-09T12:00:00Z,Promotions – All Subscribers,9527,9443,1851,164,84,64,2
+160010599771,Product Updates – 2026-04-15,New in the platform: dashboard themes,3d7b05d6-880b-4d75-8ec3-950fc0e26313,2026-04-15T13:00:00Z,Product Updates,9386,9352,3503,478,34,9,1
+160010609001,Webinar Invitations – 2026-04-14,Save your seat – Self-serve BI,3d00bb66-f177-43dc-a889-80845a0d4f5c,2026-04-14T15:00:00Z,Webinar Invitations,10026,9987,4263,740,39,13,1
+160010685131,Trial Nurture – 2026-04-16,Day 11: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2026-04-16T15:00:00Z,Trial Nurture,1989,1968,960,204,21,8,0
+160010757795,Promotions – All Subscribers – 2026-04-14,Flash offer – 15% off this week,,2026-04-14T12:00:00Z,Promotions – All Subscribers,9550,9440,1976,183,110,68,2
+160010763706,Promotions – All Subscribers – 2026-04-16,Last chance: 20% off annual plans,,2026-04-16T10:00:00Z,Promotions – All Subscribers,9579,9490,2091,177,89,77,1
+160010841534,Trial Nurture – 2026-04-22,Day 12: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2026-04-22T09:00:00Z,Trial Nurture,1976,1955,828,174,21,7,0
+160010868227,Promotions – All Subscribers – 2026-04-21,Flash offer – 30% off this week,,2026-04-21T11:00:00Z,Promotions – All Subscribers,9370,9283,2042,169,87,48,3
+160010899526,Promotions – All Subscribers – 2026-04-23,Upgrade today and save 30%,,2026-04-23T09:00:00Z,Promotions – All Subscribers,9197,9095,1941,153,102,62,2
+160010902439,Product Updates – 2026-04-28,Release notes: dashboard themes,3d7b05d6-880b-4d75-8ec3-950fc0e26313,2026-04-28T10:00:00Z,Product Updates,9544,9439,3896,490,105,5,1
+160010978643,Webinar Invitations – 2026-04-29,Save your seat – Modern data stacks,3d00bb66-f177-43dc-a889-80845a0d4f5c,2026-04-29T11:00:00Z,Webinar Invitations,9591,9539,3914,583,52,9,2
+160011050052,Trial Nurture – 2026-04-28,Tip #11: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2026-04-28T13:00:00Z,Trial Nurture,2118,2111,931,225,7,2,0
+160011110322,Promotions – All Subscribers – 2026-04-28,Last chance: 30% off annual plans,,2026-04-28T09:00:00Z,Promotions – All Subscribers,8816,8709,1906,137,107,77,1
+160011127079,Promotions – All Subscribers – 2026-04-30,Don't miss 30% off,,2026-04-30T08:00:00Z,Promotions – All Subscribers,8787,8700,1710,126,87,47,4
+160011211059,Monthly Newsletter – 2026-05-06,May 2026: what's new in data teams,6906cade-9eb2-4715-953a-0a9573926e11,2026-05-06T13:00:00Z,Monthly Newsletter,12804,12702,3937,427,102,25,2
+160011298433,Trial Nurture – 2026-05-05,Tip #5: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2026-05-05T12:00:00Z,Trial Nurture,2038,2019,918,163,19,5,1
+160011314697,Promotions – All Subscribers – 2026-05-05,Don't miss 25% off,,2026-05-05T14:00:00Z,Promotions – All Subscribers,8670,8623,1840,196,47,76,3
+160011372447,Promotions – All Subscribers – 2026-05-07,Flash offer – 15% off this week,,2026-05-07T08:00:00Z,Promotions – All Subscribers,8588,8549,1866,115,39,62,3
+160011389258,Product Updates – 2026-05-12,Release notes: row-level security,3d7b05d6-880b-4d75-8ec3-950fc0e26313,2026-05-12T08:00:00Z,Product Updates,9652,9564,3822,440,88,14,0
+160011440158,Webinar Invitations – 2026-05-13,Live session: Self-serve BI,3d00bb66-f177-43dc-a889-80845a0d4f5c,2026-05-13T12:00:00Z,Webinar Invitations,9772,9664,3998,533,108,17,0
+160011516132,Trial Nurture – 2026-05-13,Day 9: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2026-05-13T08:00:00Z,Trial Nurture,2057,2047,981,217,10,7,0
+160011605782,Promotions – All Subscribers – 2026-05-12,Flash offer – 20% off this week,,2026-05-12T14:00:00Z,Promotions – All Subscribers,8384,8348,1983,135,36,36,4
+160011687685,Promotions – All Subscribers – 2026-05-14,Last chance: 15% off annual plans,,2026-05-14T10:00:00Z,Promotions – All Subscribers,8354,8317,1878,144,37,61,2
+160011769614,Trial Nurture – 2026-05-21,Tip #3: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2026-05-21T08:00:00Z,Trial Nurture,2011,1992,1074,188,19,3,0
+160011831619,Promotions – All Subscribers – 2026-05-19,Flash offer – 25% off this week,,2026-05-19T12:00:00Z,Promotions – All Subscribers,8400,8332,1656,146,68,52,2
+160011853563,Promotions – All Subscribers – 2026-05-21,Flash offer – 15% off this week,,2026-05-21T12:00:00Z,Promotions – All Subscribers,8666,8611,2104,159,55,56,5
+160011926186,Product Updates – 2026-05-28,New in the platform: new connectors,3d7b05d6-880b-4d75-8ec3-950fc0e26313,2026-05-28T09:00:00Z,Product Updates,9508,9454,3554,541,54,16,0
+160011959067,Webinar Invitations – 2026-05-26,Save your seat – Forecasting 101,3d00bb66-f177-43dc-a889-80845a0d4f5c,2026-05-26T08:00:00Z,Webinar Invitations,10195,10118,4373,719,77,9,0
+160011973407,Trial Nurture – 2026-05-27,Day 8: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2026-05-27T11:00:00Z,Trial Nurture,2145,2124,915,171,21,2,0
+160012059649,Promotions – All Subscribers – 2026-05-26,Flash offer – 30% off this week,,2026-05-26T08:00:00Z,Promotions – All Subscribers,8514,8458,1818,125,56,59,1
+160012063068,Promotions – All Subscribers – 2026-05-28,Last chance: 25% off annual plans,,2026-05-28T14:00:00Z,Promotions – All Subscribers,8375,8350,1671,148,25,74,2
+160012144885,Monthly Newsletter – 2026-06-02,June 2026: what's new in data teams,6906cade-9eb2-4715-953a-0a9573926e11,2026-06-02T12:00:00Z,Monthly Newsletter,13287,13175,4497,499,112,27,0
+160012173835,Trial Nurture – 2026-06-02,Day 6: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2026-06-02T10:00:00Z,Trial Nurture,2164,2147,1129,187,17,2,0
+160012221048,Promotions – All Subscribers – 2026-06-02,Flash offer – 15% off this week,,2026-06-02T10:00:00Z,Promotions – All Subscribers,8612,8557,1836,170,55,48,0
+160012252411,Promotions – All Subscribers – 2026-06-04,Don't miss 15% off,,2026-06-04T15:00:00Z,Promotions – All Subscribers,8362,8282,1881,128,80,68,4
+160012312690,Product Updates – 2026-06-10,New in the platform: row-level security,3d7b05d6-880b-4d75-8ec3-950fc0e26313,2026-06-10T08:00:00Z,Product Updates,9446,9390,3413,402,56,12,2
+160012362389,Webinar Invitations – 2026-06-11,Live session: Metrics layers,3d00bb66-f177-43dc-a889-80845a0d4f5c,2026-06-11T12:00:00Z,Webinar Invitations,9864,9808,4074,678,56,8,0
+160012438955,Trial Nurture – 2026-06-09,Day 10: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2026-06-09T14:00:00Z,Trial Nurture,2113,2100,991,228,13,3,0
+160012516956,Promotions – All Subscribers – 2026-06-09,Don't miss 25% off,,2026-06-09T14:00:00Z,Promotions – All Subscribers,8001,7973,1733,153,28,42,1
+160012550709,Promotions – All Subscribers – 2026-06-11,Upgrade today and save 25%,,2026-06-11T15:00:00Z,Promotions – All Subscribers,8160,8088,1603,166,72,54,3
+160012579952,Trial Nurture – 2026-06-16,Day 12: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2026-06-16T09:00:00Z,Trial Nurture,2054,2037,945,237,17,7,0
+160012629404,Promotions – All Subscribers – 2026-06-16,Upgrade today and save 30%,,2026-06-16T09:00:00Z,Promotions – All Subscribers,7753,7690,1559,157,63,61,1
+160012648387,Promotions – All Subscribers – 2026-06-18,Flash offer – 30% off this week,,2026-06-18T12:00:00Z,Promotions – All Subscribers,7745,7691,1646,131,54,48,1
+160012738246,Product Updates – 2026-06-23,New in the platform: scheduled exports,3d7b05d6-880b-4d75-8ec3-950fc0e26313,2026-06-23T08:00:00Z,Product Updates,9831,9778,3705,511,53,7,0
+160012782919,Webinar Invitations – 2026-06-25,Save your seat – Forecasting 101,3d00bb66-f177-43dc-a889-80845a0d4f5c,2026-06-25T15:00:00Z,Webinar Invitations,10290,10175,4232,743,115,14,1
+160012831387,Trial Nurture – 2026-06-24,Day 4: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2026-06-24T11:00:00Z,Trial Nurture,2105,2101,932,235,4,6,0
+160012895646,Promotions – All Subscribers – 2026-06-23,Upgrade today and save 15%,,2026-06-23T15:00:00Z,Promotions – All Subscribers,7977,7916,1856,100,61,68,2
+160012979871,Promotions – All Subscribers – 2026-06-25,Don't miss 25% off,,2026-06-25T14:00:00Z,Promotions – All Subscribers,7828,7802,1531,124,26,45,4
+160013065383,Trial Nurture – 2026-07-02,Tip #6: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2026-07-02T15:00:00Z,Trial Nurture,2204,2186,941,206,18,5,0
+160013137017,Promotions – All Subscribers – 2026-06-30,Don't miss 25% off,,2026-06-30T09:00:00Z,Promotions – All Subscribers,7952,7873,1928,157,79,58,2
+160013224846,Promotions – All Subscribers – 2026-07-02,Upgrade today and save 20%,,2026-07-02T10:00:00Z,Promotions – All Subscribers,7635,7573,1670,117,62,46,2
+160013234412,Monthly Newsletter – 2026-07-09,July 2026: what's new in data teams,6906cade-9eb2-4715-953a-0a9573926e11,2026-07-09T12:00:00Z,Monthly Newsletter,13759,13668,4911,624,91,23,2
+160013302019,Product Updates – 2026-07-09,New in the platform: scheduled exports,3d7b05d6-880b-4d75-8ec3-950fc0e26313,2026-07-09T10:00:00Z,Product Updates,9953,9884,4215,428,69,16,1
+160013334645,Webinar Invitations – 2026-07-07,Live session: Self-serve BI,3d00bb66-f177-43dc-a889-80845a0d4f5c,2026-07-07T08:00:00Z,Webinar Invitations,10890,10843,4213,1114,47,17,4
+160013375735,Trial Nurture – 2026-07-09,Tip #13: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2026-07-09T14:00:00Z,Trial Nurture,2072,2055,929,208,17,2,0
+160013452625,Promotions – All Subscribers – 2026-07-07,Don't miss 15% off,,2026-07-07T08:00:00Z,Promotions – All Subscribers,8000,7966,1512,104,34,95,3
+160013537934,Promotions – All Subscribers – 2026-07-09,Don't miss 25% off,,2026-07-09T12:00:00Z,Promotions – All Subscribers,7916,7852,1457,82,64,81,5
+160013557459,Promotions – All Subscribers – 2026-07-11,Upgrade today and save 25%,,2026-07-11T11:00:00Z,Promotions – All Subscribers,7706,7671,1375,122,35,87,3
+160013564760,Trial Nurture – 2026-07-15,Tip #3: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2026-07-15T08:00:00Z,Trial Nurture,2214,2188,1048,198,26,2,0
+160013596427,Promotions – All Subscribers – 2026-07-14,Don't miss 15% off,,2026-07-14T10:00:00Z,Promotions – All Subscribers,8235,8180,1448,108,55,106,1
+160013683715,Promotions – All Subscribers – 2026-07-16,Last chance: 30% off annual plans,,2026-07-16T15:00:00Z,Promotions – All Subscribers,8109,8055,1485,77,54,99,1
+160013728373,Promotions – All Subscribers – 2026-07-18,Upgrade today and save 20%,,2026-07-18T08:00:00Z,Promotions – All Subscribers,8160,8079,1395,97,81,87,3
+160013754564,Product Updates – 2026-07-23,New in the platform: new connectors,3d7b05d6-880b-4d75-8ec3-950fc0e26313,2026-07-23T08:00:00Z,Product Updates,9968,9855,3891,458,113,10,2
+160013786612,Webinar Invitations – 2026-07-21,Live session: Self-serve BI,3d00bb66-f177-43dc-a889-80845a0d4f5c,2026-07-21T15:00:00Z,Webinar Invitations,10653,10586,4343,921,67,13,1
+160013862589,Trial Nurture – 2026-07-22,Tip #3: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2026-07-22T09:00:00Z,Trial Nurture,2130,2115,1140,218,15,4,0
+160013941315,Promotions – All Subscribers – 2026-07-21,Don't miss 25% off,,2026-07-21T09:00:00Z,Promotions – All Subscribers,7906,7850,1320,92,56,98,3
+160013973068,Promotions – All Subscribers – 2026-07-23,Last chance: 15% off annual plans,,2026-07-23T13:00:00Z,Promotions – All Subscribers,8018,7938,1385,84,80,62,2
+160014030409,Promotions – All Subscribers – 2026-07-25,Last chance: 25% off annual plans,,2026-07-25T08:00:00Z,Promotions – All Subscribers,7773,7740,1181,109,33,91,2
+160014097919,Trial Nurture – 2026-07-30,Day 4: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2026-07-30T09:00:00Z,Trial Nurture,2123,2102,865,155,21,6,0
+160014152829,Promotions – All Subscribers – 2026-07-28,Flash offer – 25% off this week,,2026-07-28T14:00:00Z,Promotions – All Subscribers,7630,7596,1558,87,34,59,0
+160014214667,Promotions – All Subscribers – 2026-07-30,Last chance: 15% off annual plans,,2026-07-30T08:00:00Z,Promotions – All Subscribers,7823,7769,1488,100,54,77,0
+160014226625,Promotions – All Subscribers – 2026-08-01,Last chance: 15% off annual plans,,2026-08-01T12:00:00Z,Promotions – All Subscribers,7831,7781,1384,108,50,99,0
+160014260958,Monthly Newsletter – 2026-08-05,August 2026: what's new in data teams,6906cade-9eb2-4715-953a-0a9573926e11,2026-08-05T14:00:00Z,Monthly Newsletter,14223,14122,5339,648,101,26,0
+160014294194,Product Updates – 2026-08-04,New in the platform: AI summaries,3d7b05d6-880b-4d75-8ec3-950fc0e26313,2026-08-04T13:00:00Z,Product Updates,10352,10280,3710,498,72,16,0
+160014304336,Webinar Invitations – 2026-08-04,Save your seat – Data quality,3d00bb66-f177-43dc-a889-80845a0d4f5c,2026-08-04T15:00:00Z,Webinar Invitations,10671,10590,4391,981,81,12,0
+160014325761,Trial Nurture – 2026-08-04,Tip #7: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2026-08-04T09:00:00Z,Trial Nurture,2164,2149,1002,176,15,5,1
+160014366922,Promotions – All Subscribers – 2026-08-04,Don't miss 30% off,,2026-08-04T13:00:00Z,Promotions – All Subscribers,8092,8053,1468,98,39,86,3
+160014438384,Promotions – All Subscribers – 2026-08-06,Last chance: 30% off annual plans,,2026-08-06T08:00:00Z,Promotions – All Subscribers,7706,7662,1380,93,44,80,1
+160014458578,Promotions – All Subscribers – 2026-08-08,Upgrade today and save 25%,,2026-08-08T09:00:00Z,Promotions – All Subscribers,8041,7993,1428,101,48,87,1
+160014517376,Trial Nurture – 2026-08-13,Tip #11: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2026-08-13T14:00:00Z,Trial Nurture,2124,2104,1020,220,20,4,0
+160014542777,Promotions – All Subscribers – 2026-08-11,Don't miss 15% off,,2026-08-11T08:00:00Z,Promotions – All Subscribers,8003,7947,1322,89,56,82,4
+160014622425,Promotions – All Subscribers – 2026-08-13,Last chance: 30% off annual plans,,2026-08-13T10:00:00Z,Promotions – All Subscribers,8086,8051,1361,99,35,57,3
+160014689767,Promotions – All Subscribers – 2026-08-15,Upgrade today and save 30%,,2026-08-15T10:00:00Z,Promotions – All Subscribers,8090,8051,1434,74,39,128,0
+160014775479,Product Updates – 2026-08-19,Release notes: scheduled exports,3d7b05d6-880b-4d75-8ec3-950fc0e26313,2026-08-19T15:00:00Z,Product Updates,9796,9704,4005,469,92,13,0
+160014848012,Webinar Invitations – 2026-08-18,Live session: Forecasting 101,3d00bb66-f177-43dc-a889-80845a0d4f5c,2026-08-18T15:00:00Z,Webinar Invitations,11134,11006,4722,1014,128,12,1
+160014881080,Trial Nurture – 2026-08-18,Day 7: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2026-08-18T12:00:00Z,Trial Nurture,2256,2238,1125,212,18,7,0
+160014900591,Promotions – All Subscribers – 2026-08-18,Last chance: 15% off annual plans,,2026-08-18T14:00:00Z,Promotions – All Subscribers,7825,7736,1313,93,89,104,1
+160014985773,Promotions – All Subscribers – 2026-08-20,Don't miss 25% off,,2026-08-20T10:00:00Z,Promotions – All Subscribers,7722,7646,1487,84,76,95,1
+160015053633,Promotions – All Subscribers – 2026-08-22,Last chance: 15% off annual plans,,2026-08-22T13:00:00Z,Promotions – All Subscribers,7619,7548,1393,76,71,117,2
+160015081750,Trial Nurture – 2026-08-27,Tip #4: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2026-08-27T13:00:00Z,Trial Nurture,2243,2234,992,148,9,3,0
+160015148530,Promotions – All Subscribers – 2026-08-25,Flash offer – 20% off this week,,2026-08-25T11:00:00Z,Promotions – All Subscribers,7910,7856,1277,82,54,118,3
+160015181809,Promotions – All Subscribers – 2026-08-27,Upgrade today and save 30%,,2026-08-27T14:00:00Z,Promotions – All Subscribers,7716,7647,1487,86,69,95,0
+160015232860,Promotions – All Subscribers – 2026-08-29,Don't miss 25% off,,2026-08-29T10:00:00Z,Promotions – All Subscribers,7885,7811,1336,101,74,125,1
+160015257648,Product Updates – 2026-09-03,New in the platform: AI summaries,3d7b05d6-880b-4d75-8ec3-950fc0e26313,2026-09-03T12:00:00Z,Product Updates,10133,10063,3601,500,70,13,0
+160015339641,Webinar Invitations – 2026-09-02,Save your seat – Forecasting 101,3d00bb66-f177-43dc-a889-80845a0d4f5c,2026-09-02T13:00:00Z,Webinar Invitations,11075,11014,4352,1077,61,14,0
+160015342072,Trial Nurture – 2026-09-03,Tip #9: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2026-09-03T11:00:00Z,Trial Nurture,2321,2297,1151,209,24,5,0
+160015380149,Promotions – All Subscribers – 2026-09-01,Upgrade today and save 25%,,2026-09-01T15:00:00Z,Promotions – All Subscribers,7920,7877,1416,78,43,92,1
+160015458342,Promotions – All Subscribers – 2026-09-03,Flash offer – 30% off this week,,2026-09-03T11:00:00Z,Promotions – All Subscribers,7677,7605,1155,80,72,117,0
+160015510280,Promotions – All Subscribers – 2026-09-05,Upgrade today and save 20%,,2026-09-05T10:00:00Z,Promotions – All Subscribers,8008,7920,1507,109,88,60,3
+160015539524,Monthly Newsletter – 2026-09-10,The Analytics Digest – September 2026,6906cade-9eb2-4715-953a-0a9573926e11,2026-09-10T08:00:00Z,Monthly Newsletter,13988,13929,5062,633,59,23,4
+160015574726,Trial Nurture – 2026-09-09,Tip #7: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2026-09-09T09:00:00Z,Trial Nurture,2302,2281,1185,183,21,2,0
+160015579739,Promotions – All Subscribers – 2026-09-08,Last chance: 15% off annual plans,,2026-09-08T09:00:00Z,Promotions – All Subscribers,7752,7696,1382,78,56,98,2
+160015661938,Promotions – All Subscribers – 2026-09-10,Don't miss 25% off,,2026-09-10T12:00:00Z,Promotions – All Subscribers,7900,7818,1344,79,82,101,2
+160015734494,Promotions – All Subscribers – 2026-09-12,Last chance: 30% off annual plans,,2026-09-12T08:00:00Z,Promotions – All Subscribers,7804,7766,1427,59,38,82,0
+160015786812,Product Updates – 2026-09-15,New in the platform: scheduled exports,3d7b05d6-880b-4d75-8ec3-950fc0e26313,2026-09-15T08:00:00Z,Product Updates,10344,10254,3849,515,90,7,0
+160015856698,Webinar Invitations – 2026-09-17,Live session: Metrics layers,3d00bb66-f177-43dc-a889-80845a0d4f5c,2026-09-17T14:00:00Z,Webinar Invitations,11156,11071,4799,1073,85,15,0
+160015919647,Trial Nurture – 2026-09-16,Day 2: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2026-09-16T15:00:00Z,Trial Nurture,2332,2321,982,197,11,9,0
+160015964176,Promotions – All Subscribers – 2026-09-15,Upgrade today and save 15%,,2026-09-15T10:00:00Z,Promotions – All Subscribers,8056,7988,1372,72,68,101,0
+160016013577,Promotions – All Subscribers – 2026-09-17,Flash offer – 15% off this week,,2026-09-17T10:00:00Z,Promotions – All Subscribers,7915,7855,1443,74,60,78,2
+160016095122,Promotions – All Subscribers – 2026-09-19,Last chance: 20% off annual plans,,2026-09-19T12:00:00Z,Promotions – All Subscribers,8222,8161,1488,100,61,109,2
+160016167591,Trial Nurture – 2026-09-22,Day 13: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2026-09-22T08:00:00Z,Trial Nurture,2251,2225,1052,177,26,4,0
+160016213016,Promotions – All Subscribers – 2026-09-22,Upgrade today and save 25%,,2026-09-22T11:00:00Z,Promotions – All Subscribers,7660,7620,1548,95,40,98,4
+160016255701,Promotions – All Subscribers – 2026-09-24,Don't miss 30% off,,2026-09-24T15:00:00Z,Promotions – All Subscribers,8089,8021,1377,98,68,83,2
+160016273445,Promotions – All Subscribers – 2026-09-26,Flash offer – 15% off this week,,2026-09-26T13:00:00Z,Promotions – All Subscribers,8176,8140,1503,89,36,99,2
+160016283646,Product Updates – 2026-09-30,Release notes: dashboard themes,3d7b05d6-880b-4d75-8ec3-950fc0e26313,2026-09-30T15:00:00Z,Product Updates,10863,10745,4265,555,118,19,0
+160016297319,Webinar Invitations – 2026-09-29,Live session: Metrics layers,3d00bb66-f177-43dc-a889-80845a0d4f5c,2026-09-29T08:00:00Z,Webinar Invitations,11778,11644,4522,1165,134,10,0
+160016312503,Trial Nurture – 2026-09-30,Tip #8: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2026-09-30T12:00:00Z,Trial Nurture,2346,2327,1064,212,19,1,0
+160016317051,Promotions – All Subscribers – 2026-09-29,Don't miss 30% off,,2026-09-29T11:00:00Z,Promotions – All Subscribers,7995,7952,1415,82,43,112,3
+160016363143,Promotions – All Subscribers – 2026-10-01,Flash offer – 30% off this week,,2026-10-01T14:00:00Z,Promotions – All Subscribers,7841,7800,1347,77,41,118,0
+160016389963,Promotions – All Subscribers – 2026-10-03,Don't miss 15% off,,2026-10-03T09:00:00Z,Promotions – All Subscribers,7884,7812,1371,84,72,95,2
+160016471550,Monthly Newsletter – 2026-10-07,October 2026: what's new in data teams,6906cade-9eb2-4715-953a-0a9573926e11,2026-10-07T08:00:00Z,Monthly Newsletter,13992,13878,4889,712,114,32,1
+160016490997,Trial Nurture – 2026-10-06,Day 5: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2026-10-06T10:00:00Z,Trial Nurture,2350,2340,1112,254,10,4,0
+160016520260,Promotions – All Subscribers – 2026-10-06,Don't miss 20% off,,2026-10-06T08:00:00Z,Promotions – All Subscribers,8084,8023,1540,79,61,103,4
+160016545628,Promotions – All Subscribers – 2026-10-08,Upgrade today and save 30%,,2026-10-08T10:00:00Z,Promotions – All Subscribers,7988,7912,1552,87,76,86,2
+160016621928,Promotions – All Subscribers – 2026-10-10,Last chance: 30% off annual plans,,2026-10-10T09:00:00Z,Promotions – All Subscribers,8021,7940,1547,108,81,88,3
+160016688292,Product Updates – 2026-10-14,New in the platform: dashboard themes,3d7b05d6-880b-4d75-8ec3-950fc0e26313,2026-10-14T11:00:00Z,Product Updates,10492,10384,4072,596,108,17,0
+160016768763,Webinar Invitations – 2026-10-14,Live session: Modern data stacks,3d00bb66-f177-43dc-a889-80845a0d4f5c,2026-10-14T12:00:00Z,Webinar Invitations,11682,11638,4872,847,44,7,0
+160016804871,Trial Nurture – 2026-10-13,Tip #10: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2026-10-13T14:00:00Z,Trial Nurture,2220,2205,1016,186,15,5,0
+160016823326,Promotions – All Subscribers – 2026-10-13,Last chance: 15% off annual plans,,2026-10-13T08:00:00Z,Promotions – All Subscribers,8068,8027,1350,81,41,122,2
+160016899651,Promotions – All Subscribers – 2026-10-15,Last chance: 20% off annual plans,,2026-10-15T13:00:00Z,Promotions – All Subscribers,8014,7927,1434,82,87,79,2
+160016923933,Promotions – All Subscribers – 2026-10-17,Upgrade today and save 20%,,2026-10-17T14:00:00Z,Promotions – All Subscribers,7600,7535,1422,107,65,93,2
+160016986102,Trial Nurture – 2026-10-22,Day 9: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2026-10-22T12:00:00Z,Trial Nurture,2343,2328,981,238,15,2,1
+160017069068,Promotions – All Subscribers – 2026-10-20,Last chance: 20% off annual plans,,2026-10-20T15:00:00Z,Promotions – All Subscribers,7634,7545,1441,57,89,88,2
+160017081130,Promotions – All Subscribers – 2026-10-22,Don't miss 15% off,,2026-10-22T15:00:00Z,Promotions – All Subscribers,7958,7875,1362,102,83,103,1
+160017130801,Promotions – All Subscribers – 2026-10-24,Upgrade today and save 20%,,2026-10-24T08:00:00Z,Promotions – All Subscribers,8110,8029,1477,94,81,112,4
+160017206505,Product Updates – 2026-10-27,Release notes: row-level security,3d7b05d6-880b-4d75-8ec3-950fc0e26313,2026-10-27T14:00:00Z,Product Updates,10967,10905,3724,501,62,7,1
+160017288347,Webinar Invitations – 2026-10-29,Live session: Data quality,3d00bb66-f177-43dc-a889-80845a0d4f5c,2026-10-29T09:00:00Z,Webinar Invitations,11491,11373,4403,797,118,20,1
+160017359748,Trial Nurture – 2026-10-29,Day 13: get more from your trial,424bf347-fdbc-4481-ac19-bcd593b86734,2026-10-29T13:00:00Z,Trial Nurture,2339,2321,1050,250,18,9,0
+160017365756,Promotions – All Subscribers – 2026-10-27,Upgrade today and save 30%,,2026-10-27T15:00:00Z,Promotions – All Subscribers,8053,7951,1559,86,102,127,0
+160017423944,Promotions – All Subscribers – 2026-10-29,Upgrade today and save 15%,,2026-10-29T13:00:00Z,Promotions – All Subscribers,7675,7603,1350,103,72,101,3
+160017437930,Promotions – All Subscribers – 2026-10-31,Flash offer – 30% off this week,,2026-10-31T11:00:00Z,Promotions – All Subscribers,8049,7996,1368,87,53,133,2
+160017485412,Monthly Newsletter – 2026-11-04,November 2026: what's new in data teams,6906cade-9eb2-4715-953a-0a9573926e11,2026-11-04T12:00:00Z,Monthly Newsletter,14050,13898,4724,667,152,21,2
+160017515824,Trial Nurture – 2026-11-04,Tip #13: connect your first data source,424bf347-fdbc-4481-ac19-bcd593b86734,2026-11-04T14:00:00Z,Trial Nurture,2340,2334,1215,225,6,5,0
+160017550250,Promotions – All Subscribers – 2026-11-03,Flash offer – 30% off this week,,2026-11-03T13:00:00Z,Promotions – All Subscribers,8238,8154,1532,77,84,124,2
+160017570738,Promotions – All Subscribers – 2026-11-05,Upgrade today and save 20%,,2026-11-05T08:00:00Z,Promotions – All Subscribers,8171,8098,1546,83,73,92,1
+160017603166,Promotions – All Subscribers – 2026-11-07,Flash offer – 15% off this week,,2026-11-07T14:00:00Z,Promotions – All Subscribers,8118,8057,1476,71,61,98,2
