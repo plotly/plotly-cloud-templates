@@ -19,8 +19,6 @@ body { background: var(--sap-bg); margin: 0; color: var(--sap-text);
   position: sticky; top: 0; z-index: 200;
 }
 .sap-shell-left { display: flex; align-items: center; gap: 12px; }
-.sap-shell-sep { width: 1px; height: 20px; background: rgba(255,255,255,.3); }
-.sap-logo { display: block; height: 24px; }
 .sap-shell-title { font-size: 14px; font-weight: 600; letter-spacing: .1px; }
 .sap-shell-right { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
 .wp-hbtn.sap-ghost-btn {
