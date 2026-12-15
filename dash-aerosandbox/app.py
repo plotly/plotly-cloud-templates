@@ -1,8 +1,10 @@
+from functools import lru_cache
+
 import aerosandbox as asb
 import dash_mantine_components as dmc
 import numpy as np
 import plotly.graph_objects as go
-from dash import Dash, Input, Output, callback, dcc, html
+from dash import Dash, Input, Output, callback, clientside_callback, dcc, html
 
 from airplane import make_airplane
 from why_plotly import add_why_plotly, header_buttons
@@ -327,7 +329,7 @@ def panel_traces(analysis):
         axis=1,
     )  # (n_panels, 4, 3)
     n = len(corners)
-    points = corners.reshape(-1, 3)
+    points = corners.reshape(-1, 3).round(3)
     base = 4 * np.arange(n)[:, None]
     faces = np.concatenate([base + [0, 1, 2], base + [0, 2, 3]])
     strength = np.asarray(analysis.vortex_strengths)
@@ -358,7 +360,7 @@ def panel_traces(analysis):
 
     # Panel outlines, as one line trace with gaps between panels
     loops = np.concatenate([corners, corners[:, :1], np.full((n, 1, 3), np.nan)], axis=1)
-    loops = loops.reshape(-1, 3)
+    loops = loops.reshape(-1, 3).round(3)
     outlines = go.Scatter3d(
         x=loops[:, 0],
         y=loops[:, 1],
@@ -374,7 +376,7 @@ def panel_traces(analysis):
 def streamline_trace(vlm):
     lines = np.asarray(vlm.streamlines)  # (n_lines, 3, n_steps)
     lines = np.concatenate([lines, np.full((len(lines), 3, 1), np.nan)], axis=2)
-    xyz = lines.transpose(0, 2, 1).reshape(-1, 3)
+    xyz = lines.transpose(0, 2, 1).reshape(-1, 3).round(3)
     return go.Scatter3d(
         x=xyz[:, 0],
         y=xyz[:, 1],
@@ -424,7 +426,10 @@ def fmt(value, digits=3):
     return f"{float(np.squeeze(value)):.{digits}f}"
 
 
-@callback(
+# Runs in the browser, so the labels update instantly instead of waiting in the
+# server queue behind the solver
+clientside_callback(
+    """(span, alpha, analysis) => [`${span} m`, `${alpha}°`, analysis !== "vlm"]""",
     Output("wing-span-value", "children"),
     Output("alpha-value", "children"),
     Output("streamlines", "disabled"),
@@ -432,8 +437,6 @@ def fmt(value, digits=3):
     Input("alpha", "value"),
     Input("analysis", "value"),
 )
-def show_values(wing_span, alpha, analysis):
-    return f"{wing_span} m", f"{alpha:g}°", analysis != "vlm"
 
 
 @callback(
@@ -452,6 +455,15 @@ def show_values(wing_span, alpha, analysis):
     Input("streamlines", "checked"),
 )
 def update(n_booms, wing_span, alpha, analysis, streamlines):
+    if analysis != "vlm":
+        streamlines = False  # only the vortex lattice draws them; share one cache entry
+    return solve(n_booms, wing_span, alpha, analysis, bool(streamlines))
+
+
+# Every input is discrete (slider steps, segmented controls), so a design the
+# user has already looked at is served from memory instead of being re-solved
+@lru_cache(maxsize=256)
+def solve(n_booms, wing_span, alpha, analysis, streamlines):
     airplane = make_airplane(n_booms=int(n_booms), wing_span=wing_span)
     op_point = asb.OperatingPoint(atmosphere=ATMOSPHERE, velocity=VELOCITY, alpha=alpha)
     wing = airplane.wings[0]
@@ -476,7 +488,9 @@ def update(n_booms, wing_span, alpha, analysis, streamlines):
             points, faces = fuselage.mesh_body(method="tri")
             traces.append(body_mesh(points, faces, opacity=0.6, name="Fuselage"))
         if analysis == "vlm" and streamlines:
-            result.calculate_streamlines()
+            # 150 steps instead of the default 300: twice as fast, half the payload,
+            # and the traces move by ~0.3 m over their 11 m length
+            result.calculate_streamlines(n_steps=150)
             traces.append(streamline_trace(result))
         figure = make_figure(traces)
         # The vortex lattice method is inviscid: its drag is induced drag only
@@ -485,7 +499,7 @@ def update(n_booms, wing_span, alpha, analysis, streamlines):
 
     cl, cd = float(np.squeeze(aero["CL"])), float(np.squeeze(aero["CD"]))
     return (
-        figure,
+        figure.to_plotly_json(),
         title,
         fmt(cl),
         fmt(cd, 4),
