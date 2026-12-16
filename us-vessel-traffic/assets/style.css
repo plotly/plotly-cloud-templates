@@ -1,0 +1,488 @@
+/* Keep colors in sync with the constants at the top of figures.py */
+:root {
+  --page: #07090d;
+  --surface: #0e131c;
+  --surface-2: #161d29;
+  --glass: rgba(10, 14, 21, 0.72);
+  --line: rgba(255, 255, 255, 0.07);
+  --ink: #e6edf3;
+  --ink-2: #b3bfcc;
+  --muted: #7d8a99;
+  --accent: #338ced;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  margin: 0;
+}
+
+/* Header and sidebar */
+
+.header,
+.navbar {
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #ffffff;
+  flex: none;
+}
+
+.brand-name {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.brand-text {
+  min-width: 0;
+}
+
+.brand-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  margin-left: auto;
+}
+
+.header-btn {
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+/* beat .wp-hbtn's color: inherit, injected after this sheet */
+a.header-btn {
+  color: var(--ink-2);
+}
+
+/* "Rendered with Datashader": a header link in Datashader's colour from the map bar */
+a.header-btn.ds-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--layer);
+  border-color: color-mix(in srgb, var(--layer) 45%, transparent);
+  background: color-mix(in srgb, var(--layer) 10%, transparent);
+  text-decoration: none;
+}
+
+a.header-btn.ds-link b {
+  font-weight: 800;
+}
+
+a.header-btn.ds-link:hover {
+  color: var(--layer);
+  border-color: var(--layer);
+  background: color-mix(in srgb, var(--layer) 18%, transparent);
+}
+
+.header-btn:hover {
+  background: #202a3b;
+  border-color: rgba(255, 255, 255, 0.22);
+  color: var(--ink);
+}
+
+.side-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.side-head {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.side-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.side-hint {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.value-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.slider {
+  margin: 4px 4px 18px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chips .mantine-Group-root {
+  gap: 6px;
+}
+
+.chip-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.side-about {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.side-note {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.side-note b {
+  color: var(--ink);
+}
+
+.side-foot {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.side-foot a {
+  color: var(--ink-2);
+}
+
+/* The map fills everything below the header and right of the sidebar */
+
+.map-stage {
+  position: relative;
+  height: calc(100vh - 60px);
+  background: #030508;
+  overflow: hidden;
+}
+
+.map-loading,
+.map-loading > div,
+.map-graph {
+  height: 100%;
+}
+
+/* Frosted overlays on the map */
+
+.glass {
+  position: absolute;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  color: var(--ink-2);
+}
+
+.stats {
+  top: 16px;
+  left: 16px;
+  display: flex;
+  padding: 10px 4px;
+}
+
+.stat {
+  padding: 0 16px;
+  border-left: 1px solid var(--line);
+}
+
+.stat:first-child {
+  border-left: 0;
+}
+
+.stat-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.map-legend {
+  left: 16px;
+  top: 88px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding: 8px 12px;
+  max-width: calc(100% - 32px);
+  font-size: 12px;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.legend-ramp {
+  width: 180px;
+  height: 6px;
+  border-radius: 3px;
+  margin-top: 4px;
+}
+
+.legend-ends {
+  display: flex;
+  justify-content: space-between;
+  width: 180px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.map-legend:has(.legend-ramp) {
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Top left: stats, then which library is drawing the map, then the legend */
+.top-left {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.top-left > * {
+  pointer-events: auto;
+}
+
+.top-left .glass {
+  position: relative;
+  inset: auto;
+}
+
+.mode-card {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  max-width: 100%;
+  padding: 6px 12px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.mode-dot {
+  align-self: center;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--layer);
+  flex: none;
+}
+
+.mode-name {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.mode-what {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.mode-hint {
+  color: var(--muted);
+}
+
+.mode-hint::before {
+  content: "· ";
+}
+
+
+
+
+
+
+
+
+
+/* Sidebar: jump-to buttons and the two-layer explainer */
+.jumps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.jump-btn {
+  background: var(--surface-2) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: var(--ink-2) !important;
+  font-weight: 600;
+}
+
+.jump-btn:hover {
+  background: #202a3b !important;
+  color: var(--ink) !important;
+}
+
+.jump-all {
+  align-self: flex-start;
+}
+
+.layer-explain {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.layer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--layer);
+  background: color-mix(in srgb, var(--layer) 14%, transparent);
+}
+
+.vessel-panel {
+  top: 16px;
+  right: 16px;
+  width: 280px;
+  padding: 12px 14px;
+}
+
+.vessel-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.vessel-type {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.vessel-facts {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fact {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.fact-k {
+  color: var(--muted);
+}
+
+.fact-v {
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tone down the map's attribution and controls */
+.map-stage .maplibregl-ctrl-attrib {
+  background: rgba(10, 14, 21, 0.6) !important;
+  font-size: 10px;
+  opacity: 0.6;
+}
+
+.map-stage .maplibregl-ctrl-attrib a {
+  color: var(--ink-2) !important;
+}
+
+@media (max-width: 900px) {
+  .stats {
+    right: 16px;
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .stat {
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 760px) {
+  .brand-sub,
+  .ds-link-label,
+  .header-btn .wp-hbtn-label {
+    display: none;
+  }
+  .vessel-panel {
+    left: 16px;
+    right: 16px;
+    width: auto;
+    top: auto;
+    bottom: 64px;
+  }
+  .mode-hint {
+    display: none;
+  }
+}
