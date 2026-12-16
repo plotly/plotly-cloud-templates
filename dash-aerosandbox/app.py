@@ -1,4 +1,5 @@
 from functools import lru_cache
+from pathlib import Path
 
 import aerosandbox as asb
 import dash_mantine_components as dmc
@@ -40,6 +41,11 @@ THERMAL = [
 VELOCITY = 20
 ALTITUDE = 19_177
 ATMOSPHERE = asb.Atmosphere(altitude=ALTITUDE)
+
+# Every solver result the controls can reach, precomputed by scripts/build_data.py:
+# a vortex lattice solve takes seconds on a small cloud CPU, a lookup is instant
+with np.load(Path(__file__).parent / "data" / "solutions.npz") as _npz:
+    SOLUTIONS = dict(_npz)
 
 ANALYSES = {
     "geometry": "Geometry",
@@ -317,22 +323,16 @@ def body_mesh(points, faces, color=BODY_COLOR, opacity=1.0, name="Airframe"):
     )
 
 
-def panel_traces(analysis):
-    """Panels of a solved lifting line / vortex lattice, colored by vortex strength."""
-    corners = np.stack(
-        [
-            analysis.front_left_vertices,
-            analysis.back_left_vertices,
-            analysis.back_right_vertices,
-            analysis.front_right_vertices,
-        ],
-        axis=1,
-    )  # (n_panels, 4, 3)
+def panel_traces(corners, strength):
+    """Panels of a solved lifting line / vortex lattice, colored by vortex strength.
+
+    corners: (n_panels, 4, 3) panel vertices, strength: (n_panels,)
+    """
     n = len(corners)
     points = corners.reshape(-1, 3).round(3)
     base = 4 * np.arange(n)[:, None]
     faces = np.concatenate([base + [0, 1, 2], base + [0, 2, 3]])
-    strength = np.asarray(analysis.vortex_strengths)
+    strength = np.asarray(strength, float)
 
     surface = go.Mesh3d(
         x=points[:, 0],
@@ -373,8 +373,23 @@ def panel_traces(analysis):
     return [surface, outlines]
 
 
-def streamline_trace(vlm):
-    lines = np.asarray(vlm.streamlines)  # (n_lines, 3, n_steps)
+def streamline_trace(airplane, op_point):
+    """Streamlines from each trailing-edge panel, traced through a coarse vortex lattice.
+
+    They are only drawn, never used for the readouts, so a 6 x 4 panel lattice is
+    enough: against the full 10 x 10 one the traces move by ~5 cm (median) over
+    their ~11 m length, for a small fraction of the cost.
+    """
+    vlm = asb.VortexLatticeMethod(
+        airplane=airplane, op_point=op_point, spanwise_resolution=6, chordwise_resolution=4
+    )
+    vlm.run()
+    # Two seeds per trailing-edge panel, about the density of the full lattice's
+    # one per panel (AeroSandbox's default would aim for ~200 seeds)
+    te = vlm.is_trailing_edge.astype(bool)
+    left, right = vlm.back_left_vertices[te], vlm.back_right_vertices[te]
+    seeds = np.concatenate([0.75 * left + 0.25 * right, 0.25 * left + 0.75 * right])
+    lines = vlm.calculate_streamlines(seed_points=seeds, n_steps=100)  # (n_lines, 3, n_steps)
     lines = np.concatenate([lines, np.full((len(lines), 3, 1), np.nan)], axis=2)
     xyz = lines.transpose(0, 2, 1).reshape(-1, 3).round(3)
     return go.Scatter3d(
@@ -465,8 +480,11 @@ def update(n_booms, wing_span, alpha, analysis, streamlines):
 @lru_cache(maxsize=256)
 def solve(n_booms, wing_span, alpha, analysis, streamlines):
     airplane = make_airplane(n_booms=int(n_booms), wing_span=wing_span)
-    op_point = asb.OperatingPoint(atmosphere=ATMOSPHERE, velocity=VELOCITY, alpha=alpha)
     wing = airplane.wings[0]
+    i = int(np.flatnonzero(SOLUTIONS["spans"] == wing_span)[0])
+    j = int(np.flatnonzero(np.isclose(SOLUTIONS["alphas"], alpha))[0])
+    key = f"{analysis}_{n_booms}"
+    cl, cd, cm = SOLUTIONS[f"{key}_coef"][i, j]
     meta = (
         f"α {alpha:+.1f}°   b {wing_span} m   S {wing.area():.1f} m²   "
         f"AR {wing.aspect_ratio():.1f}"
@@ -476,28 +494,21 @@ def solve(n_booms, wing_span, alpha, analysis, streamlines):
         # The geometry view also shows a quick AeroBuildup estimate
         points, faces = airplane.mesh_body(method="tri")
         figure = make_figure([body_mesh(points, faces)])
-        aero = asb.AeroBuildup(airplane=airplane, op_point=op_point).run()
         cd_label = "CD"
         title = "Geometry // AeroBuildup estimate"
     else:
-        solver = asb.LiftingLine if analysis == "ll" else asb.VortexLatticeMethod
-        result = solver(airplane=airplane, op_point=op_point)
-        aero = result.run()
-        traces = panel_traces(result)
+        traces = panel_traces(SOLUTIONS[f"{key}_corners"][i], SOLUTIONS[f"{key}_gamma"][i, j])
         for fuselage in airplane.fuselages:
             points, faces = fuselage.mesh_body(method="tri")
             traces.append(body_mesh(points, faces, opacity=0.6, name="Fuselage"))
         if analysis == "vlm" and streamlines:
-            # 150 steps instead of the default 300: twice as fast, half the payload,
-            # and the traces move by ~0.3 m over their 11 m length
-            result.calculate_streamlines(n_steps=150)
-            traces.append(streamline_trace(result))
+            op_point = asb.OperatingPoint(atmosphere=ATMOSPHERE, velocity=VELOCITY, alpha=alpha)
+            traces.append(streamline_trace(airplane, op_point))
         figure = make_figure(traces)
         # The vortex lattice method is inviscid: its drag is induced drag only
         cd_label = "CDi" if analysis == "vlm" else "CD"
         title = f"{ANALYSES[analysis]} // {n_booms} boom{'s' if n_booms != '1' else ''}"
 
-    cl, cd = float(np.squeeze(aero["CL"])), float(np.squeeze(aero["CD"]))
     return (
         figure.to_plotly_json(),
         title,
@@ -505,7 +516,7 @@ def solve(n_booms, wing_span, alpha, analysis, streamlines):
         fmt(cd, 4),
         cd_label,
         f"{cl / cd:.1f}",
-        fmt(aero["Cm"]),
+        fmt(cm),
         meta,
     )
 
