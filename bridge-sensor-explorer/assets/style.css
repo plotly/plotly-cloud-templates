@@ -1,0 +1,249 @@
+/* Keep colours in sync with the chart constants at the top of app.py */
+:root {
+  --page: #f1f4f8;
+  --surface: #ffffff;
+  --line: rgba(20, 32, 46, 0.09);
+  --ink: #14202e;
+  --ink-2: #4a5768;
+  --muted: #7b8794;
+  --accent: #1f5fbf;
+  --head: #0f1b2b;
+  --head-ink: #f3f6fa;
+  --head-muted: #93a1b3;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+/* Header */
+
+.header {
+  background: var(--head);
+  border-bottom: none;
+  color: var(--head-ink);
+  /* faint cable-stay texture */
+  background-image: repeating-linear-gradient(120deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 22px);
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #ffffff;
+  flex: none;
+}
+
+.brand-text {
+  min-width: 0;
+}
+
+.brand-name {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--head-ink);
+}
+
+.brand-sub {
+  font-size: 12px;
+  color: var(--head-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.resampler-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 12px;
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 196, 77, 0.45);
+  border-radius: 999px;
+  background: rgba(255, 196, 77, 0.1);
+  color: #ffd27a;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.resampler-badge:hover {
+  background: rgba(255, 196, 77, 0.18);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  margin-left: auto;
+}
+
+.header-btn {
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--head-ink);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+/* beat .wp-hbtn's color: inherit, injected after this sheet */
+a.header-btn {
+  color: var(--head-ink);
+}
+
+.header-btn:hover {
+  border-color: rgba(255, 255, 255, 0.36);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+#wp-open.header-btn {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+#wp-open.header-btn:hover {
+  filter: brightness(1.12);
+}
+
+/* Page */
+
+.main {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 18px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.main {
+  min-width: 0;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px 8px;
+}
+
+.toolbar {
+  margin-bottom: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+#window-label {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Intro */
+
+.intro {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border: 1px solid rgba(31, 95, 191, 0.25);
+  border-radius: 12px;
+  background: linear-gradient(90deg, #e8f0fb, #ffffff 70%);
+}
+
+.intro-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.intro-text {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* KPIs */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+.stat-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.stat-value {
+  font-family: var(--mono);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-top: 2px;
+}
+
+.stat-hint {
+  font-size: 12px;
+  color: var(--ink-2);
+  min-height: 18px;
+}
+
+.foot {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+@media (max-width: 1000px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .main {
+    padding: 12px;
+  }
+
+  .resampler-badge {
+    display: none;
+  }
+}
