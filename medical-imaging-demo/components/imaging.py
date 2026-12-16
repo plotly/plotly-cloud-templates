@@ -2,6 +2,7 @@
 import base64
 import io
 import pathlib
+import re
 
 import numpy as np
 import plotly.graph_objects as go
@@ -163,6 +164,12 @@ def annotation_to_finding_dict(ann: dict) -> dict:
     """Convert stored annotation to finding dict for PDF export."""
     x0, y0 = ann.get("x0", 0), ann.get("y0", 0)
     x1, y1 = ann.get("x1", 0), ann.get("y1", 0)
+    if ann.get("type") == "path":
+        # Freehand shapes carry an SVG path instead of x0..y1: use its bounding box
+        nums = [float(v) for v in re.findall(r"-?\d+(?:\.\d+)?", ann.get("path", ""))]
+        xs, ys = nums[0::2], nums[1::2]
+        if xs and ys:
+            x0, y0, x1, y1 = min(xs), min(ys), max(xs), max(ys)
     return {
         "label":      ann.get("_label", "Unspecified"),
         "location":   f"({int(x0)},{int(y0)})→({int(x1)},{int(y1)})",

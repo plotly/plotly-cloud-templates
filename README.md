@@ -18,6 +18,11 @@ This repository contains a diverse collection of Dash applications that showcase
 - **[Montreal Events](./montreal-events/)** - Event tracking and analytics dashboard
 - **[Coffee Flavours](./coffee-flavours/)** - Coffee data visualization and analysis
 - **[Wind Energy Demo](./wind-energy-demo/)** - Power flows between U.S. grid operators and hub-height wind during winter storms Uri and Elliott, on real EIA-930 and ERA5 data
+- **[US Vessel Traffic](./us-vessel-traffic/)** - Ten million AIS ship position reports from one day in US waters, rendered with Datashader, with a speed chart kept fast by plotly-resampler
+- **[Bridge Structural Health Monitoring](./bridge-sensor-explorer/)** - 31.2 million samples from a day of structural health monitoring on a cable-stayed bridge, explored in one zoomable chart with plotly-resampler
+
+### ✍️ Database Write-back
+- **[Downtime Reason Coding](./downtime-reason-coding/)** - Code why a bottling line stopped and save it to a SQLite database on a Plotly Cloud persistent filesystem; the report reads every visitor's saves back, and the demo data resets every hour
 
 ### 📰 Content & News
 - **[Dash News](./dash-news/)** - Modern, responsive news dashboard template

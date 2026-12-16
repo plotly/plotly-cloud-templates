@@ -28,6 +28,7 @@ def export_radiology_report(n_clicks, xray_figure, annotations, study_id):
         findings     = findings,
         patient_info = patient,
         study_info   = study,
+        annotations  = annotations,
     )
     fname = f"radiology_report_{study_id}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.pdf"
     return dcc.send_bytes(pdf_bytes, fname)

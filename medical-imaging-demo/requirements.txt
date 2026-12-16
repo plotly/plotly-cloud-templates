@@ -6,7 +6,6 @@ plotly>=5.18.0
 numpy>=1.24.0
 uvicorn[standard]
 reportlab>=4.0.0
-kaleido==0.2.1
 PyPDF2>=3.0.0
 Pillow>=10.0.0
 requests>=2.31.0
