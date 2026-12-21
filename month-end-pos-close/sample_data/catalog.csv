@@ -1,0 +1,16 @@
+category,subcategory,unit_price,margin,peak_month
+Camping,Tents,289,0.42,6
+Camping,Sleeping Bags,159,0.45,7
+Camping,Stoves,89,0.48,7
+Apparel,Insulated Jackets,229,0.55,12
+Apparel,Base Layers,69,0.6,11
+Apparel,Hiking Boots,179,0.47,9
+Climbing,Ropes,199,0.38,5
+Climbing,Harnesses,79,0.44,5
+Climbing,Helmets,89,0.43,6
+Winter,Skis,549,0.35,12
+Winter,Snowshoes,189,0.41,1
+Winter,Goggles,129,0.52,12
+Water,Kayaks,899,0.3,7
+Water,PFDs,99,0.46,7
+Water,Paddles,129,0.44,6

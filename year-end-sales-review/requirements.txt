@@ -1,0 +1,5 @@
+dash>=4.5
+plotly>=7.1
+pandas
+numpy
+gunicorn

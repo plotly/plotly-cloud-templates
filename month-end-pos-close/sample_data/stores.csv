@@ -1,0 +1,10 @@
+store_id,store_name,region,size_factor
+S01,Denver Flagship,Mountain,1.45
+S02,Boulder,Mountain,0.95
+S03,Salt Lake City,Mountain,1.05
+S04,Seattle,Pacific,1.25
+S05,Portland,Pacific,1.0
+S06,Bend,Pacific,0.7
+S07,Burlington,Northeast,0.8
+S08,Portland ME,Northeast,0.75
+WEB,Online,Online,1.9

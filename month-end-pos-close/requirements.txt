@@ -1,0 +1,6 @@
+dash[async]>=4.5
+plotly>=7
+pandas
+numpy
+gunicorn
+dash-ag-grid>=35.3
