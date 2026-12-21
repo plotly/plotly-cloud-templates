@@ -1,0 +1,5 @@
+dash[async,redis]>=4.5
+plotly>=7
+pandas
+numpy
+gunicorn
