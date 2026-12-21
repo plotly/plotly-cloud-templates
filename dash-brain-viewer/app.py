@@ -328,10 +328,18 @@ def update_markers(click_data, relayout_data, dataset, markers):
 
     point = click_data["points"][0]
     marker_trace = len(create_mesh_data(dataset))
-    if point["curveNumber"] == marker_trace:
-        markers.pop(point["pointNumber"])
-    else:
+    curve = point.get("curveNumber")
+    if curve == marker_trace:
+        # A repeated or stale click can name a marker that is already gone
+        index = point.get("pointNumber")
+        if index is None or not 0 <= index < len(markers):
+            return no_update
+        markers.pop(index)
+    elif curve is not None and curve < marker_trace and all(k in point for k in ("x", "y", "z")):
+        # Only clicks on the brain surface add a marker (not the cursor trace)
         markers.append({"x": point["x"], "y": point["y"], "z": point["z"], "text": ANNOTATION_TEXT})
+    else:
+        return no_update
     return markers
 
 
